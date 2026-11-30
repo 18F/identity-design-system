@@ -27,6 +27,16 @@ Use `.link--nowrap` to keep a link on a single line.
 {% endcapture %}
 {% include helpers/code-example.html code=example %}
 
+### Primary color
+
+Use `.link--primary` when the design calls for a blue link instead of the
+default ink color.
+
+{% capture example %}
+<p>Read the <a class="link link--primary" href="#">privacy notice</a> before continuing.</p>
+{% endcapture %}
+{% include helpers/code-example.html code=example %}
+
 ## Block link
 
 Use `.block-link` for a full-row link, typically in a list. Add

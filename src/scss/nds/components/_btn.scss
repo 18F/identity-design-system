@@ -112,7 +112,7 @@
   }
 
   &:focus {
-    outline: 0;
+    outline: none;
   }
 
   &:is(:focus-visible, .usa-focus) {
@@ -134,7 +134,7 @@
 .usa-button--sm,
 // Existing alert markup predates the explicit button modifiers.
 :where(.usa-alert) .usa-alert__action {
-  @include nds-button-size(nds.space(36), nds.space(12));
+  @include nds-button-size(nds.$control-height-small, nds.space(12));
 }
 
 .usa-button--md {
@@ -483,7 +483,7 @@
 
 // Override USWDS button:not([disabled]):focus, including anchor buttons.
 .usa-button:not(:disabled):focus {
-  outline: 0;
+  outline: none;
 }
 
 .usa-button:not(:disabled):is(:focus-visible, .usa-focus),

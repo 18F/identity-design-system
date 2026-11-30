@@ -30,6 +30,17 @@
         <a class="usa-button usa-button--ghost usa-button--md" href="#">{{ destination }}</a>
       </li>
       {% endfor %}
+      <li class="nds-site-header__overflow-item" hidden>
+        <details class="nds-site-header__overflow popover-menu-disclosure">
+          <summary class="usa-button usa-button--ghost usa-button--md" aria-label="More navigation links">
+            More
+            <svg class="usa-icon" aria-hidden="true" focusable="false"><use href="{{ site.baseurl }}/assets/img/nds-icons/symbols.svg#chevron-down"></use></svg>
+          </summary>
+          <div class="popover-menu">
+            <ul class="nds-site-header__overflow-list usa-list--unstyled"></ul>
+          </div>
+        </details>
+      </li>
       <li class="nds-site-header__language">
         <label class="usa-sr-only" for="site-header-language">Language</label>
         <select id="site-header-language" class="usa-button usa-button--ghost usa-button--md">
@@ -47,38 +58,3 @@
     </div>
   </nav>
 </header>
-{% unless include.markup_only %}
-<script>
-  (() => {
-    const header = document.currentScript.previousElementSibling;
-    const signIn = header.querySelector('.nds-site-header__sign-in');
-    const desktop = window.matchMedia('(min-width: 64em)');
-    // Keep a single tab stop while using the actual system button variants.
-    const syncSignIn = () => {
-      signIn.classList.toggle('usa-button--secondary', desktop.matches);
-      signIn.classList.toggle('usa-button--md', desktop.matches);
-      signIn.classList.toggle('usa-button--lg', !desktop.matches);
-    };
-    desktop.addEventListener('change', syncSignIn);
-    syncSignIn();
-    const nav = header.querySelector('.usa-nav');
-    const controls = header.querySelectorAll('button[aria-controls="site-header-navigation"]');
-    // USWDS owns the drawer, including Escape, overlay clicks, and breakpoint changes.
-    const syncExpanded = () => {
-      const expanded = String(nav.classList.contains('is-visible'));
-      controls.forEach(control => control.setAttribute('aria-expanded', expanded));
-    };
-    new MutationObserver(syncExpanded).observe(nav, { attributes: true, attributeFilter: ['class'] });
-    syncExpanded();
-
-    const language = header.querySelector('select');
-    let pointerSelection = false;
-    language.addEventListener('pointerdown', () => { pointerSelection = true; });
-    language.addEventListener('keydown', () => { pointerSelection = false; });
-    language.addEventListener('blur', () => { pointerSelection = false; });
-    language.addEventListener('change', () => {
-      if (pointerSelection) language.blur();
-    });
-  })();
-</script>
-{% endunless %}

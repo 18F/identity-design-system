@@ -25,6 +25,10 @@ pre.highlight {
   padding-block: calc(#{nds.space(24)} - #{nds.$stroke-hairline});
   padding-inline: nds.space(24);
 
+  &:focus-visible {
+    @include nds.transparent-focus-ring();
+  }
+
   code {
     color: inherit;
     font: inherit;
@@ -42,6 +46,7 @@ pre.highlight {
     color: nds.$primary-dark;
   }
 
+  .nb,
   .s2 {
     color: nds.$error-dark;
   }

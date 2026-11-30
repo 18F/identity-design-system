@@ -29,12 +29,12 @@
     color: nds.$text-primary;
   }
 
-  &:focus-visible {
-    @include nds.focus-ring();
+  &:focus {
+    outline: none;
+  }
 
-    @media (forced-colors: active) {
-      outline: nds.$stroke-control solid Highlight;
-    }
+  &:focus-visible {
+    @include nds.transparent-focus-ring();
   }
 }
 
@@ -60,10 +60,30 @@ button.link {
   cursor: pointer;
   display: inline;
   padding: 0;
+
+  // uswds-elements outlines every focused button; links keep the ring for
+  // keyboard focus only. The :focus-visible rule needs the element-qualified
+  // selector to outrank `button:not([disabled]):focus`.
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    @include nds.transparent-focus-ring();
+  }
 }
 
 .link--nowrap {
   white-space: nowrap;
+}
+
+// Primary-colored variant for contexts where the design calls for a blue
+// link (e.g. consent "Learn more" actions).
+.link--primary {
+  &,
+  &:is(:link, :visited, :hover, :active, :focus-visible) {
+    color: nds.$text-link;
+  }
 }
 
 // Full-row link with trailing chevron.
@@ -90,13 +110,9 @@ button.link {
   }
 
   &:focus-visible {
-    @include nds.focus-ring();
+    @include nds.transparent-focus-ring();
     background-color: nds.$background-primary;
     border-radius: nds.radius(16);
-
-    @media (forced-colors: active) {
-      outline: nds.$stroke-control solid Highlight;
-    }
   }
 }
 
@@ -126,7 +142,7 @@ button.link {
   z-index: 1000;
 
   &:focus {
-    @include nds.focus-ring();
+    @include nds.transparent-focus-ring();
     top: nds.space(16);
   }
 }

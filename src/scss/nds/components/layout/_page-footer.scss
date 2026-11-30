@@ -77,9 +77,9 @@ lg-nds-page-footer {
   font-size: nds.$text-label-m;
   font-weight: nds.$text-weight-label-m-emphasis;
   letter-spacing: nds.$text-letter-spacing-label;
-  min-height: nds.space(36);
+  min-height: nds.$control-height-small;
   padding: 0 nds.space(12);
-  height: nds.space(36);
+  height: nds.$control-height-small;
   overflow: visible;
 
   &:is(:link, :visited) {
@@ -144,7 +144,7 @@ lg-nds-page-footer {
   appearance: none;
   field-sizing: content;
   margin: 0;
-  padding-inline-end: nds.space(36);
+  padding-inline-end: calc(#{nds.space(24)} + #{nds.space(12)});
   text-align: start;
   width: auto;
 }

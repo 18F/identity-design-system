@@ -91,7 +91,7 @@ lg-nds-input-otp[data-enhanced='true'] .input-otp__label {
 .input-otp__slot--active {
   border-color: nds.$input-focus-border;
   box-shadow: 0 0 0 nds.$stroke-hairline nds.$input-focus-border;
-  outline: 0;
+  outline: none;
 
   @media (forced-colors: active) {
     outline: nds.$stroke-control solid Highlight;
@@ -147,7 +147,7 @@ lg-nds-input-otp[data-enhanced='true'] {
     height: 100%;
     inset: 0;
     letter-spacing: 0;
-    outline: 0;
+    outline: none;
     padding: 0;
     position: absolute;
     -webkit-text-fill-color: transparent;
@@ -171,7 +171,7 @@ lg-nds-input-otp[data-enhanced='true'] {
       ) {
       border: 0;
       box-shadow: none;
-      outline: 0;
+      outline: none;
       outline-offset: 0;
     }
   }

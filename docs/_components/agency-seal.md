@@ -46,6 +46,17 @@ Use `.agency-seal--48` (or no size modifier) in consent and agency rows.
 {% endcapture %}
 {% include helpers/code-example.html code=example %}
 
+### 80px
+
+Use `.agency-seal--80` when a heading needs a smaller seal than the 100px hero.
+
+{% capture example %}
+<span class="agency-seal agency-seal--80 agency-seal--bordered">
+  <img class="agency-seal__image" src="{{ site.baseurl }}/img/sample-agency-seal.webp" alt="U.S. General Services Administration">
+</span>
+{% endcapture %}
+{% include helpers/code-example.html code=example %}
+
 ### 100px
 
 Use `.agency-seal--100` for the hero seal above a page heading, such as

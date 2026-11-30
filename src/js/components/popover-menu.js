@@ -1,3 +1,5 @@
+import { acquireDismissal } from './menu-dismissal.js';
+
 /** @type {Map<HTMLDetailsElement, () => void>} */
 const cleanups = new Map();
 
@@ -31,6 +33,7 @@ export default {
         panel.style.setProperty('--menu-available-height', `${up ? above : below}px`);
       };
       const observer = new ResizeObserver(place);
+      const release = details.matches('.usa-phone-input__country') ? null : acquireDismissal(details);
       const sync = () => {
         observer.disconnect();
         win.removeEventListener('scroll', place, true);
@@ -45,6 +48,7 @@ export default {
       details.addEventListener('toggle', sync);
       sync();
       cleanups.set(details, () => {
+        release?.();
         details.removeEventListener('toggle', sync);
         observer.disconnect();
         win.removeEventListener('scroll', place, true);

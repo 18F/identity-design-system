@@ -125,6 +125,7 @@ Use bleed when the card surface should extend into the page gutters.
 ### With badge
 
 {% capture example %}
+<div class="stack stack--gap-12">
 <div class="card card--with-badge">
   <div class="card__body">
     <span class="badge badge--primary">New</span>
@@ -142,6 +143,7 @@ Use bleed when the card surface should extend into the page gutters.
       <p class="card__description">One-time codes are set up on this account.</p>
     </div>
   </div>
+</div>
 </div>
 {% endcapture %}
 {% include helpers/code-example.html code=example %}

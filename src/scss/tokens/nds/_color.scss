@@ -87,7 +87,7 @@ $text-disabled-invert: alpha($white, 65%);
 $background-primary: $white;
 $background-secondary: $base-lighter;
 $background-tertiary: $base-lightest;
-$background-overlay: $base-lighter;
+$background-overlay: alpha($base, 30%);
 $checkbox-hover-surface: alpha($primary-darker, 5%);
 $background-primary-invert: $black;
 $background-secondary-invert: alpha($white, 10%);

@@ -19,6 +19,7 @@ export const progress: NDSBehavior;
 export const nativeModal: NDSBehavior;
 export const toast: { on(root?: HTMLElement): void; off(root?: HTMLElement): void };
 export const popoverMenu: NDSBehavior;
+export const siteHeader: NDSBehavior;
 export const ndsFileInput: NDSBehavior;
 export const inputSsn: NDSBehavior;
 export const phoneInput: NDSBehavior;

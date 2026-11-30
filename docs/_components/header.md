@@ -33,7 +33,11 @@ In NDS, the 24px-high wordmark is centered between the Menu and Search Ghost ico
 
 ## Markup
 
-{% capture example %}{% include helpers/site-header.html markup_only=true %}{% endcapture %}
+Load the auto bundle or initialize `siteHeader.on()` with the navigation and
+popover behaviors. In NDS, destinations move into More as the row narrows;
+without the overflow enhancement, the row can wrap instead.
+
+{% capture example %}{% include helpers/site-header.html %}{% endcapture %}
 ```html
 {{ example | replace: site.baseurl, '' | strip }}
 ```

@@ -28,6 +28,41 @@ a:is(.link, .block-link):active,
   color: uswds-core.color('red-70');
 }
 
+// Legacy has no `.link` component styles; anchors fall back to the browser
+// default link color and `button.link` keeps button chrome. Give both the
+// standard USWDS link treatment.
+a.link {
+  color: uswds-core.color('primary-dark');
+
+  &:hover {
+    color: uswds-core.color('primary-darker');
+  }
+}
+
+button.link {
+  appearance: none;
+  background: none;
+  border: 0;
+  color: uswds-core.color('primary-dark');
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+  text-decoration: underline;
+
+  &:hover {
+    color: uswds-core.color('primary-darker');
+  }
+
+  &:active {
+    color: uswds-core.color('red-70');
+  }
+}
+
+.usa-accordion__button,
+.usa-accordion__content :is(code, kbd, samp) {
+  overflow-wrap: anywhere;
+}
+
 .copy--centered {
   text-align: center;
 }
@@ -287,6 +322,14 @@ dialog.modal:has(> .modal__body--media) {
     min-height: nds.space(24);
     padding-block: nds.space(4);
   }
+
+  button.popover-menu__item {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    text-align: start;
+    width: 100%;
+  }
 }
 
 .usa-phone-input__country-list {
@@ -340,4 +383,54 @@ dialog.modal:has(> .modal__body--media) {
     outline: nds.$stroke-control solid Highlight;
     outline-offset: nds.$stroke-control;
   }
+}
+
+// Legacy agency seal — same circular crop and size modifiers as NDS so seals
+// don't render at the image's natural size.
+.agency-seal {
+  background: nds.$white;
+  border-radius: nds.radius(pill);
+  box-sizing: border-box;
+  display: block;
+  flex-shrink: 0;
+  height: nds.space(48);
+  object-fit: cover;
+  overflow: hidden;
+  width: nds.space(48);
+}
+
+.agency-seal__image {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.agency-seal--bordered {
+  border: nds.$stroke-hairline solid nds.$base-lightest;
+}
+
+.agency-seal--24 {
+  height: nds.space(24);
+  width: nds.space(24);
+}
+
+.agency-seal--48 {
+  height: nds.space(48);
+  width: nds.space(48);
+}
+
+.agency-seal--80 {
+  height: nds.space(80);
+  width: nds.space(80);
+}
+
+.agency-seal--100 {
+  height: nds.space(100);
+  width: nds.space(100);
+}
+
+.agency-seal--180 {
+  height: nds.space(180);
+  width: nds.space(180);
 }

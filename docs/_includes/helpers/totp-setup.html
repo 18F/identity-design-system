@@ -35,15 +35,7 @@
             </div>
             {% assign setup_id = include.prefix | append: '-setup-code' %}
             {% assign setup_value = 'ARUNJAYMZEMMHNXIFVSJCINMMLKFD' %}
-            {% capture copy_action %}
-            <button type="button" class="usa-input__toggle" aria-label="Copy setup code" aria-controls="{{ setup_id }}">
-              <svg class="usa-icon" aria-hidden="true"><use href="{{ site.baseurl }}/assets/img/nds-icons/symbols.svg#copy"></use></svg>
-            </button>
-            {% endcapture %}
-            <lg-clipboard-button class="display-block width-full" clipboard-text="{{ setup_value }}" data-nds-copy>
-              {% include helpers/text-input.html id=setup_id label="Setup code" attributes="readonly" value=setup_value trailing_action=copy_action %}
-              <span role="status" data-copy-error></span>
-            </lg-clipboard-button>
+            {% include helpers/field-readout-copy.html id=setup_id label="Setup code" copy_label="Copy setup code" value=setup_value feedback="toast" %}
           </div>
         </li>
         <li>
@@ -77,5 +69,6 @@
       <button type="button" class="usa-button usa-button--tertiary usa-button--lg">Choose another method</button>
     </div>
   </div>
-  <div class="toast" data-open="false" role="status"><span class="toast__text"></span></div>
+  <span class="usa-sr-only" id="{{ include.prefix }}-copy-status" role="status"></span>
+  <div class="toast" data-toast-status="{{ include.prefix }}-copy-status" aria-hidden="true"><span class="toast__text">Setup code copied</span></div>
 </form>

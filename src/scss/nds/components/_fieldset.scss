@@ -2,8 +2,7 @@
 //
 // Restyles the USWDS fieldset BEM rather than shipping a separate flat
 // primitive. `.usa-legend` defaults to a Heading/XS; the
-// `.usa-legend--label` variant renders a bold, sentence-case legend styled like
-// a form label, for grouped controls that read better with a plain heading. The
+// `.usa-legend--label` variant changes layout without changing typography. The
 // `.usa-hint` treatment (see components/input/_base.scss) covers group hint text.
 //
 // Loaded after `@forward 'uswds'`, so these ties win by source order.
@@ -21,6 +20,26 @@
   margin-top: nds.space(12);
 }
 
+// A fieldset-level hint aligns with the legend text, matching the legend's
+// inset, and uses body/regular type. Hints inside `.usa-form-group` are
+// unaffected.
+.usa-fieldset > .usa-hint {
+  font-size: nds.$text-body-m;
+  padding-inline-start: nds.$field-padding-inline + nds.$stroke-hairline;
+}
+
+// A hint directly after the legend sits tighter than the label/hint rhythm:
+// the legend's margin is reduced to 4px and the hint's own top margin is
+// removed. The hint renders as a block (inline spans ignore vertical margins).
+.usa-fieldset > .usa-legend:has(+ .usa-hint) {
+  margin-block-end: nds.space(4);
+}
+
+.usa-fieldset > .usa-legend + .usa-hint {
+  display: block;
+  margin-block-start: 0;
+}
+
 .usa-legend {
   border-bottom: 0;
   color: nds.$text-primary;
@@ -35,19 +54,11 @@
   text-transform: none;
 }
 
-// The label variant is a plain form label, without a divider.
+// The label variant shares the default legend's text style; it differs only
+// in layout (left-aligned, content-width, tighter spacing) and has no divider.
 .usa-legend--label {
-  border-bottom: 0;
-  color: nds.$black;
-  font-family: nds.$font-family;
-  font-size: nds.$text-label-m;
-  font-weight: nds.$text-weight-label-m-emphasis;
-  letter-spacing: nds.$text-letter-spacing-label;
-  line-height: nds.$text-line-height-body;
   margin: 0 0 nds.space(8);
   max-width: none;
-  padding: 0;
   text-align: left;
-  text-transform: none;
   width: auto;
 }

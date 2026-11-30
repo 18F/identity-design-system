@@ -1,3 +1,5 @@
+import { showToast } from './toast.js';
+
 /** @type {Map<Element, () => void>} */
 const cleanups = new Map();
 
@@ -19,32 +21,30 @@ export default {
         submit.disabled = !nickname.value.trim() || !code.validity.valid;
       };
       const toast = form.querySelector('.toast');
-      const message = toast?.querySelector('.toast__text');
       const error = form.querySelector('[data-copy-error]');
-      let timer = 0;
-      const close = () => {
-        window.clearTimeout(timer);
-        toast?.setAttribute('data-open', 'false');
-        if (message) message.textContent = '';
+      /** @type {(() => void) | undefined} */
+      let close;
+      /** @param {Event} event */
+      const reset = event => {
+        setTimeout(() => { if (!event.defaultPrevented && cleanups.has(form)) update(); }, 0);
       };
       const copied = () => {
-        close();
         if (error) error.textContent = '';
-        if (message) message.textContent = 'Setup code copied';
-        toast?.setAttribute('data-open', 'true');
-        timer = window.setTimeout(close, 3000);
+        if (toast instanceof HTMLElement) close = showToast(toast, form);
       };
       const failed = () => {
-        close();
+        close?.();
         if (error)
           error.textContent = 'Copy unavailable. Select the setup code and copy it manually.';
       };
       update();
       form.addEventListener('input', update);
+      form.addEventListener('reset', reset);
       form.addEventListener('nds:copied', copied);
       form.addEventListener('nds:copy-error', failed);
       cleanups.set(form, () => {
-        close();
+        close?.();
+        form.removeEventListener('reset', reset);
         form.removeEventListener('input', update);
         form.removeEventListener('nds:copied', copied);
         form.removeEventListener('nds:copy-error', failed);

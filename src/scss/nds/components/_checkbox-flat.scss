@@ -17,7 +17,7 @@ $flat-checkbox-control-border-width: nds.$stroke-control;
 $flat-checkbox-checkmark-size: nds.space(16);
 $flat-checkbox-label-gap: nds.space(12);
 $flat-checkbox-label-margin-top: nds.space(12);
-$flat-checkbox-max-width: 20rem;
+
 $flat-checkbox-tile-padding: nds.space(24);
 $flat-checkbox-bordered-inset: nds.space(24) - $flat-checkbox-border-width;
 $flat-checkbox-tablet-breakpoint: nds.$breakpoint-small;
@@ -135,7 +135,7 @@ $flat-checkbox-indeterminate: icon.$minus-white;
 
   &:focus {
     @include flat-checkbox-format-input() {
-      outline: 0;
+      outline: none;
     }
   }
 
@@ -348,7 +348,6 @@ $flat-checkbox-indeterminate: icon.$minus-white;
 .checkbox__input--tile + .checkbox__label {
   display: block;
   margin-top: nds.space(8);
-  max-width: $flat-checkbox-max-width;
   padding: $flat-checkbox-tile-padding;
   padding-left: calc(
     #{$flat-checkbox-tile-padding} + #{$flat-checkbox-size} + #{$flat-checkbox-label-gap}
@@ -373,13 +372,9 @@ $flat-checkbox-indeterminate: icon.$minus-white;
 
   .checkbox__image {
     float: left;
+    height: auto;
     margin-right: nds.space(8);
-    width: 1.5rem;
-
-    @media (min-width: $flat-checkbox-tablet-breakpoint) {
-      padding-top: nds.space(4);
-      width: 2.625rem;
-    }
+    width: nds.space(24);
   }
 
   .checkbox__label--text {
@@ -402,7 +397,7 @@ $flat-checkbox-indeterminate: icon.$minus-white;
 .checkbox__input--bordered + .checkbox__label {
   display: table;
   margin: nds.space(8) 0;
-  max-width: $flat-checkbox-max-width;
+  width: 100%;
   padding: $flat-checkbox-bordered-inset;
   padding-left: $flat-checkbox-bordered-inset + $flat-checkbox-size + $flat-checkbox-label-gap;
 

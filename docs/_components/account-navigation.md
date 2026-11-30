@@ -13,24 +13,67 @@ fills the viewport.
 ## Header
 
 The header holds the logo and a user menu. The menu is a native `<details>`
-disclosure, so it opens on click without JavaScript; the chevron rotates while
-it is open.
+disclosure using the Popover menu panel, so it opens on click without
+JavaScript and flips or shifts to stay inside the viewport; the chevron
+rotates while it is open. Below `768px` the user menu is hidden and a
+`.account-mobile-menu` icon button takes its place, opening the account
+sections and sign out in a panel.
 
 {% capture example %}
 <header class="account-header">
-  <button type="button" class="usa-button usa-button--unstyled account-header__logo-link" aria-label="Login.gov home">
+  <a href="{{ site.baseurl }}/" class="account-header__logo-link" aria-label="Login.gov home">
     <img class="account-header__logo" src="{{ site.baseurl }}/assets/img/login-gov-logo.svg" alt="Login.gov">
-  </button>
+  </a>
   <div class="account-header__actions">
-    <details class="account-header__menu">
+    <details class="account-header__menu popover-menu-disclosure">
       <summary class="account-header__menu-button">
         <span class="account-header__menu-email">user@example.gov</span>
         <svg class="usa-icon account-header__menu-chevron" aria-hidden="true" role="img"><use xlink:href="{{ site.baseurl }}/assets/img/nds-icons/symbols.svg#chevron-down"></use></svg>
       </summary>
-      <div class="account-mobile-menu__panel">
+      <div class="popover-menu popover-menu--right">
         <form class="account-mobile-menu__logout-form" method="post">
-          <button type="button" class="account-nav__link account-mobile-menu__logout-button">Sign out</button>
+          <button type="button" class="popover-menu__item">Sign out</button>
         </form>
+      </div>
+    </details>
+    <details class="account-mobile-menu popover-menu-disclosure">
+      <summary class="account-mobile-menu__summary" aria-label="Account menu">
+        <img class="usa-icon" src="{{ site.baseurl }}/assets/img/nds-icons/library/menu.svg" alt="">
+      </summary>
+      <div class="popover-menu account-mobile-menu__panel">
+        <nav class="account-nav account-nav--mobile" aria-label="Account">
+          <ul class="account-nav__list">
+            <li class="account-nav__item">
+              <a href="{{ site.baseurl }}/dashboard-home/" class="account-nav__link">
+                <img class="usa-icon" src="{{ site.baseurl }}/assets/img/nds-icons/library/house.svg" style="--account-nav-current-icon: url('{{ site.baseurl }}/assets/img/nds-icons/library/house-filled.svg')" alt="">
+                Home
+              </a>
+            </li>
+            <li class="account-nav__item">
+              <a href="{{ site.baseurl }}/account/" class="account-nav__link account-nav__link--current" aria-current="page">
+                <img class="usa-icon" src="{{ site.baseurl }}/assets/img/nds-icons/library/profile-circle.svg" style="--account-nav-current-icon: url('{{ site.baseurl }}/assets/img/nds-icons/library/profile-circle-filled.svg')" alt="">
+                Account
+              </a>
+            </li>
+            <li class="account-nav__item">
+              <a href="{{ site.baseurl }}/authentication-methods/" class="account-nav__link">
+                <img class="usa-icon" src="{{ site.baseurl }}/assets/img/nds-icons/library/lock.svg" style="--account-nav-current-icon: url('{{ site.baseurl }}/assets/img/nds-icons/library/lock-filled.svg')" alt="">
+                Security
+              </a>
+            </li>
+            <li class="account-nav__item">
+              <a href="{{ site.baseurl }}/history/" class="account-nav__link">
+                <img class="usa-icon" src="{{ site.baseurl }}/assets/img/nds-icons/library/clock.svg" style="--account-nav-current-icon: url('{{ site.baseurl }}/assets/img/nds-icons/library/clock-filled.svg')" alt="">
+                History
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <div class="account-mobile-menu__logout">
+          <form class="account-mobile-menu__logout-form" method="post">
+            <button type="button" class="account-nav__link account-mobile-menu__logout-button">Sign out</button>
+          </form>
+        </div>
       </div>
     </details>
   </div>

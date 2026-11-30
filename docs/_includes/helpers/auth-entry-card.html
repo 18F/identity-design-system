@@ -2,7 +2,7 @@
   <div class="auth">
     {% if include.agency %}
     <div class="stack stack--align-center stack--gap-8">
-      <span class="agency-seal agency-seal--100 agency-seal--bordered" aria-hidden="true">
+      <span class="agency-seal agency-seal--100 agency-seal--bordered auth-entry__seal" aria-hidden="true">
         {% if include.seal %}<img class="agency-seal__image" src="{{ site.baseurl }}/img/{{ include.seal }}" alt="">{% endif %}
       </span>
       <div class="copy copy--centered"><strong>{{ include.agency }}</strong></div>
@@ -13,14 +13,10 @@
     </div>
     <div class="form">
       <div class="stack">
-        <div class="usa-form-group usa-input-group--floating">
-          <input class="usa-input" id="{{ include.id_prefix }}-email" type="email" autocomplete="username" placeholder=" " value="user@example.com">
-          <label class="usa-label" for="{{ include.id_prefix }}-email">Email</label>
-        </div>
-        <div class="usa-form-group usa-input-group--floating">
-          <input class="usa-input" id="{{ include.id_prefix }}-password" type="password" autocomplete="current-password" placeholder=" " value="example-password-only">
-          <label class="usa-label" for="{{ include.id_prefix }}-password">Password</label>
-        </div>
+        {% assign email_id = include.id_prefix | append: '-email' %}
+        {% assign password_id = include.id_prefix | append: '-password' %}
+        {% include helpers/text-input.html id=email_id label="Email" type="email" attributes='autocomplete="username"' value="user@example.com" %}
+        {% include helpers/text-input.html id=password_id label="Password" type="password" attributes='autocomplete="current-password"' value="example-password-only" %}
         <button type="button" class="link">Forgot password?</button>
       </div>
       <div class="actions">
@@ -29,7 +25,7 @@
       </div>
     </div>
     <p class="copy copy--muted copy--centered">This site is protected by reCAPTCHA.</p>
-    <hr class="divider">
-    <button type="button" class="usa-button usa-button--tertiary usa-button--lg">Sign in with government employee ID</button>
+    <hr class="divider auth-entry__desktop-only">
+    <button type="button" class="usa-button usa-button--tertiary usa-button--lg auth-entry__desktop-only">Sign in with government employee ID</button>
   </div>
 </div>

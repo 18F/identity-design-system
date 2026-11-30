@@ -14,9 +14,8 @@ The `.history` layout stacks `.history__section` groups. Each section has a
 `.history-row__content` holds a `.history-row__title` and one or more
 `.history-row__meta` lines (when it happened and where it came from).
 
-This is a page-level layout for the account shell's main column. It is
-constrained to a fixed content width and centered, so the preview below may
-appear narrower than it would on a full account page.
+This page-level layout fills the account shell's main column up to a maximum
+width. In wider columns, the layout is centered.
 
 {% capture example %}
 <div class="history">

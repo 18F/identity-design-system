@@ -30,12 +30,12 @@
                 <svg width="20" height="20" aria-hidden="true" focusable="false"><use href="{{ site.baseurl }}/assets/img/nds-icons/symbols.svg#external-link"></use></svg>
               </a>
               {% else %}
-              <details class="connected-service__menu" name="connected-service-actions">
+              <details class="connected-service__menu popover-menu-disclosure" name="connected-service-actions">
                 <summary class="usa-button usa-button--secondary usa-button--icon-only" aria-label="Actions for {{ agency[0] }}">
                   <svg class="usa-icon" aria-hidden="true" focusable="false"><use href="{{ site.baseurl }}/assets/img/nds-icons/symbols.svg#ellipse"></use></svg>
                 </summary>
                 <div class="popover-menu">
-                  <button type="button" class="usa-button usa-button--tertiary" aria-label="Disconnect {{ agency[0] }}">Disconnect</button>
+                  <button type="button" class="popover-menu__item connected-service__menu-item--danger" aria-label="Disconnect {{ agency[0] }}">Disconnect</button>
                 </div>
               </details>
               {% endif %}

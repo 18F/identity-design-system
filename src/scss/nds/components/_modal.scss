@@ -39,7 +39,7 @@ body:has(dialog.modal:modal) {
 
   // The scrim tints the page without blurring it.
   &::backdrop {
-    background: nds.$base-lighter;
+    background: nds.$background-overlay;
     opacity: 0;
     transition:
       opacity nds.$tr-duration-md nds.$tr-easing-cubic,

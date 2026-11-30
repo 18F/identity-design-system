@@ -38,7 +38,10 @@ $nds-tooltip-gap: nds.space(8);
   opacity: 0;
   padding: nds.space(8) nds.space(12);
   position: absolute;
-  transition: opacity 0.08s ease-in-out;
+  // Keep the short fade local: it should not delay reading a tooltip on focus.
+  @media (prefers-reduced-motion: no-preference) {
+    transition: opacity 80ms ease-in-out;
+  }
   white-space: normal;
   overflow-wrap: anywhere;
   text-align: start;

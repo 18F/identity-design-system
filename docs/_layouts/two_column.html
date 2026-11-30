@@ -6,21 +6,84 @@ layout: base
 {% include header.html %}
 
 <main class="padding-y-4">
-  <div class="grid-container">
-    <div class="grid-row grid-gap">
-      <aside class="tablet:grid-col-3">
+  <div class="grid-container docs-shell">
+    <aside class="docs-rail">
+      <button type="button" class="usa-button usa-button--outline usa-button--sm docs-nav-toggle" aria-expanded="false" aria-controls="docs-nav-panel">
+        {{ page.collection | default: 'Menu' | capitalize }}
+      </button>
+      <div id="docs-nav-panel" class="docs-nav-panel" hidden>
         {% include sidenav.html %}
-      </aside>
-
-      <div class="tablet:grid-col-9 usa-prose">
-        <h1>{{ page.title }}</h1>
-
-        {% if page.lead %}
-          <p class="usa-intro">{{ page.lead }}</p>
-        {% endif %}
-
-        {{ content }}
       </div>
+    </aside>
+
+    <div class="docs-content usa-prose">
+      <h1>{{ page.title }}</h1>
+
+      {% if page.lead %}
+        <p class="usa-intro">{{ page.lead }}</p>
+      {% endif %}
+
+      {{ content }}
     </div>
   </div>
 </main>
+
+<style>
+  .docs-shell {
+    max-width: none;
+  }
+  .docs-rail,
+  .docs-content {
+    min-width: 0;
+  }
+  @media (width >= 1024px) {
+    .docs-shell {
+      align-items: start;
+      column-gap: 1.5rem;
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+    }
+    .docs-rail {
+      max-height: calc(100dvh - 2rem);
+      overflow-y: auto;
+      position: sticky;
+      top: 1rem;
+    }
+    .docs-nav-toggle {
+      display: none;
+    }
+    .docs-nav-panel {
+      display: block;
+    }
+  }
+  @media (width < 1024px) {
+    .docs-rail {
+      margin-bottom: 1.5rem;
+    }
+    .docs-nav-toggle {
+      width: 100%;
+    }
+    .docs-nav-panel {
+      margin-top: 0.5rem;
+    }
+  }
+  .docs-content > p,
+  .docs-content > ul li,
+  .docs-content > ol li,
+  .docs-content .usa-paragraph,
+  .docs-content .usa-intro {
+    max-width: none;
+  }
+</style>
+<script>
+  (function () {
+    var toggle = document.querySelector('.docs-nav-toggle');
+    var panel = document.getElementById('docs-nav-panel');
+    if (!toggle || !panel) return;
+    toggle.addEventListener('click', function () {
+      var open = panel.hidden;
+      panel.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+  })();
+</script>

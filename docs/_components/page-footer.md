@@ -73,7 +73,7 @@ screens the copy sits on the left and the action on the right. Below the
 <lg-nds-page-footer>
   <div class="page-footer__experience-notice" role="region" aria-label="Interface preference">
     <p class="copy copy--muted margin-bottom-0">
-      You are part of a group experiencing <a href="#" class="usa-link link--nowrap">our refreshed interface</a>.
+      You are part of a group experiencing <a href="#" class="link link--nowrap">our refreshed interface</a>.
     </p>
     <form class="display-inline" action="#" method="post" data-preview-switch-interface>
       <button type="submit" class="usa-button usa-button--unstyled">Switch to legacy</button>

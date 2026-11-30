@@ -71,13 +71,15 @@
 
     const panel = link.closest('.page-footer__popover:popover-open');
     if (panel instanceof HTMLElement) panel.hidePopover();
-    const rail = link.closest('.nds-side-nav');
+    const rail = link.closest('.nds-side-nav, .account-nav');
     if (rail) {
+      const accountNav = rail.classList.contains('account-nav');
       for (const item of rail.querySelectorAll('a[href]')) {
         const current = item === link;
         if (current) item.setAttribute('aria-current', 'page');
         else item.removeAttribute('aria-current');
         item.classList.toggle('usa-current', current);
+        item.classList.toggle('account-nav__link--current', accountNav && current);
       }
     }
     const href = link.getAttribute('href');

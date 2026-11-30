@@ -20,7 +20,7 @@ $nds-input-pad-x: nds.$field-padding-inline;
 @mixin nds-input-focus-ring($color: nds.$base-darkest) {
   border-color: $color;
   box-shadow: inset 0 0 0 $nds-input-border-width $color;
-  outline: 0;
+  outline: none;
 
   @media (forced-colors: active) {
     &:is(:focus-visible, .usa-focus) {

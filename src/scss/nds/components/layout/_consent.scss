@@ -115,7 +115,7 @@ $consent-rule: nds.$stroke-hairline solid nds.$border-tertiary;
   }
 
   &:focus {
-    outline: 0;
+    outline: none;
   }
 
   &:focus-visible {
@@ -154,8 +154,11 @@ $consent-rule: nds.$stroke-hairline solid nds.$border-tertiary;
   color: nds.$black;
   flex: 0 0 auto;
   height: nds.space(20);
-  transition: nds.$transition;
   width: nds.space(20);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform nds.$tr-duration-md nds.$tr-easing-cubic;
+  }
 
   .consent-service[open] & {
     transform: rotate(180deg);
@@ -177,8 +180,7 @@ $consent-rule: nds.$stroke-hairline solid nds.$border-tertiary;
 }
 
 .consent-service__label,
-.consent-service__text,
-.consent-service__link {
+.consent-service__text {
   @include service.text();
 }
 
@@ -238,15 +240,4 @@ $consent-rule: nds.$stroke-hairline solid nds.$border-tertiary;
 
 .consent-service__text {
   @include service.muted();
-}
-
-// The design colors this link primary blue, unlike the default black inline
-// link.
-.consent-service__link {
-  align-self: flex-start;
-
-  &,
-  &:is(:link, :visited, :hover, :active) {
-    color: nds.$primary;
-  }
 }

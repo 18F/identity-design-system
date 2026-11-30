@@ -35,7 +35,7 @@ $size: nds.space(20);
       flex: 0 0 $size;
       height: $size;
       margin: nds.space(2) 0 0;
-      outline: 0;
+      outline: none;
       padding: nds.space(2);
       position: static;
       width: $size;
@@ -68,7 +68,7 @@ $size: nds.space(20);
 
   #{$input}[type='radio']:is(:focus-visible, .usa-focus) + #{$label}::before {
     @include nds.focus-ring();
-    outline: 0;
+    outline: none;
   }
 
   @media (forced-colors: active) {

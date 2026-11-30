@@ -22,19 +22,8 @@ so users can select and copy its value.
 Use the input's trailing action for the [Clipboard button]({{ site.baseurl }}/clipboard-button/).
 After a successful copy, the icon briefly changes to a checkmark.
 
-{% capture copy_action %}
-<button type="button" class="usa-input__toggle" aria-label="Copy setup code" aria-controls="fr2">
-  <span class="clipboard-label" aria-hidden="true">
-    <span><svg class="usa-icon display-block" focusable="false" width="20" height="20"><use href="{{ site.baseurl }}/assets/img/nds-icons/symbols.svg#copy"></use></svg></span>
-    <span data-copy-confirmation hidden><svg class="usa-icon display-block" focusable="false" width="20" height="20"><use href="{{ site.baseurl }}/assets/img/nds-icons/symbols.svg#checkmark"></use></svg></span>
-  </span>
-</button>
-{% endcapture %}
 {% capture example %}
-<lg-clipboard-button class="display-block" data-nds-copy clipboard-text="{{ setup_code }}">
-  {% include helpers/text-input.html id="fr2" label="Setup code" attributes="readonly" value=setup_code trailing_action=copy_action %}
-  <span role="status" data-copy-status></span>
-</lg-clipboard-button>
+{% include helpers/field-readout-copy.html id="fr2" label="Setup code" copy_label="Copy setup code" value=setup_code %}
 {% endcapture %}
 {% include helpers/code-example.html code=example %}
 

@@ -10,7 +10,7 @@
 @use '../btn' as button;
 
 $account-nav-breakpoint-m: nds.$breakpoint-medium;
-$account-nav-width: 252px;
+$account-nav-width: 15.75rem;
 
 .account-header {
   align-items: center;
@@ -30,14 +30,19 @@ $account-nav-width: 252px;
   display: inline-flex;
   flex: 0 0 auto;
   min-width: 0;
+}
+
+// The home wordmark is the same navigation target in all three shells.
+.account-header__logo-link,
+.auth-page__logo-banner-link {
+  border-radius: nds.radius(4);
+
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
 
   &:focus-visible {
-    @include nds.focus-ring();
-
-    @media (forced-colors: active) {
-      outline: nds.$stroke-control solid Highlight;
-      outline-offset: nds.space(2);
-    }
+    @include nds.transparent-focus-ring();
   }
 }
 
@@ -91,7 +96,7 @@ $account-nav-width: 252px;
   }
 
   &:focus {
-    outline: 0;
+    outline: none;
   }
 
   &:focus-visible {
@@ -111,7 +116,10 @@ $account-nav-width: 252px;
 
 .account-header__menu-chevron {
   flex: 0 0 auto;
-  transition: nds.$transition;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform nds.$tr-duration-md nds.$tr-easing-cubic;
+  }
 
   .account-header__menu[open] & {
     transform: rotate(180deg);
@@ -220,7 +228,7 @@ $account-nav-width: 252px;
   }
 
   &:focus {
-    outline: 0;
+    outline: none;
   }
 
   &:focus-visible {
@@ -316,20 +324,8 @@ $account-nav-width: 252px;
   }
 }
 
-.account-mobile-menu__panel {
-  background: nds.$white;
-  border: nds.$stroke-hairline solid nds.alpha(nds.$black, 10%);
-  border-radius: nds.radius(24);
-  box-shadow: nds.$shadow-large;
-  box-sizing: border-box;
-  max-height: calc(100vh - #{nds.space(120)});
+.account-mobile-menu > .account-mobile-menu__panel {
   min-width: min(20rem, calc(100vw - #{nds.space(32)}));
-  overflow: auto;
-  padding: nds.space(8);
-  position: absolute;
-  right: 0;
-  top: calc(100% + #{nds.space(8)});
-  z-index: 10;
 }
 
 .account-nav--mobile {

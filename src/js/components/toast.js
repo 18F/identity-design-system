@@ -8,12 +8,18 @@ function activate(event) {
   if (!button) return;
   const doc = button.ownerDocument;
   const toast = doc.getElementById(button.getAttribute('data-show-toast') || '');
+  if (toast) showToast(toast, button);
+}
+
+/** @param {HTMLElement} toast @param {Element} origin */
+export function showToast(toast, origin) {
+  const doc = toast.ownerDocument;
   const status = doc.getElementById(toast?.dataset.toastStatus || '');
   const message = toast?.querySelector('.toast__text')?.textContent;
   if (!toast || !status || !message) return;
 
   current.get(doc)?.(true);
-  const dialog = button.closest('dialog:modal');
+  const dialog = origin.closest('dialog:modal');
   const host = dialog || doc.body;
   const fixed = getComputedStyle(toast).position === 'fixed';
   /** @type {Array<() => void>} */
@@ -21,11 +27,9 @@ function activate(event) {
   /** @param {HTMLElement} element */
   function moveToHost(element) {
     if (element.parentElement === host) return;
-    if (dialog) {
-      const slot = doc.createComment('toast origin');
-      element.before(slot);
-      restore.push(() => slot.replaceWith(element));
-    }
+    const slot = doc.createComment('toast origin');
+    element.before(slot);
+    restore.push(() => slot.replaceWith(element));
     host.append(element);
   }
   if (status.closest('dialog') !== dialog) moveToHost(status);
@@ -66,6 +70,7 @@ function activate(event) {
   }
   current.set(doc, dismiss);
   dialog?.addEventListener('close', onClose);
+  return () => dismiss(true);
 }
 
 export default {

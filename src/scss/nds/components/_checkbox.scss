@@ -101,7 +101,7 @@ $nds-checkbox-border-width: nds.$stroke-control;
 // Clear USWDS's outline on `:focus`, then draw the ring on
 // `:focus-visible`/`.usa-focus` (both later at matching (0,3,1)).
 .usa-checkbox__input[type='checkbox']:focus + .usa-checkbox__label::before {
-  outline: 0;
+  outline: none;
 }
 
 .usa-checkbox__input[type='checkbox']:is(:focus-visible, .usa-focus)

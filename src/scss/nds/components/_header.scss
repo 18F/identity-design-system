@@ -117,8 +117,11 @@
     }
   }
 
-  // USWDS switches its navigation behavior at the desktop breakpoint.
-  @media (width < 64em) {
+  // USWDS switches its navigation behavior at the desktop breakpoint. Below
+  // the compact breakpoint the header collapses to the mobile drawer; between
+  // compact and desktop it keeps the row layout and overflows links into the
+  // "..." menu instead.
+  @media (width <= #{nds.$header-compact-breakpoint}) {
     border-bottom: 0;
 
     .usa-navbar,
@@ -200,7 +203,7 @@
     }
   }
 
-  @media (width >= 64em) {
+  @media (width > #{nds.$header-compact-breakpoint}) {
     align-items: center;
     display: flex;
     gap: nds.space(24);
@@ -214,6 +217,7 @@
     }
     .usa-navbar {
       display: flex;
+      flex: none;
       min-height: 0;
       padding: 0;
     }
@@ -221,10 +225,21 @@
       align-items: center;
       border: 0;
       display: flex;
+      // USWDS keeps the drawer's column direction below its desktop
+      // breakpoint; the mid-tier row needs it back.
       flex: 1;
+      flex-flow: row nowrap;
+      // The collapse script needs the remaining row width, not the nav's
+      // intrinsic width with all destination links still present.
+      min-width: 0;
       gap: nds.space(8);
       float: none;
+      // USWDS clips the absolutely positioned popover panels to the nav box.
+      overflow: visible;
       padding: 0;
+      // USWDS absolutely positions the drawer below 64em; the row layout
+      // needs it back in flow.
+      position: relative;
       width: auto;
     }
     .usa-menu-btn,
@@ -241,9 +256,81 @@
       flex-direction: row;
     }
     .nds-site-header__actions {
+      flex: none;
       flex-wrap: nowrap;
       margin-block-start: 0;
       margin-inline-start: auto;
+    }
+  }
+
+  // "..." overflow: nav links that do not fit in the mid tier collect in this
+  // popover menu. The wrapping list item stays hidden unless the script moves
+  // links into it.
+  .nds-site-header__overflow {
+    position: relative;
+
+    &[open] > summary .usa-icon {
+      transform: rotate(180deg);
+    }
+
+    > summary {
+      list-style: none;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+    }
+  }
+
+  .nds-site-header__overflow-list {
+    display: flex;
+    flex-direction: column;
+    gap: nds.space(4);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    // The language control can collapse into the menu at the smallest mid
+    // widths; keep it a full-width row like the link items.
+    .nds-site-header__language {
+      select {
+        width: 100%;
+      }
+    }
+  }
+
+  // Mid tier (compact to desktop): row layout with tighter gutters; the links
+  // list never wraps — the script moves overflowing links into the menu.
+  @media (width > #{nds.$header-compact-breakpoint}) and (width < 64em) {
+    --nds-header-overflow: 1;
+
+    gap: nds.space(12);
+    padding-inline: nds.space(12);
+
+    &:not([data-header-ready]) {
+      flex-wrap: wrap;
+
+      .usa-nav {
+        flex: 1 0 100%;
+        flex-wrap: wrap;
+      }
+
+      .nds-site-header__links {
+        flex: auto;
+        flex-wrap: wrap;
+      }
+    }
+
+    .nds-site-header__links {
+      flex: 1 1 0;
+      flex-wrap: nowrap;
+      min-width: 0;
+
+      // Keep items at their natural width so the script can measure how many
+      // links actually fit before moving the rest into the overflow menu.
+      > li {
+        flex: none;
+      }
     }
   }
 }

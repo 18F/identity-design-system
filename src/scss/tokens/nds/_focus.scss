@@ -4,7 +4,12 @@
 
 @mixin focus-ring {
   box-shadow: $shadow-focus;
-  outline: 0;
+  outline: none;
+
+  @media (forced-colors: active) {
+    outline: surface.$stroke-control solid Highlight;
+    outline-offset: surface.$stroke-control;
+  }
 }
 
 // Separate the navy edge from translucent surfaces so it cannot bleed through

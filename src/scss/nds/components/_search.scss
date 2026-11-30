@@ -17,7 +17,7 @@ $nds-search-border-width: nds.$stroke-hairline;
 $nds-search-border-width-focus: nds.$stroke-control;
 $nds-search-height: nds.space(56);
 $nds-search-height-big: nds.space(64);
-$nds-search-submit-size: nds.space(36);
+$nds-search-submit-size: nds.$control-height-small;
 $nds-search-submit-inset: nds.space(8);
 
 // Composed Search: the shared field and Primary icon button
@@ -68,7 +68,7 @@ $nds-search-icon: icon.$search-white;
 @mixin nds-search-input-focus-ring($color: nds.alpha(nds.$black, 85%)) {
   border-color: $color;
   box-shadow: 0 0 0 $nds-search-border-width $color;
-  outline: 0;
+  outline: none;
 }
 
 .usa-search {
@@ -117,7 +117,7 @@ $nds-search-icon: icon.$search-white;
     &:is(.usa-search__input, [type='search']):is(:focus, :focus-visible) {
       @include nds-search-input-focus-ring();
 
-      outline: 0;
+      outline: none;
     }
   }
 

@@ -44,6 +44,39 @@ describe('accessibility', () => {
     for (const slug of migrated) assert(paths.includes(`/${slug}/`), `Missing page: ${slug}`);
   });
 
+  it('keeps the header wordmark and row controls in separate, visible hit areas', async () => {
+    const page = await browser.newPage();
+    try {
+      await page.goto(`http://localhost:${port}/embeds/header/mobile/`, { waitUntil: 'networkidle0' });
+      for (const width of [1024, 850, 700, 570, 500, 481, 800]) {
+        await page.setViewport({ width, height: 600 });
+        await page.evaluate(() => new Promise<void>(resolve =>
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+        const problem = await page.evaluate(() => {
+          const header = document.querySelector('.nds-site-header')!;
+          const controls = header.querySelectorAll<HTMLElement>(
+            '.usa-navbar .usa-logo img, .nds-site-header__links > li > a, summary, ' +
+            '.nds-site-header__links > li > select, .nds-site-header__actions > a',
+          );
+          let end = 0;
+          for (const el of controls) {
+            if (!el.checkVisibility()) continue;
+            const { left, right, top, height } = el.getBoundingClientRect();
+            if (left < end || right > innerWidth) return el.outerHTML;
+            for (const x of [left + 2, right - 2]) {
+              if (!el.contains(document.elementFromPoint(x, top + height / 2))) return el.outerHTML;
+            }
+            end = right;
+          }
+          return null;
+        });
+        assert.equal(problem, null, `Collision or clipping at ${width}px: ${problem}`);
+      }
+    } finally {
+      await page.close();
+    }
+  });
+
   for (const path of [...paths, ...migrated.map((slug) => `/${slug}/?ui_test_bucket=legacy`)]) {
     test(path, async () => {
       const page = await browser.newPage();

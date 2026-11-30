@@ -140,53 +140,12 @@ $connected-services-breakpoint-m: nds.$breakpoint-medium;
   }
 }
 
-.connected-service__menu-button {
-  align-items: center;
-  border-radius: nds.radius(pill);
-  color: nds.$black;
-  cursor: pointer;
-  display: flex;
-  height: nds.space(40);
-  justify-content: center;
-  list-style: none;
-  min-width: nds.space(40);
-  padding-inline: nds.space(12);
-  transition: nds.$transition;
-
-  &::-webkit-details-marker {
-    display: none;
-  }
-
-  &:hover,
-  &:active {
-    background: nds.alpha(nds.$black, 5%);
-  }
-
-  &:focus {
-    outline: 0;
-  }
-
-  &:focus-visible {
-    @include nds.focus-ring();
-    background: nds.alpha(nds.$black, 5%);
-  }
-}
-
-.connected-service__menu-panel {
-  @include service.panel();
-
-  position: absolute;
-  right: 0;
-  top: calc(100% + #{nds.space(4)});
-  z-index: 2;
-}
-
-.connected-service__menu-item--danger {
+.connected-services .connected-service__menu-item--danger {
   &,
   &:is(:link, :visited),
   &:hover,
   &:active {
-    color: nds.$secondary;
+    color: nds.$text-destructive;
   }
 }
 
@@ -276,11 +235,6 @@ $connected-services-breakpoint-m: nds.$breakpoint-medium;
     .connected-services__panel .connected-service__actions {
       grid-column: 2;
     }
-    .connected-service__menu .popover-menu {
-      left: 0;
-      right: auto;
-      min-width: 0;
-    }
   }
   .connected-services__list {
     @include service.panel-mobile();
@@ -292,10 +246,5 @@ $connected-services-breakpoint-m: nds.$breakpoint-medium;
 
   .connected-service__actions {
     @include service.actions-mobile();
-  }
-
-  .connected-service__menu-panel {
-    left: 0;
-    right: auto;
   }
 }

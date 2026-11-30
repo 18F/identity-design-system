@@ -3,7 +3,7 @@
 // Crops the image to a pill and covers the circle. The fill behind the image
 // varies per agency, so it is set with `--nds-agency-seal-bg` rather than
 // per-agency classes. Size modifiers match the sizes in use: 24 (header),
-// 48 (agency rows, the default), 100 (hero), and 180 (welcome collage). Works
+// 48 (agency rows, the default), 80, 100 (hero), and 180 (welcome collage). Works
 // on a wrapper with an `.agency-seal__image` child, or directly on an `<img>`.
 
 @use 'tokens/nds' as nds;
@@ -42,6 +42,15 @@
 .agency-seal--48 {
   height: nds.space(48);
   width: nds.space(48);
+}
+
+@mixin seal-size-80 {
+  height: nds.space(80);
+  width: nds.space(80);
+}
+
+.agency-seal--80 {
+  @include seal-size-80();
 }
 
 .agency-seal--100 {

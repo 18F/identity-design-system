@@ -39,7 +39,7 @@ $nds-phone-border-width: field.$nds-input-border-width;
 $nds-phone-height: field.$nds-input-height;
 $nds-phone-radius: nds.radius(16);
 // Equal outer-edge insets keep the toggle's left corner centers aligned with the field's.
-$nds-phone-toggle-inset: ($nds-phone-height - nds.space(36)) * 0.5;
+$nds-phone-toggle-inset: ($nds-phone-height - nds.$control-height-small) * 0.5;
 
 // Pill container — the bordered control surface that wraps the whole group.
 .usa-phone-input {
@@ -136,8 +136,11 @@ $nds-phone-toggle-inset: ($nds-phone-height - nds.space(36)) * 0.5;
   fill: currentColor;
   flex-shrink: 0;
   height: nds.space(20);
-  transition: transform nds.$tr-duration-md nds.$tr-easing-cubic;
   width: nds.space(20);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform nds.$tr-duration-md nds.$tr-easing-cubic;
+  }
 }
 
 .usa-phone-input__country-toggle[aria-disabled='true'] .usa-phone-input__country-chevron {
@@ -262,7 +265,7 @@ $nds-phone-toggle-inset: ($nds-phone-height - nds.space(36)) * 0.5;
 
 // The wrapper supplies the focus indicator. Keep the native outline on standalone inputs.
 .usa-phone-input .usa-phone-input__input:focus {
-  outline: 0;
+  outline: none;
 }
 
 // The label starts after the country button; its vertical layout is shared with Text input.

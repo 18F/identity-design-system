@@ -79,7 +79,7 @@
     color: nds.$white;
   }
   &:focus:not(:focus-visible) {
-    outline: 0;
+    outline: none;
   }
   &:not(:disabled):focus-visible {
     @include nds.transparent-focus-ring();

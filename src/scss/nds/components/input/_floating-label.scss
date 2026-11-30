@@ -63,7 +63,7 @@
 
   &:focus {
     box-shadow: none;
-    outline: 0;
+    outline: none;
   }
 
   // Inset the visual ring without shrinking the 44px hit target.
@@ -124,10 +124,13 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  transition:
-    font-size nds.$tr-duration-md nds.$tr-easing-cubic,
-    top nds.$tr-duration-md nds.$tr-easing-cubic,
-    transform nds.$tr-duration-md nds.$tr-easing-cubic;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      font-size nds.$tr-duration-md nds.$tr-easing-cubic,
+      top nds.$tr-duration-md nds.$tr-easing-cubic,
+      transform nds.$tr-duration-md nds.$tr-easing-cubic;
+  }
 }
 
 // Floated state: focused, filled, or autofilled.

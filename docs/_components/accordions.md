@@ -15,7 +15,7 @@ In the examples below, replace `<h2>` with the appropriate heading level to main
 {% capture example %}
 <div class="usa-accordion">
   <h2 class="usa-accordion__heading">
-    <button class="usa-accordion__button" aria-expanded="true" aria-controls="unique-id-1">
+    <button type="button" class="usa-accordion__button" aria-expanded="true" aria-controls="unique-id-1">
       How do I make an accordion’s content shown by default?
     </button>
   </h2>
@@ -24,7 +24,7 @@ In the examples below, replace `<h2>` with the appropriate heading level to main
   </div>
 
   <h2 class="usa-accordion__heading">
-    <button class="usa-accordion__button" aria-expanded="false" aria-controls="unique-id-2">
+    <button type="button" class="usa-accordion__button" aria-expanded="false" aria-controls="unique-id-2">
       How do I make an accordion’s content hidden by default?
     </button>
   </h2>
@@ -33,7 +33,7 @@ In the examples below, replace `<h2>` with the appropriate heading level to main
   </div>
 
   <h2 class="usa-accordion__heading">
-    <button class="usa-accordion__button" aria-expanded="false" aria-controls="unique-id-3">
+    <button type="button" class="usa-accordion__button" aria-expanded="false" aria-controls="unique-id-3">
       How can I allow more than one accordion item to be open simultaneously?
     </button>
   </h2>
@@ -49,7 +49,7 @@ In the examples below, replace `<h2>` with the appropriate heading level to main
 {% capture example %}
 <div class="usa-accordion usa-accordion--bordered">
   <h2 class="usa-accordion__heading">
-    <button class="usa-accordion__button" aria-expanded="true" aria-controls="unique-id-4">
+    <button type="button" class="usa-accordion__button" aria-expanded="true" aria-controls="unique-id-4">
       First Amendment
     </button>
   </h2>
@@ -58,7 +58,7 @@ In the examples below, replace `<h2>` with the appropriate heading level to main
   </div>
 
   <h2 class="usa-accordion__heading">
-    <button class="usa-accordion__button" aria-expanded="false" aria-controls="unique-id-5">
+    <button type="button" class="usa-accordion__button" aria-expanded="false" aria-controls="unique-id-5">
       Second Amendment
     </button>
   </h2>

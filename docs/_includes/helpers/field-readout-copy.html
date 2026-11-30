@@ -1,0 +1,12 @@
+{% capture copy_action %}
+<button type="button" class="usa-input__toggle" aria-label="{{ include.copy_label | escape }}" aria-controls="{{ include.id | escape }}">
+  <span class="clipboard-label" aria-hidden="true">
+    <span><svg class="usa-icon display-block" focusable="false" width="20" height="20"><use href="{{ site.baseurl }}/assets/img/nds-icons/symbols.svg#copy"></use></svg></span>
+    {% unless include.feedback == 'toast' %}<span data-copy-confirmation hidden><svg class="usa-icon display-block" focusable="false" width="20" height="20"><use href="{{ site.baseurl }}/assets/img/nds-icons/symbols.svg#checkmark"></use></svg></span>{% endunless %}
+  </span>
+</button>
+{% endcapture %}
+<lg-clipboard-button class="display-block width-full" data-nds-copy clipboard-text="{{ include.value | escape }}">
+  {% include helpers/text-input.html id=include.id label=include.label attributes="readonly" value=include.value trailing_action=copy_action %}
+  <span role="status" {% if include.feedback == 'toast' %}data-copy-error{% else %}data-copy-status{% endif %}></span>
+</lg-clipboard-button>

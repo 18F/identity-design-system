@@ -7,9 +7,8 @@
 // component CSS — it does not reconfigure the core settings.
 
 @use 'tokens/nds' as nds;
-
-$nds-auth-entry-breakpoint: 1024px;
-$auth-entry-card-width: 27rem;
+@use '../card';
+@use '../agency-seal';
 
 .auth-entry {
   align-items: center;
@@ -41,18 +40,18 @@ $auth-entry-card-width: 27rem;
 .auth-entry__blurs-image {
   display: block;
   height: auto;
-  inset-block-start: -10.5rem;
+  inset-block-start: nds.$auth-entry-blurs-offset;
   inset-inline-end: -15%;
   max-width: none;
   position: absolute;
-  width: 57rem;
+  width: nds.$auth-entry-blurs-width;
 }
 
 .auth-entry__marketing {
   @include nds.stack($align: flex-start, $gap: nds.space(40), $width: 100%);
 
   flex: 1 1 0;
-  max-width: 37.5rem;
+  max-width: nds.$auth-entry-marketing-width;
   min-width: 0;
   position: relative;
   z-index: 1;
@@ -141,11 +140,10 @@ a.auth-entry__whats-new {
 .auth-entry__card {
   background: nds.$white;
   border-radius: nds.radius(32);
-  // A zero-spread edge needs a little blur to show outside the opaque card.
-  box-shadow: nds.$shadow-elevated-surface;
+  @include card.card-elevation();
   box-sizing: border-box;
   flex: 1 1 0;
-  max-width: $auth-entry-card-width;
+  max-width: nds.$auth-entry-card-width;
   min-width: 0;
   padding: nds.space(48) nds.space(40) nds.space(32);
   position: relative;
@@ -224,7 +222,7 @@ a.auth-entry__whats-new {
   max-width: none;
 }
 
-@media (width >= #{$nds-auth-entry-breakpoint}) {
+@media (width >= #{nds.$auth-entry-breakpoint}) {
   .auth-entry {
     align-items: flex-start;
   }
@@ -267,13 +265,13 @@ a.auth-entry__whats-new {
   }
 }
 
-@media (width >= 1200px) {
+@media (width >= #{nds.$auth-entry-wide-breakpoint}) {
   .auth-page:has(.auth-entry) .auth-page__main > .auth-entry {
     padding-inline: nds.space(120);
   }
 }
 
-@media (width < #{$nds-auth-entry-breakpoint}) {
+@media (width < #{nds.$auth-entry-breakpoint}) {
   // Mobile order: the callout, card, then headline and copy below. The logo
   // comes from the page chrome, so the marketing logo is hidden.
   .auth-entry {
@@ -302,6 +300,16 @@ a.auth-entry__whats-new {
 
   .auth-entry__card {
     order: 2;
+    margin-inline: auto;
+    padding-inline: nds.space(24);
+
+    .auth-entry__seal {
+      @include agency-seal.seal-size-80();
+    }
+
+    .auth-entry__desktop-only {
+      display: none;
+    }
   }
 
   .auth-entry__copy {
@@ -356,14 +364,10 @@ a.auth-entry__whats-new {
       max-width: none;
     }
   }
-
-  .auth-entry__card {
-    margin-inline: auto;
-  }
 }
 
-@media (width < #{$auth-entry-card-width}) {
+@media (width < #{nds.$auth-entry-card-width}) {
   .auth-entry__card {
-    padding: nds.space(32) nds.space(24);
+    padding-block-start: nds.space(32);
   }
 }

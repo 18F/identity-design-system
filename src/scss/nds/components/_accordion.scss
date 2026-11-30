@@ -42,6 +42,7 @@
   padding-inline-end: calc(#{nds.space(24)} + #{nds.space(16)} + #{nds.space(12)});
   position: relative;
   text-align: start;
+  overflow-wrap: anywhere;
 
   // The plus/minus glyph is drawn as a masked pseudo-element so it can take a
   // semantic ink color instead of the fixed hue baked into the shared svg.
@@ -74,7 +75,7 @@
   }
 
   &:focus:not(:focus-visible) {
-    outline: 0;
+    outline: none;
   }
 
   // Outrank USWDS's button:not([disabled]):focus so it doesn't add a blue outline.
@@ -104,15 +105,56 @@
   padding: nds.space(24);
 }
 
+.usa-accordion__content :is(code, kbd, samp) {
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: nds.$breakpoint-medium) {
+  .usa-accordion > .usa-accordion__heading + .usa-accordion__content > p {
+    max-width: 75%;
+  }
+}
+
 .usa-accordion--bordered {
   .usa-accordion__button {
     border: nds.$stroke-hairline solid nds.$base-lighter;
+    padding-inline-end: calc(#{nds.space(24)} + #{nds.space(20)} + #{nds.space(12)});
+
+    &::before {
+      background-color: nds.$text-secondary;
+      height: nds.space(20);
+      mask-image: url('../../img/nds-icons/library/chevron-down.svg');
+      right: auto;
+      inset-inline-end: nds.space(24);
+      width: nds.space(20);
+    }
+
+    &[aria-expanded='false']::before {
+      mask-image: url('../../img/nds-icons/library/chevron-down.svg');
+    }
+
+    &[aria-expanded='true']::before {
+      transform: translateY(-50%) rotate(180deg);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &::before {
+        transition: transform nds.$tr-duration-md nds.$tr-easing-out;
+      }
+    }
+
+    &:hover {
+      background-color: nds.$background-primary;
+      border-color: nds.$border-primary;
+      color: nds.$text-primary;
+    }
 
     &[aria-expanded='true'] {
       border-bottom: 0;
+      padding-bottom: nds.space(12);
 
       &:focus-visible {
-        border-radius: nds.radius(16) nds.radius(16) 0 0;
+        border-radius: nds.radius(16);
       }
     }
   }
@@ -122,6 +164,16 @@
     border-top: 0;
     border-radius: 0 0 nds.radius(24) nds.radius(24);
     padding-bottom: nds.space(24);
+  }
+
+  > .usa-accordion__heading:has(> .usa-accordion__button[aria-expanded='true'])
+    + .usa-accordion__content {
+    padding-top: nds.space(4);
+  }
+
+  > .usa-accordion__heading:has(> .usa-accordion__button[aria-expanded='true']:hover)
+    + .usa-accordion__content {
+    border-color: nds.$border-primary;
   }
 }
 
@@ -171,12 +223,17 @@
 
   > .usa-accordion__heading + .usa-accordion__content {
     padding: nds.space(4) nds.space(16) nds.space(24);
+  }
+}
 
-    @media (min-width: nds.$breakpoint-medium) {
-      > p {
-        max-width: 75%;
-      }
-    }
+@media (forced-colors: active) {
+  .usa-accordion__button::before,
+  .usa-accordion:not(.usa-accordion--bordered)
+    > .usa-accordion__heading
+    > .usa-accordion__button::before,
+  .usa-accordion--bordered .usa-accordion__button::before {
+    background-color: ButtonText;
+    forced-color-adjust: none;
   }
 }
 

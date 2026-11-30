@@ -95,7 +95,7 @@ $nds-combo-pad-x: base.$nds-input-pad-x;
   border-radius: nds.radius(16);
   box-shadow: nds.$shadow-large;
   margin-top: nds.space(4);
-  max-height: 300px;
+  max-height: nds.$combo-box-list-max-height;
   padding: nds.space(4);
 }
 
@@ -119,7 +119,7 @@ $nds-combo-pad-x: base.$nds-input-pad-x;
 .usa-combo-box__list-option--focused,
 .usa-combo-box__list-option--focused:focus {
   background-color: nds.$base-lightest;
-  outline: 0;
+  outline: none;
 }
 
 // Selected row — keep ink text on a slightly stronger wash.

@@ -24,9 +24,8 @@ lead: The fieldset and legend elements make it easier for those who use screen r
 
 ## Label legend
 
-Add the `usa-legend--label` variant to render the legend as a bold, sentence-case
-form label instead of the default Heading/XS legend. Use it for grouped
-controls that read better with a plain heading, with an optional `usa-hint`.
+Add the `usa-legend--label` variant to keep the Heading/XS typography with a content-width,
+left-aligned legend and tighter spacing. A group hint is optional.
 
 {% capture example %}
 <fieldset class="usa-fieldset" aria-describedby="shipping-address-hint">

@@ -29,7 +29,7 @@
 }
 
 .duplicate-profiles__accounts {
-  @include nds.stack($reset-flow: true, $width: 100%, $max-width: 27rem);
+  @include nds.stack($reset-flow: true, $width: 100%, $max-width: nds.$narrow-card-width);
   @include card.card-elevation();
 
   background: nds.$background-primary;

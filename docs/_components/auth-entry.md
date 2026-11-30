@@ -20,10 +20,10 @@ button navigates to the announcement.
 {% capture example %}
 <div class="auth-entry__whats-new">
   <span class="auth-entry__whats-new-intro">Passkeys are here.</span>
-  <button type="button" class="usa-button usa-button--tertiary usa-button--sm usa-button--flexible-width">
+  <a href="https://www.login.gov/what-is-login/" class="usa-button usa-button--tertiary usa-button--sm usa-button--flexible-width">
     <span>See what's new</span>
     <svg class="usa-icon" aria-hidden="true"><use href="{{ site.baseurl }}/assets/img/nds-icons/symbols.svg#arrow-right"></use></svg>
-  </button>
+  </a>
 </div>
 {% endcapture %}
 {% include helpers/code-example.html code=example %}

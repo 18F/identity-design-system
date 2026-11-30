@@ -99,7 +99,7 @@ $nds-badge-states: (
 .usa-tag.usa-tag--big {
   backdrop-filter: none;
   box-sizing: border-box;
-  min-height: nds.space(36);
+  min-height: nds.$control-height-small;
   padding: 0 calc(#{nds.space(16)} - #{nds.$stroke-hairline});
 }
 
@@ -121,7 +121,7 @@ $nds-badge-states: (
 .badge {
   &.badge--md {
     border-radius: nds.radius(pill);
-    height: nds.space(36);
+    height: nds.$control-height-small;
   }
 
   .usa-icon,
@@ -139,8 +139,8 @@ $nds-badge-states: (
   }
 
   &.badge--md.badge--icon-only {
-    height: nds.space(36);
-    width: nds.space(36);
+    height: nds.$control-height-small;
+    width: nds.$control-height-small;
   }
 
   &.badge--dark:is(.badge--info, .badge--success, .badge--warning, .badge--error) {

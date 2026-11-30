@@ -4,6 +4,7 @@
 // as concrete classes. Loaded after `@forward 'uswds'`.
 
 @use 'tokens/nds' as nds;
+@use 'card';
 
 .popover-menu {
   @include nds.stack($gap: nds.space(4), $reset-flow: true, $width: max-content);
@@ -11,7 +12,7 @@
   background: nds.$background-primary;
   border: 0;
   border-radius: nds.radius(16);
-  box-shadow: nds.$shadow-elevated-surface;
+  @include card.card-elevation();
   min-width: nds.space(160);
   padding: nds.space(4);
   position: absolute;
@@ -19,10 +20,6 @@
   top: calc(100% + #{nds.space(4)});
   // Exposed as a custom property so call sites can vary stacking.
   z-index: var(--nds-popover-menu-z, 10);
-
-  @media (forced-colors: active) {
-    outline: nds.$stroke-hairline solid CanvasText;
-  }
 }
 
 // Horizontal alignment relative to the trigger. The default panel is
@@ -73,9 +70,9 @@
   display: block;
   font-family: nds.$font-family;
   font-size: nds.$text-body-m;
-  font-weight: 400;
+  font-weight: nds.$font-regular;
   letter-spacing: nds.$text-letter-spacing-label;
-  line-height: 1.5;
+  line-height: nds.$text-line-height-body;
   padding: nds.space(8) nds.space(12);
   text-decoration: none;
   white-space: nowrap;
@@ -89,6 +86,30 @@
     background: nds.$base-lightest;
     color: nds.$text-primary;
     text-decoration: none;
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    @include nds.transparent-focus-ring();
+  }
+}
+
+// Menu items can be actions (e.g. sign out) as well as links.
+button.popover-menu__item {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: start;
+  width: 100%;
+
+  // uswds-elements outlines every focused button; menu items keep the ring
+  // for keyboard focus only. Element-qualified selectors are needed to
+  // outrank `button:not([disabled]):focus`.
+  &:focus {
+    outline: none;
   }
 
   &:focus-visible {

@@ -40,7 +40,7 @@ and an `.auth-methods__panel`. A panel holds an `.auth-methods__rows` list where
 each `.auth-methods__row` describes a method with `.auth-methods__row-text` and
 offers `.auth-methods__row-actions`.
 
-This is a page-level layout constrained to a fixed content width and centered.
+This layout fills the main column up to a maximum width and is centered in wider columns.
 The preview below is shown inside the documentation's content column, so it may
 appear narrower than it would on a full page.
 

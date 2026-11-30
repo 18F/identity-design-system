@@ -233,7 +233,7 @@ $alert-icon-error: icon.$error;
 // Dismiss/close control. Positioned top-right; reserves inline-end padding on
 // the alert so text never runs under it.
 .usa-alert:has(.usa-alert__close) {
-  padding-inline-end: calc(#{nds.space(12)} + #{nds.space(36)} + #{nds.space(8)});
+  padding-inline-end: calc(#{nds.space(12)} + #{nds.$control-height-small} + #{nds.space(8)});
 }
 
 .usa-alert .usa-alert__close {

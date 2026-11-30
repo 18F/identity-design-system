@@ -31,6 +31,7 @@ import search from '@uswds/uswds/js/usa-search';
 import { withQueryState } from './search.js';
 import { withSelectOnly } from './select-only.js';
 import skipnav from '@uswds/uswds/js/usa-skipnav';
+import siteHeader from './site-header.js';
 import timePicker from '@uswds/uswds/js/usa-time-picker';
 import table from '@uswds/uswds/js/usa-table';
 import tooltip from '@uswds/uswds/js/usa-tooltip';
@@ -90,6 +91,7 @@ export {
   range,
   searchBehavior as search,
   skipnav,
+  siteHeader,
   timePicker,
   table,
   toast,
