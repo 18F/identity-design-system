@@ -7,6 +7,7 @@
 // adds `.modal--active` to the body to lock scrolling while a modal is open.
 
 @use 'tokens/nds' as nds;
+@use 'card';
 @use 'modal-scroll';
 
 // Body scroll-lock while a modal is active.
@@ -84,7 +85,7 @@ body:has(dialog.modal:modal) {
 .modal__body {
   background: nds.$white;
   border-radius: nds.radius(40);
-  box-shadow: nds.$shadow-large;
+  @include card.card-elevation();
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -318,7 +319,6 @@ body:has(dialog.modal:modal) {
 
 @media (forced-colors: active) {
   .modal__body {
-    outline: nds.$stroke-hairline solid CanvasText;
     outline-offset: -(nds.$stroke-hairline);
   }
 }
