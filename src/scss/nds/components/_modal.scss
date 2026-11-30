@@ -20,7 +20,6 @@ body:has(dialog.modal:modal) {
 
 .modal {
   --modal-content-inset: #{nds.space(24)};
-  --modal-content-inline-inset: var(--modal-content-inset);
   background: transparent;
   border: 0;
   box-sizing: border-box;
@@ -70,8 +69,11 @@ body:has(dialog.modal:modal) {
 
 .modal--large,
 .modal--wide {
-  --modal-content-inset: #{nds.space(48)};
   max-width: nds.$modal-large-width;
+
+  @media (width > #{nds.$breakpoint-small}) {
+    --modal-content-inset: #{nds.space(48)};
+  }
 }
 
 // Position the shared icon-only Secondary button without overriding its states.
@@ -137,7 +139,7 @@ body:has(dialog.modal:modal) {
   display: flex;
   flex-direction: column;
   gap: nds.space(24);
-  padding: nds.space(40) var(--modal-content-inline-inset) var(--modal-content-inset);
+  padding: nds.space(40) var(--modal-content-inset) var(--modal-content-inset);
   text-align: center;
   width: 100%;
 
@@ -163,7 +165,6 @@ body:has(dialog.modal:modal) {
 // Bottom-sheet on mobile.
 @media (width <= #{nds.$breakpoint-small}) {
   .modal {
-    --modal-content-inline-inset: #{nds.space(24)};
     --modal-max-height: calc(100dvh - max(env(safe-area-inset-top), #{nds.space(64)}));
     inset: auto 0 0;
     margin: 0;
@@ -300,7 +301,7 @@ body:has(dialog.modal:modal) {
     overscroll-behavior: contain;
     padding: var(
       --modal-content-padding,
-      #{nds.space(24)} var(--modal-content-inline-inset) var(--modal-content-inset)
+      #{nds.space(24)} var(--modal-content-inset) var(--modal-content-inset)
     );
 
     > * {
