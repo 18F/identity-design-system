@@ -5,6 +5,7 @@
   background: nds.$background-primary;
   border-bottom: nds.$stroke-hairline solid nds.$border-tertiary;
   font-family: nds.$font-family;
+  padding-inline: nds.$grid-margin-desktop;
   text-align: start;
 
   .usa-navbar,
@@ -19,7 +20,12 @@
     margin: 0;
     min-height: nds.space(72);
     overflow: visible;
-    padding-inline: nds.space(12);
+    padding-inline: nds.$grid-margin-desktop;
+  }
+
+  // The header element supplies the gutter; the fixed drawer does not inherit it.
+  .usa-navbar {
+    padding-inline: 0;
   }
 
   .usa-logo {
@@ -151,7 +157,7 @@
       flex: 1 0 auto;
       flex-wrap: nowrap;
       gap: nds.space(16);
-      padding: nds.space(32) nds.space(24) 0;
+      padding: nds.space(32) nds.$grid-margin-desktop 0;
     }
     .usa-nav .nds-site-header__links a {
       background: none;
@@ -196,7 +202,7 @@
     }
     .nds-site-header__actions {
       margin-top: nds.space(12);
-      padding: 0 nds.space(24) nds.space(24);
+      padding: 0 nds.$grid-margin-desktop nds.space(24);
     }
     .nds-site-header__actions .nds-site-header__sign-in {
       width: 100%;
@@ -209,7 +215,6 @@
     gap: nds.space(24);
     justify-content: flex-start;
     min-height: nds.space(84);
-    padding-inline: nds.$grid-margin-desktop;
 
     // The upstream float clearfix would otherwise become a third flex item.
     &::after {
@@ -305,7 +310,6 @@
     --nds-header-overflow: 1;
 
     gap: nds.space(12);
-    padding-inline: nds.space(12);
 
     &:not([data-header-ready]) {
       flex-wrap: wrap;
