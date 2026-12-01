@@ -76,7 +76,7 @@ The `--cards` modifier renders each option as a bordered card.
       <a class="block-link" href="#">
         Try another authentication method
         <svg class="block-link__icon usa-icon" aria-hidden="true" role="img">
-          <use xlink:href="{{ site.baseurl }}/assets/img/nds-icons/symbols.svg#chevron-right"></use>
+          <use xlink:href="{{ site.baseurl }}/assets/img/nds-icons/symbols.svg#chevron-right-16"></use>
         </svg>
       </a>
     </li>
@@ -84,7 +84,7 @@ The `--cards` modifier renders each option as a bordered card.
       <a class="block-link" href="#">
         Contact support
         <svg class="block-link__icon usa-icon" aria-hidden="true" role="img">
-          <use xlink:href="{{ site.baseurl }}/assets/img/nds-icons/symbols.svg#chevron-right"></use>
+          <use xlink:href="{{ site.baseurl }}/assets/img/nds-icons/symbols.svg#chevron-right-16"></use>
         </svg>
       </a>
     </li>
