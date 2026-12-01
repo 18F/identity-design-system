@@ -69,8 +69,8 @@ build-sass-packages-uswds:
 	mkdir -p packages-uswds
 	cp -r node_modules/@uswds/uswds/packages/* packages-uswds
 	cp -r src/scss/packages/* packages-uswds
-	mkdir -p packages-uswds/tokens
-	rsync -a --delete src/scss/tokens/ packages-uswds/tokens/
+	rm -rf packages-uswds/tokens
+	cp -r src/scss/tokens packages-uswds/tokens
 	# Publish the same legacy entry and partials used by the prebuilt CSS.
 	cp src/scss/styles.scss packages-uswds/_uswds.scss
 	cp src/scss/_progress-layout.scss src/scss/_masked-text-toggle.scss src/scss/_password-strength-feedback.scss src/scss/_password-toggle-fallback.scss packages-uswds/
