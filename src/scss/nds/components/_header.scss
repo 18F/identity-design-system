@@ -5,6 +5,7 @@
   background: nds.$background-primary;
   border-bottom: nds.$stroke-hairline solid nds.$border-tertiary;
   font-family: nds.$font-family;
+  padding-inline: nds.$grid-margin-desktop;
   text-align: start;
 
   .usa-navbar,
@@ -20,6 +21,11 @@
     min-height: nds.space(72);
     overflow: visible;
     padding-inline: nds.$grid-margin-desktop;
+  }
+
+  // The header element supplies the gutter; the fixed drawer does not inherit it.
+  .usa-navbar {
+    padding-inline: 0;
   }
 
   .usa-logo {
@@ -73,7 +79,6 @@
   }
   .nds-site-header__actions {
     margin-block-start: nds.space(8);
-    padding-inline-end: nds.$grid-margin-desktop;
   }
   .usa-nav .usa-button {
     flex: none;
@@ -220,7 +225,6 @@
       flex: none;
       min-height: 0;
       padding: 0;
-      padding-inline-start: nds.$grid-margin-desktop;
     }
     .usa-nav {
       align-items: center;
