@@ -312,6 +312,7 @@
     --nds-header-overflow: 1;
 
     gap: nds.space(12);
+    padding-inline: nds.space(16);
 
     &:not([data-header-ready]) {
       flex-wrap: wrap;
