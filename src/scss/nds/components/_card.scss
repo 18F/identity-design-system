@@ -208,7 +208,7 @@
 }
 
 .card--interactive {
-  @include interactive-card-surface(nds.$border-tertiary);
+  @include interactive-card-surface(nds.$border-quaternary);
   appearance: none;
   margin: 0;
   padding-inline-end: nds.space(16);
