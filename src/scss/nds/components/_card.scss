@@ -159,8 +159,8 @@
 }
 
 // Shared surface states for controls whose whole card is interactive.
-@mixin interactive-card-surface {
-  border-color: nds.$border-secondary;
+@mixin interactive-card-surface($border: nds.$border-secondary) {
+  border-color: $border;
   cursor: pointer;
   text-decoration: none;
   transition: nds.$transition;
@@ -208,7 +208,7 @@
 }
 
 .card--interactive {
-  @include interactive-card-surface();
+  @include interactive-card-surface(nds.$border-tertiary);
   appearance: none;
   margin: 0;
   padding-inline-end: nds.space(16);
