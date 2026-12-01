@@ -5,6 +5,12 @@ import { glob, readFile } from 'node:fs/promises';
 import * as esbuild from 'esbuild';
 import puppeteer from 'puppeteer';
 import { AxePuppeteer } from '@axe-core/puppeteer';
+import { createRequire } from 'node:module';
+
+// Inject axe explicitly: @axe-core/puppeteer's own resolution derives the
+// module path from a stack trace and breaks when the project path contains
+// spaces.
+const axeSource = await readFile(createRequire(import.meta.url).resolve('axe-core'), 'utf8');
 import type { BuildContext } from 'esbuild';
 import type { Browser } from 'puppeteer';
 
@@ -82,7 +88,7 @@ describe('accessibility', () => {
       const page = await browser.newPage();
       try {
         await page.goto(`http://localhost:${port}${path}`, { waitUntil: 'networkidle0' });
-        const results = await new AxePuppeteer(page).withTags(['wcag2a', 'wcag2aa']).analyze();
+        const results = await new AxePuppeteer(page, axeSource).withTags(['wcag2a', 'wcag2aa']).analyze();
         assert.deepStrictEqual(results.violations, []);
         if (migrated.includes(path.split('/')[1])) {
           const sources = await page.$$eval('img, use', nodes => nodes.flatMap(n => {

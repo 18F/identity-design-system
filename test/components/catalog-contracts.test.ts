@@ -3,6 +3,13 @@ import { test } from 'node:test';
 import * as esbuild from 'esbuild';
 import puppeteer from 'puppeteer';
 import { AxePuppeteer } from '@axe-core/puppeteer';
+import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
+
+// Inject axe explicitly: @axe-core/puppeteer's own resolution derives the
+// module path from a stack trace and breaks when the project path contains
+// spaces.
+const axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core'), 'utf8');
 
 test('published examples retain their contracts inside forms, narrow viewports and open overlays', async t => {
   const server = await esbuild.context({});
@@ -70,7 +77,7 @@ test('published examples retain their contracts inside forms, narrow viewports a
   await go('connected-services');
   await page.click('.connected-service__menu summary');
   await page.hover('.connected-service__menu[open] button');
-  const result = await new AxePuppeteer(page).include('.connected-service__menu[open]').withRules('color-contrast').analyze();
+  const result = await new AxePuppeteer(page, axeSource).include('.connected-service__menu[open]').withRules('color-contrast').analyze();
   assert.deepEqual(result.violations, []);
 
   await go('animated-media');
@@ -89,14 +96,14 @@ test('published examples retain their contracts inside forms, narrow viewports a
   // Consume the displayed snippet, without the docs preview or its scripts.
   await go('header');
   const snippet = await page.$$eval('pre', nodes =>
-    nodes.map(e => e.textContent || '').find(text => text.includes('nds-site-header__overflow')));
+    nodes.map(e => e.textContent || '').find(text => text.includes('nds-site-header__links')));
   assert.ok(snippet);
   await page.setViewport({ width: 650, height: 600 });
   // Use a same-origin document with no scripts from the documentation shell.
   await page.goto(`http://localhost:${port}/assets/css/nds/styles.css`);
   await page.setContent(`<base href="http://localhost:${port}/"><link rel="stylesheet" href="/assets/css/nds/styles.css">${snippet}`);
   const overlap = () => page.evaluate(() => {
-    const controls = [...document.querySelectorAll<HTMLElement>('.usa-navbar img, .usa-nav a, .usa-nav select, .usa-nav summary')]
+    const controls = [...document.querySelectorAll<HTMLElement>('.usa-navbar a, .usa-navbar button, .usa-nav a, .usa-nav select')]
       .filter(e => e.checkVisibility()).map(e => e.getBoundingClientRect());
     return controls.some((r, i) => r.right > innerWidth || controls.slice(i + 1).some(s =>
       Math.min(r.right, s.right) > Math.max(r.left, s.left) && Math.min(r.bottom, s.bottom) > Math.max(r.top, s.top)));
@@ -104,10 +111,16 @@ test('published examples retain their contracts inside forms, narrow viewports a
   assert.equal(await overlap(), false, 'fallback rows must not overlap');
   await page.addScriptTag({ url: `http://localhost:${port}/assets/js/main.js` });
   assert.equal(await overlap(), false, 'enhanced row must not overlap');
-  await page.click('.nds-site-header__overflow summary');
-  await page.keyboard.press('Tab');
-  const focused = await page.evaluateHandle(() => document.activeElement!);
-  await page.setViewport({ width: 651, height: 600 });
+  // When the links no longer fit alongside the actions, the header collapses
+  // to the compact drawer presentation.
+  await page.setViewport({ width: 500, height: 600 });
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-  assert.ok(await focused.evaluate(el => el?.matches('.popover-menu__item') && el === document.activeElement));
+  assert.equal(await overlap(), false, 'compact fallback must not overlap');
+  assert.ok(await page.$eval('.usa-menu-btn', el => el.checkVisibility()));
+  assert.ok(await page.$eval('.nds-site-header', el => el.hasAttribute('data-header-compact')));
+  await page.setViewport({ width: 1024, height: 600 });
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  assert.equal(await overlap(), false, 'desktop row must not overlap');
+  assert.ok(await page.$eval('.nds-site-header__links > li > a', el => el.checkVisibility()));
+  assert.ok(await page.$eval('.nds-site-header', el => !el.hasAttribute('data-header-compact')));
 });

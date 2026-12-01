@@ -19,7 +19,7 @@ body:has(dialog.modal:modal) {
 }
 
 .modal {
-  --modal-content-inset: #{nds.space(24)};
+  --modal-content-inset: #{nds.space(40)};
   background: transparent;
   border: 0;
   box-sizing: border-box;
@@ -165,6 +165,7 @@ body:has(dialog.modal:modal) {
 // Bottom-sheet on mobile.
 @media (width <= #{nds.$breakpoint-small}) {
   .modal {
+    --modal-content-inset: #{nds.space(24)};
     --modal-max-height: calc(100dvh - max(env(safe-area-inset-top), #{nds.space(64)}));
     inset: auto 0 0;
     margin: 0;
@@ -311,12 +312,6 @@ body:has(dialog.modal:modal) {
     @media (width <= #{nds.$breakpoint-small}) {
       padding-bottom: calc(var(--modal-content-inset) + env(safe-area-inset-bottom));
     }
-  }
-}
-
-.official-banner-modal {
-  @media (width > #{nds.$breakpoint-small}) {
-    --modal-content-padding: #{nds.space(24)} #{nds.space(24)} #{nds.space(48)};
   }
 }
 

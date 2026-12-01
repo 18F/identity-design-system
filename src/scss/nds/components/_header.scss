@@ -1,5 +1,92 @@
 @use 'tokens/nds' as nds;
 
+// Compact presentation: mobile drawer with hamburger opener. Applies below the
+// compact breakpoint, and at wider widths whenever the script flags that the
+// links no longer fit alongside the header actions.
+@mixin nds-header-compact() {
+  padding-inline: nds.space(16);
+
+  .usa-navbar,
+  .nds-site-header__menu-bar {
+    min-height: nds.space(72);
+  }
+  .usa-nav.is-visible {
+    animation: none;
+    background: nds.$background-primary;
+    inset: 0;
+    padding: 0;
+    width: 100%;
+  }
+  .nds-site-header__menu-bar {
+    border-bottom: nds.$stroke-hairline solid nds.$border-tertiary;
+    min-height: calc(#{nds.space(72)} + #{nds.$stroke-hairline});
+    flex: none;
+    padding-inline: nds.space(16);
+  }
+  .nds-site-header__menu-brand {
+    display: contents;
+  }
+  .usa-nav__close {
+    align-self: center;
+    background: nds.$background-tertiary;
+  }
+  .nds-site-header__links {
+    align-items: stretch;
+    flex: 1 0 auto;
+    flex-wrap: nowrap;
+    gap: nds.space(16);
+    padding: nds.space(32) nds.space(16) 0;
+  }
+  .usa-nav .nds-site-header__links a {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    color: nds.$text-primary;
+    font-size: nds.$text-heading-m-mobile;
+    font-weight: nds.$font-medium;
+    height: auto;
+    letter-spacing: nds.$text-letter-spacing-heading;
+    line-height: nds.$text-line-height-heading-m;
+    min-height: nds.space(44);
+    padding: 0;
+    text-decoration: none;
+    transition: none;
+
+    &:is(:hover, :focus-visible) {
+      text-decoration: underline;
+      text-underline-offset: nds.space(4);
+    }
+    &:focus-visible {
+      outline: nds.$stroke-control solid currentColor;
+      outline-offset: nds.space(2);
+    }
+  }
+  .nds-site-header__language {
+    margin-block-start: auto;
+    padding-top: nds.space(16);
+
+    select.usa-button {
+      background: nds.$background-tertiary;
+      height: nds.space(56);
+      padding-inline: 0 nds.space(24);
+      text-align: center;
+      width: 100%;
+    }
+    &::after {
+      inset-inline-end: calc(50% - #{nds.space(44)});
+      top: calc(50% + #{nds.space(8)});
+    }
+  }
+  .nds-site-header__actions {
+    margin-top: nds.space(12);
+    padding: 0 nds.space(16) nds.space(24);
+  }
+  .nds-site-header__actions .nds-site-header__sign-in {
+    width: 100%;
+  }
+}
+
 // Opt in explicitly: existing USWDS headers and the documentation site keep their layout.
 .nds-site-header {
   background: nds.$background-primary;
@@ -125,218 +212,111 @@
 
   // USWDS switches its navigation behavior at the desktop breakpoint. Below
   // the compact breakpoint the header collapses to the mobile drawer; between
-  // compact and desktop it keeps the row layout and overflows links into the
-  // "..." menu instead.
+  // compact and desktop the row layout holds until the script detects the
+  // links no longer fit and forces the compact presentation.
   @media (width <= #{nds.$header-compact-breakpoint}) {
-    border-bottom: 0;
-    padding-inline: nds.space(16);
-
-    .usa-navbar,
-    .nds-site-header__menu-bar {
-      border-bottom: nds.$stroke-hairline solid nds.$border-tertiary;
-      min-height: calc(#{nds.space(72)} + #{nds.$stroke-hairline});
-    }
-    .usa-nav.is-visible {
-      animation: none;
-      background: nds.$background-primary;
-      inset: 0;
-      padding: 0;
-      width: 100%;
-    }
-    .nds-site-header__menu-bar {
-      flex: none;
-      padding-inline: nds.space(16);
-    }
-    .nds-site-header__menu-brand {
-      display: contents;
-    }
-    .usa-nav__close {
-      align-self: center;
-      background: nds.$background-tertiary;
-    }
-    .nds-site-header__links {
-      align-items: stretch;
-      flex: 1 0 auto;
-      flex-wrap: nowrap;
-      gap: nds.space(16);
-      padding: nds.space(32) nds.space(16) 0;
-    }
-    .usa-nav .nds-site-header__links a {
-      background: none;
-      border: 0;
-      border-radius: 0;
-      box-shadow: none;
-      color: nds.$text-primary;
-      font-size: nds.$text-heading-m-mobile;
-      font-weight: nds.$font-medium;
-      height: auto;
-      letter-spacing: nds.$text-letter-spacing-heading;
-      line-height: nds.$text-line-height-heading-m;
-      min-height: nds.space(44);
-      padding: 0;
-      text-decoration: none;
-      transition: none;
-
-      &:is(:hover, :focus-visible) {
-        text-decoration: underline;
-        text-underline-offset: nds.space(4);
-      }
-      &:focus-visible {
-        outline: nds.$stroke-control solid currentColor;
-        outline-offset: nds.space(2);
-      }
-    }
-    .nds-site-header__language {
-      margin-block-start: auto;
-      padding-top: nds.space(16);
-
-      select.usa-button {
-        background: nds.$background-tertiary;
-        height: nds.space(56);
-        padding-inline: 0 nds.space(24);
-        text-align: center;
-        width: 100%;
-      }
-      &::after {
-        inset-inline-end: calc(50% - #{nds.space(44)});
-        top: calc(50% + #{nds.space(8)});
-      }
-    }
-    .nds-site-header__actions {
-      margin-top: nds.space(12);
-      padding: 0 nds.space(16) nds.space(24);
-    }
-    .nds-site-header__actions .nds-site-header__sign-in {
-      width: 100%;
-    }
+    @include nds-header-compact();
   }
 
   @media (width > #{nds.$header-compact-breakpoint}) {
-    align-items: center;
-    display: flex;
-    gap: nds.space(24);
-    justify-content: flex-start;
-    min-height: nds.space(84);
+    &[data-header-compact] {
+      @include nds-header-compact();
+    }
 
-    // The upstream float clearfix would otherwise become a third flex item.
-    &::after {
-      content: none;
-    }
-    .usa-navbar {
-      display: flex;
-      flex: none;
-      min-height: 0;
-      padding: 0;
-    }
-    .usa-nav {
+    &:not([data-header-compact]) {
       align-items: center;
-      border: 0;
       display: flex;
-      // USWDS keeps the drawer's column direction below its desktop
-      // breakpoint; the mid-tier row needs it back.
-      flex: 1;
-      flex-flow: row nowrap;
-      // The collapse script needs the remaining row width, not the nav's
-      // intrinsic width with all destination links still present.
-      min-width: 0;
-      gap: nds.space(8);
-      float: none;
-      // USWDS clips the absolutely positioned popover panels to the nav box.
-      overflow: visible;
-      padding: 0;
-      // USWDS absolutely positions the drawer below 64em; the row layout
-      // needs it back in flow.
-      position: relative;
-      width: auto;
-    }
-    .usa-menu-btn,
-    .nds-site-header__menu-bar,
-    .nds-site-header__mobile-search,
-    .usa-nav__close {
-      display: none;
-    }
-    .nds-site-header__desktop-search {
-      display: inline-flex;
-    }
-    .nds-site-header__links {
-      align-items: center;
-      flex-direction: row;
-    }
-    .nds-site-header__actions {
-      flex: none;
-      flex-wrap: nowrap;
-      margin-block-start: 0;
-      margin-inline-start: auto;
-    }
-  }
+      gap: nds.space(24);
+      justify-content: flex-start;
+      min-height: nds.space(84);
 
-  // "..." overflow: nav links that do not fit in the mid tier collect in this
-  // popover menu. The wrapping list item stays hidden unless the script moves
-  // links into it.
-  .nds-site-header__overflow {
-    position: relative;
-
-    &[open] > summary .usa-icon {
-      transform: rotate(180deg);
-    }
-
-    > summary {
-      list-style: none;
-
-      &::-webkit-details-marker {
+      // The upstream float clearfix would otherwise become a third flex item.
+      &::after {
+        content: none;
+      }
+      .usa-navbar {
+        display: flex;
+        flex: none;
+        min-height: 0;
+        padding: 0;
+      }
+      .usa-nav {
+        align-items: center;
+        border: 0;
+        display: flex;
+        // USWDS keeps the drawer's column direction below its desktop
+        // breakpoint; the mid-tier row needs it back.
+        flex: 1;
+        flex-flow: row nowrap;
+        // The collapse script needs the remaining row width, not the nav's
+        // intrinsic width with all destination links still present.
+        min-width: 0;
+        gap: nds.space(8);
+        float: none;
+        // USWDS clips the absolutely positioned popover panels to the nav box.
+        overflow: visible;
+        padding: 0;
+        // USWDS absolutely positions the drawer below 64em; the row layout
+        // needs it back in flow.
+        position: relative;
+        width: auto;
+      }
+      .usa-menu-btn,
+      .nds-site-header__menu-bar,
+      .nds-site-header__mobile-search,
+      .usa-nav__close {
         display: none;
       }
-    }
-  }
-
-  .nds-site-header__overflow-list {
-    display: flex;
-    flex-direction: column;
-    gap: nds.space(4);
-    list-style: none;
-    margin: 0;
-    padding: 0;
-
-    // The language control can collapse into the menu at the smallest mid
-    // widths; keep it a full-width row like the link items.
-    .nds-site-header__language {
-      select {
-        width: 100%;
+      .nds-site-header__desktop-search {
+        display: inline-flex;
+      }
+      .nds-site-header__links {
+        align-items: center;
+        flex-direction: row;
+      }
+      .nds-site-header__actions {
+        flex: none;
+        flex-wrap: nowrap;
+        margin-block-start: 0;
+        margin-inline-start: auto;
       }
     }
   }
 
-  // Mid tier (compact to desktop): row layout with tighter gutters; the links
-  // list never wraps — the script moves overflowing links into the menu.
+  // Mid tier (compact to desktop): row layout with tighter gutters; when the
+  // links no longer fit alongside the actions the script forces the compact
+  // drawer presentation instead.
   @media (width > #{nds.$header-compact-breakpoint}) and (width < 64em) {
-    --nds-header-overflow: 1;
+    &:not([data-header-compact]) {
+      --nds-header-overflow: 1;
 
-    gap: nds.space(12);
-    padding-inline: nds.space(16);
+      gap: nds.space(12);
+      padding-inline: nds.space(16);
 
-    &:not([data-header-ready]) {
-      flex-wrap: wrap;
-
-      .usa-nav {
-        flex: 1 0 100%;
+      &:not([data-header-ready]) {
         flex-wrap: wrap;
+
+        .usa-nav {
+          flex: 1 0 100%;
+          flex-wrap: wrap;
+        }
+
+        .nds-site-header__links {
+          flex: auto;
+          flex-wrap: wrap;
+        }
       }
 
       .nds-site-header__links {
-        flex: auto;
-        flex-wrap: wrap;
-      }
-    }
+        flex: 1 1 0;
+        flex-wrap: nowrap;
+        min-width: 0;
 
-    .nds-site-header__links {
-      flex: 1 1 0;
-      flex-wrap: nowrap;
-      min-width: 0;
-
-      // Keep items at their natural width so the script can measure how many
-      // links actually fit before moving the rest into the overflow menu.
-      > li {
-        flex: none;
+        // Keep items at their natural width so the script can measure whether
+        // the links fit alongside the actions.
+        > li {
+          flex: none;
+        }
       }
     }
   }
