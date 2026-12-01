@@ -37,14 +37,14 @@ const localURL = `http://localhost:${port}/`;
 const outputDirectory = join('tmp/screenshot/branches', branch);
 
 await mkdir(outputDirectory, { recursive: true });
-await Promise.all(
-  paths.map(async (path) => {
-    const page = await browser.newPage();
-    const screenshot = await getScreenshot(page, localURL + path);
-    const filename = join(outputDirectory, `${basename(path, extname(path))}.png`);
-    process.stdout.write(`Writing ${filename}...\n`);
-    await writeFile(filename, screenshot);
-    await page.close();
-  }),
-);
+// Capture one page at a time. Chrome intermittently fails to capture the tallest
+// pages while other pages are open.
+for (const path of paths) {
+  const page = await browser.newPage();
+  const screenshot = await getScreenshot(page, localURL + path);
+  const filename = join(outputDirectory, `${basename(path, extname(path))}.png`);
+  process.stdout.write(`Writing ${filename}...\n`);
+  await writeFile(filename, screenshot);
+  await page.close();
+}
 await Promise.all([browser.close(), esbuildContext.dispose()]);
