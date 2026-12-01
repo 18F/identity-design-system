@@ -129,7 +129,7 @@
   // "..." menu instead.
   @media (width <= #{nds.$header-compact-breakpoint}) {
     border-bottom: 0;
-    padding-inline: nds.space(14);
+    padding-inline: nds.space(16);
 
     .usa-navbar,
     .nds-site-header__menu-bar {
@@ -145,7 +145,7 @@
     }
     .nds-site-header__menu-bar {
       flex: none;
-      padding-inline: nds.space(14);
+      padding-inline: nds.space(16);
     }
     .nds-site-header__menu-brand {
       display: contents;
@@ -159,7 +159,7 @@
       flex: 1 0 auto;
       flex-wrap: nowrap;
       gap: nds.space(16);
-      padding: nds.space(32) nds.space(14) 0;
+      padding: nds.space(32) nds.space(16) 0;
     }
     .usa-nav .nds-site-header__links a {
       background: none;
@@ -204,7 +204,7 @@
     }
     .nds-site-header__actions {
       margin-top: nds.space(12);
-      padding: 0 nds.space(14) nds.space(24);
+      padding: 0 nds.space(16) nds.space(24);
     }
     .nds-site-header__actions .nds-site-header__sign-in {
       width: 100%;

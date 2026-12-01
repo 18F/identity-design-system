@@ -13,7 +13,6 @@ const exceptions = {
   '_agency-seal.scss': ['100', '180'],
   '_popover-menu.scss': ['160'],
   'layout/_connected-services.scss': ['240'],
-  '_header.scss': ['14'],
 };
 const root = 'src/scss/nds/components/';
 for await (const file of glob(`${root}**/*.scss`)) {
