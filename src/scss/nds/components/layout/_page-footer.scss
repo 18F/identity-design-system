@@ -57,7 +57,7 @@ lg-nds-page-footer {
 }
 
 .page-footer__agency-name {
-  font-size: nds.$text-body-m;
+  font-size: nds.$text-body-s;
   font-weight: nds.$font-regular;
   line-height: nds.$text-line-height-body;
   overflow-x: auto;
@@ -293,17 +293,18 @@ lg-nds-page-footer {
   .page-footer__help {
     display: none;
   }
+}
 
+// Stack before the agency and compact action row would wrap independently. The experience
+// notice stacks with the bar.
+@container page-footer (width < 56.5rem) {
   .page-footer__experience-notice {
     flex-direction: column;
     justify-content: center;
     padding: nds.space(20) nds.space(24);
     text-align: center;
   }
-}
 
-// Stack before the agency and compact action row would wrap independently.
-@container page-footer (width < 56.5rem) {
   .page-footer {
     flex-direction: column;
     gap: nds.space(20);
@@ -312,13 +313,15 @@ lg-nds-page-footer {
   }
 
   .page-footer__actions {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    gap: 0;
     justify-content: center;
     order: -1;
     width: 100%;
   }
 
   .page-footer__actions .usa-button {
+    white-space: nowrap;
     width: auto;
   }
 
@@ -327,6 +330,14 @@ lg-nds-page-footer {
     flex-wrap: wrap;
     justify-content: center;
     max-width: 100%;
+  }
+}
+
+// Keep the stacked action row on one line on the narrowest screens.
+@container page-footer (width < 24rem) {
+  .page-footer__actions .usa-button {
+    --nds-button-icon-inset: #{nds.space(4)};
+    padding-inline: nds.space(4);
   }
 }
 

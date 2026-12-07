@@ -64,7 +64,7 @@
 .auth-entry__whats-new {
   background: nds.$background-tertiary;
   border: nds.$stroke-hairline solid nds.$border-quaternary;
-  border-radius: nds.radius(24);
+  border-radius: nds.radius(pill);
   align-items: center;
   box-sizing: border-box;
   display: flex;
@@ -74,7 +74,6 @@
   justify-content: space-between;
   letter-spacing: nds.$text-letter-spacing-label;
   line-height: nds.$text-line-height-body;
-  margin-block-start: nds.space(12);
   min-height: nds.space(56);
   padding: nds.space(8);
   padding-inline-start: nds.space(20);
@@ -83,9 +82,13 @@
   width: fit-content;
 }
 
+.auth-entry__whats-new[data-wrapped] {
+  border-radius: nds.radius(24);
+}
+
 .auth-entry__whats-new-intro {
-  color: nds.$black;
-  font-weight: nds.$text-weight-body-m-emphasis;
+  color: nds.$text-secondary;
+  font-weight: nds.$font-regular;
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -111,7 +114,7 @@ a.auth-entry__whats-new {
 }
 
 .auth-entry__copy {
-  @include nds.stack($align: flex-start, $gap: nds.space(8), $width: 100%);
+  @include nds.stack($align: flex-start, $gap: nds.space(16), $width: 100%);
 }
 
 .auth-entry__headline,
@@ -159,9 +162,12 @@ a.auth-entry__whats-new {
 
   .stack > .link {
     align-self: flex-start;
+    margin-block-start: nds.space(4);
     margin-inline-start: nds.space(16);
   }
 
+  .form > .usa-input,
+  .stack > .usa-input,
   .stack > .usa-input-group--floating,
   .usa-input-group--floating > .usa-input {
     margin-block: 0;
@@ -217,6 +223,44 @@ a.auth-entry__whats-new {
   }
 }
 
+// Card column: holds an alert above the card, in the card's place and width.
+.auth-entry__card-column {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: nds.space(16);
+  max-width: nds.$auth-entry-card-width;
+  min-width: 0;
+  position: relative;
+  width: 100%;
+  z-index: 1;
+
+  > .auth-entry__card {
+    flex: none;
+    max-width: none;
+  }
+}
+
+// Single-action card: an intro and one action with no form fields, plus an
+// optional back affordance. The content keeps a minimum height and centers
+// vertically (top-aligned under media), with even block-end padding.
+.auth-entry__card--centered {
+  padding-block-end: nds.space(48);
+
+  .auth--form-page {
+    min-height: nds.$auth-entry-centered-content-min-height;
+  }
+
+  .auth--form-page:not(:has(.auth__header--with-media)) {
+    justify-content: center;
+  }
+
+  // Centered content clears the back affordance, so it needs no offset.
+  &:has(.auth-entry__back) .auth--form-page {
+    margin-block-start: 0;
+  }
+}
+
 .auth-page__main:has(> .auth-entry) > .auth-entry {
   margin-inline: auto;
   max-width: none;
@@ -236,27 +280,19 @@ a.auth-entry__whats-new {
       --nds-page-main-block-end: 0;
       --nds-page-main-block-start: 0;
       --nds-page-main-inline: 0;
-      --nds-page-main-justify: center;
+      --nds-page-main-justify: flex-start;
     }
   }
 
-  // Top-aligned stack: logo + copy, then the callout below.
+  // Top-aligned stack at a fixed offset below the official banner: the
+  // callout, level with the card's top edge, then the logo and copy.
   .auth-entry__logo {
-    order: 1;
-  }
-
-  .auth-entry__copy {
-    order: 2;
-  }
-
-  .auth-entry__whats-new {
-    margin-block-start: nds.space(40);
-    order: 3;
+    margin-block: nds.space(16) nds.space(8);
   }
 
   .auth-page__main:has(> .auth-entry) > .auth-entry {
     flex: 0 0 auto;
-    padding: nds.space(80) nds.space(48);
+    padding: nds.space(120) nds.space(48) nds.space(80);
     width: 100%;
   }
 
@@ -277,7 +313,7 @@ a.auth-entry__whats-new {
   .auth-entry {
     display: flex;
     flex-direction: column;
-    gap: nds.space(32);
+    gap: nds.space(16);
   }
 
   .auth-entry__blurs {
@@ -293,15 +329,25 @@ a.auth-entry__whats-new {
   }
 
   .auth-entry__whats-new {
-    margin-block-start: 0;
     order: 1;
     width: 100%;
   }
 
+  .auth-entry__card-column {
+    max-width: none;
+    order: 2;
+  }
+
   .auth-entry__card {
     order: 2;
-    margin-inline: auto;
+    max-width: none;
+    padding-block-start: nds.space(32);
     padding-inline: nds.space(24);
+
+    .password-strength-field,
+    .usa-input-group--floating {
+      max-width: none;
+    }
 
     .auth-entry__seal {
       @include agency-seal.seal-size-80();
@@ -314,16 +360,13 @@ a.auth-entry__whats-new {
 
   .auth-entry__copy {
     align-items: flex-start;
+    margin-block-start: nds.space(16);
     order: 3;
   }
 
   .auth-entry__headline {
     font-size: nds.$text-heading-l-mobile;
     line-height: 1.1;
-  }
-
-  .auth-entry__card .auth--form-page {
-    --nds-section-gap: #{nds.space(8)};
   }
 
   .auth-entry__card .auth__title--mobile {
@@ -342,16 +385,24 @@ a.auth-entry__whats-new {
         nds.alpha(nds.$primary, 4%),
         nds.alpha(nds.$primary, 0%)
       )};
-    --nds-page-main-block-start: #{nds.space(32)};
+    --nds-page-main-block-start: #{nds.space(16)};
     --nds-page-main-block-end: #{nds.space(32)};
+    --nds-page-main-justify: flex-start;
 
+    // Same chrome height at every stacked width: the page shell only stacks
+    // its header (72px min, auto height) below the medium breakpoint.
     .auth-page__top-chrome {
+      align-items: flex-start;
       background: transparent;
       border-block-end: 0;
+      flex: 0 0 auto;
+      height: auto;
+      min-height: nds.space(72);
       padding-block: nds.space(32) 0;
     }
 
     .auth-page__logo-banner {
+      align-self: flex-start;
       justify-content: center;
       width: 100%;
 
@@ -360,14 +411,61 @@ a.auth-entry__whats-new {
       }
     }
 
+    // Stacked column: capped at the marketing width and centered, so tablet
+    // widths don't stretch the callout, card and copy.
     .auth-page__main > .auth-entry {
-      max-width: none;
+      max-width: nds.$auth-entry-marketing-width;
     }
   }
 }
 
-@media (width < #{nds.$auth-entry-card-width}) {
-  .auth-entry__card {
-    padding-block-start: nds.space(32);
+// Mobile: the callout reads as one sentence, with the link inline after the intro.
+@media (width < #{nds.$breakpoint-small}) {
+  .auth-entry__whats-new {
+    border-radius: nds.radius(24);
+    display: block;
+    padding: nds.space(16) nds.space(20);
+    text-align: center;
+  }
+
+  .auth-entry__whats-new-intro {
+    display: inline;
+    text-wrap: wrap;
+
+    &::after {
+      content: '.';
+    }
+
+    &:lang(zh)::after {
+      content: '。';
+    }
+  }
+
+  .auth-entry__whats-new > .usa-button {
+    &,
+    &:hover,
+    &:active {
+      background: transparent;
+      box-shadow: none;
+      color: nds.$text-link;
+    }
+
+    border-radius: 0;
+    display: inline;
+    font-weight: nds.$font-regular;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    text-decoration-line: underline;
+    text-decoration-thickness: from-font;
+    white-space: nowrap;
+
+    > * {
+      display: inline;
+    }
+
+    .usa-icon {
+      display: none;
+    }
   }
 }

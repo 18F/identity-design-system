@@ -66,8 +66,8 @@ refreshed-interface page, and a "Switch to legacy" action styled as a link.
 The action can be an `<a>` or, when opting out needs a `POST`, a
 `.usa-button--unstyled` `<button>` inside a `<form>`. Give the notice
 `role="region"` and an `aria-label` so it's reachable as a landmark. On wide
-screens the copy sits on the left and the action on the right. Below the
-`768px` breakpoint they stack and center.
+screens the copy sits on the left and the action on the right. When the footer bar
+stacks, they stack and center with it.
 
 {% capture example %}
 <lg-nds-page-footer>

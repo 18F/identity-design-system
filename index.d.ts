@@ -13,6 +13,7 @@ export const search: Omit<typeof import('@uswds/uswds')['search'], 'on' | 'off'>
   off(root?: HTMLElement | Document): void;
 };
 export const animatedMedia: NDSBehavior;
+export const authEntry: NDSBehavior;
 export const officialBanner: NDSBehavior;
 export const pageFooter: NDSBehavior;
 export const progress: NDSBehavior;
