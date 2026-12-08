@@ -150,26 +150,96 @@ Use bleed when the card surface should extend into the page gutters.
 
 ### Authentication method
 
+The authentication method card is a whole-card submit button for choosing a
+sign-in method. Inside a `<button>`, use `<span>` elements for the card parts.
+Hide the card's wrapper content with `hidden` when the method isn't available
+on the device.
+
 {% capture example %}
-<a href="{{ site.baseurl }}/totp-setup/" class="card card--mfa card--interactive">
-  <div class="card__inner">
-    <div class="card__body">
-      <span class="badge badge--primary">Recommended</span>
-      <div class="card__stack">
-        <div class="card__row">
-          <svg class="usa-icon" aria-hidden="true"><use href="{{ site.baseurl }}/assets/img/nds-icons/symbols.svg#lock"></use></svg>
-          <p class="card__title">Authentication app</p>
-        </div>
-        <p class="card__description">Use an app to generate one-time codes.</p>
-      </div>
-    </div>
-    <span class="card__trailing">
-      <svg class="usa-icon" aria-hidden="true"><use href="{{ site.baseurl }}/assets/img/nds-icons/symbols.svg#chevron-right-16"></use></svg>
-    </span>
+<div class="mfa-options">
+  <div class="mfa-options__item">
+    <button type="submit" class="card card--mfa card--interactive" name="selection" value="passkey">
+      <span class="card__inner">
+        <span class="card__body">
+          <span class="badge badge--primary">Fast and secure</span>
+          <span class="card__stack">
+            <span class="card__row">
+              <svg class="usa-icon" aria-hidden="true"><use href="{{ site.baseurl }}/assets/img/nds-icons/symbols.svg#lock"></use></svg>
+              <span class="card__title">Face or touch unlock</span>
+            </span>
+            <span class="card__description">Use your face, fingerprint or screen lock.</span>
+          </span>
+        </span>
+        <span class="card__trailing">
+          <svg class="usa-icon" aria-hidden="true"><use href="{{ site.baseurl }}/assets/img/nds-icons/symbols.svg#chevron-right-16"></use></svg>
+        </span>
+      </span>
+    </button>
   </div>
-</a>
+  <div class="mfa-options__item">
+    <button type="submit" class="card card--mfa card--interactive" name="selection" value="phone">
+      <span class="card__inner">
+        <span class="card__body">
+          <span class="card__stack">
+            <span class="card__row">
+              <svg class="usa-icon" aria-hidden="true"><use href="{{ site.baseurl }}/assets/img/nds-icons/symbols.svg#lock"></use></svg>
+              <span class="card__title">Text or phone call</span>
+            </span>
+            <span class="card__description">Get a one-time code by text or phone call.</span>
+          </span>
+        </span>
+        <span class="card__trailing">
+          <svg class="usa-icon" aria-hidden="true"><use href="{{ site.baseurl }}/assets/img/nds-icons/symbols.svg#chevron-right-16"></use></svg>
+        </span>
+      </span>
+    </button>
+  </div>
+  <div class="mfa-options__item mfa-options__item--extra">
+    <button type="submit" class="card card--mfa card--interactive" name="selection" value="auth_app">
+      <span class="card__inner">
+        <span class="card__body">
+          <span class="card__stack">
+            <span class="card__row">
+              <svg class="usa-icon" aria-hidden="true"><use href="{{ site.baseurl }}/assets/img/nds-icons/symbols.svg#lock"></use></svg>
+              <span class="card__title">Authentication app</span>
+            </span>
+            <span class="card__description">Use an app to generate one-time codes.</span>
+          </span>
+        </span>
+        <span class="card__trailing">
+          <svg class="usa-icon" aria-hidden="true"><use href="{{ site.baseurl }}/assets/img/nds-icons/symbols.svg#chevron-right-16"></use></svg>
+        </span>
+      </span>
+    </button>
+  </div>
+  <div class="mfa-options__item mfa-options__item--extra">
+    <button type="submit" class="card card--mfa card--interactive" name="selection" value="backup_code">
+      <span class="card__inner">
+        <span class="card__body">
+          <span class="card__stack">
+            <span class="card__row">
+              <svg class="usa-icon" aria-hidden="true"><use href="{{ site.baseurl }}/assets/img/nds-icons/symbols.svg#lock"></use></svg>
+              <span class="card__title">Backup codes</span>
+            </span>
+            <span class="card__description">Use a list of single-use codes.</span>
+          </span>
+        </span>
+        <span class="card__trailing">
+          <svg class="usa-icon" aria-hidden="true"><use href="{{ site.baseurl }}/assets/img/nds-icons/symbols.svg#chevron-right-16"></use></svg>
+        </span>
+      </span>
+    </button>
+  </div>
+</div>
+<button type="button" class="usa-button usa-button--secondary mfa-options__more">More options</button>
 {% endcapture %}
 {% include helpers/code-example.html code=example %}
+
+Wrap the cards in `.mfa-options` and give each an `.mfa-options__item`. Mark
+items after the first two with `.mfa-options__item--extra` and follow the list
+with a `.mfa-options__more` button. The `mfaOptions` behavior keeps exactly two
+shown methods visible, skips hidden methods, hides More options when nothing is
+left to reveal, and moves focus to the first revealed method.
 
 ## Legacy
 

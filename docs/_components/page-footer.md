@@ -72,10 +72,10 @@ stacks, they stack and center with it.
 {% capture example %}
 <lg-nds-page-footer>
   <div class="page-footer__experience-notice" role="region" aria-label="Interface preference">
-    <p class="copy copy--muted margin-bottom-0">
+    <p class="copy copy--muted">
       You are part of a group experiencing <a href="#" class="link link--nowrap">our refreshed interface</a>.
     </p>
-    <form class="display-inline" action="#" method="post" data-preview-switch-interface>
+    <form action="#" method="post" data-preview-switch-interface>
       <button type="submit" class="usa-button usa-button--unstyled">Switch to legacy</button>
     </form>
     <span class="usa-sr-only" role="status"></span>

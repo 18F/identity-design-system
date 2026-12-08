@@ -1,7 +1,8 @@
 // NDS personal-key — `.personal-key`, `.personal-key-display`, and the
 // `__meta` / `__code` / `__word` elements.
 //
-// Displays a recovery code (personal key) in a centered, stacked layout.
+// Displays a recovery code (personal key) in a centered, stacked layout. Its
+// Copy / Download / Print row is the shared `.code-actions` component.
 // `.personal-key` sets the form gap custom property; `.personal-key-display`
 // stacks the code and its supporting text.
 //
@@ -45,6 +46,10 @@
   letter-spacing: nds.$text-letter-spacing-heading-section;
   line-height: nds.$text-line-height-heading-section;
   overflow-wrap: anywhere;
+
+  @media (width < #{nds.$breakpoint-small}) {
+    font-size: nds.$text-heading-s-mobile;
+  }
 }
 
 .personal-key-display__word {
@@ -57,7 +62,6 @@
 
 [data-personal-key] .personal-key-display {
   align-items: stretch;
-  container: key-content / inline-size;
   background-color: nds.$background-primary;
   border: nds.$stroke-hairline solid nds.$border-tertiary;
   border-radius: nds.radius(24);
@@ -75,62 +79,9 @@
   font-weight: nds.$font-semibold;
 }
 
-.personal-key-display__actions:not([hidden]) {
-  border-top: nds.$stroke-hairline solid nds.$border-tertiary;
-  display: grid;
-  gap: nds.space(4);
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  padding-top: nds.space(24);
-
-  .usa-button {
-    margin: 0;
-    white-space: nowrap;
-    width: 100%;
-  }
-}
-
 @container personal-key (max-width: 25rem) {
   [data-personal-key] .personal-key-display {
     gap: nds.space(16);
     padding-inline: nds.space(12) - nds.$stroke-hairline;
-  }
-
-  .personal-key-display__actions:not([hidden]) {
-    border-top: 0;
-    grid-template-columns: repeat(3, minmax(max-content, 1fr));
-    padding-top: nds.space(16) + nds.$stroke-hairline;
-    position: relative;
-
-    &::before {
-      border-top: nds.$stroke-hairline solid nds.$border-tertiary;
-      content: '';
-      inset: 0 nds.space(8) auto;
-      position: absolute;
-    }
-
-    > .usa-button {
-      --nds-button-icon-inset: 0px;
-      padding-inline: 0;
-
-      > .usa-icon {
-        display: none;
-      }
-    }
-  }
-}
-
-// Measure the space inside the card in text units so resized labels get a full row.
-@container key-content (max-width: 12em) {
-  .personal-key-display__actions:not([hidden]) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-// Icon-and-label buttons need more room than the compact text-only row.
-@container personal-key (width > 25rem) {
-  @container key-content (max-width: 20em) {
-    .personal-key-display__actions:not([hidden]) {
-      grid-template-columns: minmax(0, 1fr);
-    }
   }
 }

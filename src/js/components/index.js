@@ -16,6 +16,7 @@ import inputMask from '@uswds/uswds/js/usa-input-mask';
 import inputOtp from './input-otp.js';
 import inputSsn from './input-ssn.js';
 import languageSelector from '@uswds/uswds/js/usa-language-selector';
+import mfaOptions from './mfa-options.js';
 import modal from '@uswds/uswds/js/usa-modal';
 import nativeModal from './native-modal.js';
 import ndsFileInput from './nds-file-input.js';
@@ -79,6 +80,7 @@ export {
   inputOtp,
   inputSsn,
   languageSelector,
+  mfaOptions,
   modal,
   nativeModal,
   ndsFileInput,

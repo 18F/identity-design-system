@@ -72,6 +72,11 @@ $auth-methods-breakpoint-m: nds.$breakpoint-medium;
   width: 100%;
 }
 
+// A section with no authenticators opens straight onto its add button.
+.auth-methods__footer:first-child {
+  padding-top: nds.space(24);
+}
+
 .auth-methods__rule {
   border-top: nds.$stroke-hairline solid nds.$border-tertiary;
   width: 100%;

@@ -53,6 +53,11 @@
   }
 }
 
+// Inline links in the gray intro read as part of the sentence, without the new-tab icon.
+.auth__intro-description .link[target='_blank']::after {
+  content: none;
+}
+
 button.link {
   appearance: none;
   background: none;
@@ -73,8 +78,20 @@ button.link {
   }
 }
 
+.link-form {
+  display: inline;
+}
+
 .link--nowrap {
   white-space: nowrap;
+}
+
+// For a link that ends a line of copy and whose length varies (e.g. agency
+// names): it moves to the next line as a unit and only wraps inside itself
+// when it is wider than its container, so it can't overflow.
+.link--unbroken {
+  display: inline-block;
+  max-width: 100%;
 }
 
 // Primary-colored variant for contexts where the design calls for a blue

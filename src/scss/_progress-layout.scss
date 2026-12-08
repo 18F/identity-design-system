@@ -23,8 +23,26 @@
   width: 100%;
 }
 
+// Registered so the edge fades can be driven by scroll timelines.
+@property --progress-left {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: black;
+}
+
+@property --progress-right {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: black;
+}
+
+// Narrow screens keep the steps on one row from first paint and center the
+// current step with scroll snapping, so the header never reflows when the
+// script loads. Edge fades show where the first or last step is clipped:
+// scroll timelines set them from first paint where supported, and the script
+// sets them elsewhere.
 @media (width < #{nds.$breakpoint-medium}) {
-  .progress__scroll[data-centered] {
+  .progress__scroll {
     mask-image: linear-gradient(
       to right,
       var(--progress-left, black),
@@ -32,13 +50,59 @@
       black max(88%, calc(100% - #{nds.space(44)})),
       var(--progress-right, black)
     );
+    overflow-x: hidden;
+    scroll-snap-type: x mandatory;
 
-    .progress__stepper {
+    &:has([aria-current='step']) .progress__stepper {
       flex-wrap: nowrap;
-      left: 50%;
-      position: relative;
-      transform: translateX(var(--progress-shift));
+      justify-content: flex-start;
+      padding-inline: 50%;
       width: max-content;
     }
+  }
+
+  .progress__step[aria-current='step'] {
+    scroll-snap-align: center;
+  }
+
+  @supports (timeline-scope: none) {
+    .progress__scroll {
+      animation:
+        progress-fade-left linear both,
+        progress-fade-right linear both;
+      animation-range:
+        exit 0% exit #{nds.space(12)},
+        entry calc(100% - #{nds.space(12)}) entry 100%;
+      animation-timeline: --progress-first, --progress-last;
+      timeline-scope: --progress-first, --progress-last;
+    }
+
+    .progress__stepper > :first-child {
+      view-timeline: --progress-first inline;
+    }
+
+    .progress__stepper > :last-child {
+      view-timeline: --progress-last inline;
+    }
+  }
+}
+
+@keyframes progress-fade-left {
+  from {
+    --progress-left: black;
+  }
+
+  to {
+    --progress-left: transparent;
+  }
+}
+
+@keyframes progress-fade-right {
+  from {
+    --progress-right: transparent;
+  }
+
+  to {
+    --progress-right: black;
   }
 }

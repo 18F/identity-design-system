@@ -156,7 +156,7 @@
 
 @media (width < #{nds.$breakpoint-small}) {
   .official-banner {
-    padding: nds.space(12) nds.space(24);
+    padding-inline: nds.space(24);
   }
 
   @include centered-layout();
@@ -168,4 +168,17 @@
   body:has(.auth-entry) {
     @include centered-layout();
   }
+}
+
+// Page-shell pages center the banner whenever the header stacks into a
+// centered column: below the layout breakpoint, or when the progress steps
+// don't fit beside the logo.
+@media (width < #{nds.$breakpoint-medium}) {
+  body:has(.auth-page__top-chrome) {
+    @include centered-layout();
+  }
+}
+
+body:has(.auth-page__top-chrome[data-progress-overflows]) {
+  @include centered-layout();
 }

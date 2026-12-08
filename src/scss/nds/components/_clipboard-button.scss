@@ -1,5 +1,10 @@
 @use 'tokens/nds' as nds;
 
+lg-clipboard-button {
+  display: block;
+  width: 100%;
+}
+
 // Both labels size the button; only the current one is visible and named.
 .clipboard-label {
   display: inline-grid;
@@ -8,6 +13,10 @@
   > span {
     display: block;
     grid-area: 1 / 1;
+  }
+
+  .usa-icon {
+    display: block;
   }
 
   [data-copy-confirmation] {

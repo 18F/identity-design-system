@@ -10,6 +10,13 @@ $nds-toast-duration: nds.$tr-duration-lg;
 $nds-toast-easing: nds.$tr-easing-cubic;
 $nds-toast-enter-offset: nds.space(32);
 $nds-toast-viewport-inset: nds.space(40);
+$nds-toast-mobile-inset: nds.space(24);
+$nds-toast-header-gap: nds.space(20);
+// Bottom of the at-rest page-shell chrome: official banner (8px block padding + body-s line) and
+// the header.
+$nds-toast-header-bottom: calc(
+  2 * #{nds.space(8)} + #{nds.$text-body-s} * #{nds.$text-line-height-body} + var(--nds-nav-height)
+);
 $nds-toast-z-index: nds.$layer-toast;
 $nds-toast-mobile-breakpoint: nds.$breakpoint-small;
 
@@ -34,7 +41,7 @@ $nds-toast-mobile-breakpoint: nds.$breakpoint-small;
   margin: 0;
   max-width: calc(100vw - #{nds.space(32)});
   opacity: 0;
-  padding: nds.space(12) nds.space(16) nds.space(12) nds.space(12);
+  padding: nds.space(16) nds.space(20);
   pointer-events: none;
   position: fixed;
   top: $nds-toast-viewport-inset;
@@ -91,15 +98,59 @@ $nds-toast-mobile-breakpoint: nds.$breakpoint-small;
   overflow-wrap: anywhere;
 }
 
+// Bottom placement for small viewports, and for a stacked header the toast can't measure.
+@mixin toast-bottom-placement {
+  bottom: $nds-toast-mobile-inset;
+  top: auto;
+  transform: translate(-50%, $nds-toast-enter-offset);
+
+  &[data-open='true'] {
+    transform: translate(-50%, 0);
+  }
+}
+
 @media (width < #{$nds-toast-mobile-breakpoint}) {
   .toast,
   .toast[popover] {
-    bottom: $nds-toast-viewport-inset;
-    top: auto;
-    transform: translate(-50%, $nds-toast-enter-offset);
+    @include toast-bottom-placement();
+  }
+}
 
-    &[data-open='true'] {
-      transform: translate(-50%, 0);
+// In the NDS page shell the toast sits 20px under the header in every top-placed layout, whether
+// the header is the sticky row or the stacked column that scrolls away. Where anchor positioning
+// is supported it follows the header and never rises above the viewport inset once the header has
+// scrolled out of view.
+@media (width >= #{$nds-toast-mobile-breakpoint}) {
+  @supports (top: anchor(bottom)) {
+    .auth-page__top-chrome {
+      anchor-name: --nds-top-chrome;
+    }
+
+    :root:has(.auth-page__top-chrome) .toast {
+      position-anchor: --nds-top-chrome;
+      top: max(
+        #{$nds-toast-viewport-inset},
+        calc(anchor(bottom, #{$nds-toast-header-bottom}) + #{$nds-toast-header-gap})
+      );
+    }
+  }
+
+  // Without anchor positioning, only the fixed-height header row can be cleared from the top.
+  @supports not (top: anchor(bottom)) {
+    :root:has(.auth-page__top-chrome) .toast {
+      @include toast-bottom-placement();
+    }
+
+    @media (width >= #{nds.$breakpoint-medium}) {
+      :root:has(.auth-page__top-chrome:not([data-progress-overflows])) .toast {
+        bottom: auto;
+        top: calc(#{$nds-toast-header-bottom} + #{$nds-toast-header-gap});
+        transform: translate(-50%, calc(-1 * #{$nds-toast-enter-offset}));
+
+        &[data-open='true'] {
+          transform: translate(-50%, 0);
+        }
+      }
     }
   }
 }
@@ -117,9 +168,4 @@ $nds-toast-mobile-breakpoint: nds.$breakpoint-small;
         transform $nds-toast-duration $nds-toast-easing;
     }
   }
-}
-
-.toast:not(:has(.toast__icon)) {
-  min-height: nds.space(44);
-  padding-inline: nds.space(16);
 }

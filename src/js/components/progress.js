@@ -1,3 +1,6 @@
+/** @param {string} value */
+const px = (value) => parseFloat(value) || 0;
+
 /** @type {Map<Element, () => void>} */
 const cleanups = new Map();
 
@@ -11,28 +14,32 @@ export default {
       const brand = header?.querySelector('.auth-page__logo-banner');
       const layout = () => {
         if (header && brand) {
-          // A centered row needs room for the branding (plus a gap) on both sides.
+          // The header grid keeps the steps clear of the branding; stack only when the branding,
+          // the unwrapped steps, any trailing content and both column gaps don't fit in one row.
           const styles = getComputedStyle(header);
-          const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
+          const gap = px(getComputedStyle(list).columnGap);
           const stepsWidth = Array.from(list.children).reduce(
             (width, item) => width + item.getBoundingClientRect().width, 0,
           ) + gap * Math.max(0, list.children.length - 1);
-          const side = brand.getBoundingClientRect().width + parseFloat(styles.paddingInlineStart) + gap;
-          header.toggleAttribute('data-progress-fits', stepsWidth + 2 * side <= header.clientWidth);
+          const trailingWidth = Array.from(header.children)
+            .filter((child) => child !== brand && !child.contains(frame))
+            .reduce((width, child) => width + child.getBoundingClientRect().width, 0);
+          const rowWidth = brand.getBoundingClientRect().width + stepsWidth + trailingWidth
+            + px(styles.paddingInlineStart) + px(styles.paddingInlineEnd) + 2 * px(styles.columnGap);
+          header.toggleAttribute('data-progress-overflows', rowWidth > header.clientWidth);
         }
-        const current = list.querySelector('[aria-current="step"]');
-        frame.toggleAttribute('data-centered', Boolean(current));
-        if (!current) return;
-        // Measure relative to the list so a previous translation cancels out.
-        const row = list.getBoundingClientRect();
-        const step = current.getBoundingClientRect();
-        const center = step.left - row.left + step.width / 2;
-        const half = frame.clientWidth / 2;
-        frame.style.setProperty('--progress-shift', `${-center}px`);
-        frame.style.setProperty('--progress-left', center > half + 0.5 ? 'transparent' : 'black');
-        frame.style.setProperty('--progress-right', row.width - center > half + 0.5 ? 'transparent' : 'black');
+        // Scroll snapping centers the current step; fade the edges where steps are clipped.
+        const first = list.firstElementChild;
+        const last = list.lastElementChild;
+        if (!first || !last) return;
+        const view = frame.getBoundingClientRect();
+        const clippedLeft = first.getBoundingClientRect().left < view.left - 0.5;
+        const clippedRight = last.getBoundingClientRect().right > view.right + 0.5;
+        frame.style.setProperty('--progress-left', clippedLeft ? 'transparent' : 'black');
+        frame.style.setProperty('--progress-right', clippedRight ? 'transparent' : 'black');
       };
       const resize = new ResizeObserver(layout);
+      frame.addEventListener('scroll', layout, { passive: true });
       const observeSizes = () => {
         resize.disconnect();
         [frame, ...list.children].forEach((el) => resize.observe(el));
@@ -48,9 +55,9 @@ export default {
       cleanups.set(frame, () => {
         resize.disconnect();
         changes.disconnect();
-        frame.removeAttribute('data-centered');
-        header?.removeAttribute('data-progress-fits');
-        ['--progress-shift', '--progress-left', '--progress-right'].forEach((key) => frame.style.removeProperty(key));
+        frame.removeEventListener('scroll', layout);
+        header?.removeAttribute('data-progress-overflows');
+        ['--progress-left', '--progress-right'].forEach((key) => frame.style.removeProperty(key));
       });
     });
   },

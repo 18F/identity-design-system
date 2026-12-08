@@ -26,7 +26,8 @@ $field-readout-pad-x: nds.$field-padding-inline;
   display: flex;
   gap: nds.space(12);
   min-height: $field-readout-min-height;
-  padding: nds.space(8) $field-readout-pad-x;
+  // Vertical insets count the border, so a one-line readout matches the 56px text input.
+  padding: calc(#{nds.space(8)} - #{$field-readout-border-width}) $field-readout-pad-x;
   text-align: left;
   width: 100%;
 }

@@ -1,0 +1,23 @@
+@use 'tokens/nds' as nds;
+
+// Replaces the uswds-elements focus outline on links, buttons and other focusable elements.
+// Loads after USWDS and before the other components, so component focus rules still win.
+// Keyboard focus gets the button focus ring; mouse and touch focus get none. Text fields
+// keep their own focus styles.
+button,
+iframe,
+[href],
+[tabindex],
+[contenteditable='true'] {
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+[href],
+[tabindex]:not(input, select, textarea),
+[contenteditable='true'] {
+  &:focus-visible {
+    @include nds.transparent-focus-ring();
+  }
+}

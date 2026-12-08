@@ -10,10 +10,13 @@ an image or animated frame. The `data-playing` attribute selects whether the
 `--play` or `--pause` icon shows. The `--desktop` and `--mobile` modifiers swap
 sources at the 768px breakpoint.
 
-The button owns the playback state; the host supplies the media and connects
-its playback to `data-playing`. This example starts paused and uses CSS to
-pause and resume a moving dot without resetting its position. A video host
-should synchronize its player's play, pause, and ended events instead.
+The button owns the playback state. A `<video class="animated-media__frame">`
+plays and pauses with the button, and pausing freezes CSS animation inside any
+other frame. Leave `autoplay` off: the script starts media marked
+`data-playing="true"`, or shows it paused when the user prefers reduced motion.
+Give a video a `poster` to show until it plays. This example
+starts paused and uses CSS to pause and resume a moving dot without resetting
+its position.
 
 {% capture example %}
 <div class="animated-media" data-playing="false">

@@ -21,6 +21,7 @@
   flex-direction: column;
   margin: 0;
   width: 100%;
+  text-align: start;
 
   > * + * {
     margin-top: 0;
@@ -81,6 +82,17 @@
 
 .nds-summary__row:has(> .nds-summary__cell) {
   flex-wrap: nowrap;
+}
+
+// Row actions keep their content width; USWDS makes buttons full width on mobile.
+.nds-summary__row > .usa-button,
+.nds-summary__action {
+  flex: none;
+}
+
+.nds-summary__row > .usa-button,
+.nds-summary__action .usa-button {
+  width: auto;
 }
 
 // Masked value with an inline reveal toggle.

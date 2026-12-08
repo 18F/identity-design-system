@@ -3,7 +3,8 @@
 // This is a standalone stepper (not the USWDS dot-line step indicator); the
 // `.progress` class and its subelements have no USWDS equivalent. The current
 // step (`aria-current='step'`) draws a CSS radial-progress ring before its
-// label; set `--nds-progress-ring-value` on the step to change the fill.
+// label; set `--nds-progress-ring-value` on the step to change the fill. Steps
+// show no visible "N / M" count; substep progress is screen-reader text only.
 //
 // Loaded after `@forward 'uswds'`.
 
@@ -155,19 +156,6 @@ $nds-progress-ring-stroke: 2px;
     height: nds.space(20);
     width: nds.space(20);
   }
-}
-
-.progress__step-counter {
-  align-items: center;
-  color: nds.$text-secondary;
-  display: inline-flex;
-  flex: 0 0 auto;
-  font-family: nds.$font-family;
-  font-size: nds.$text-body-m;
-  font-variant-numeric: tabular-nums;
-  font-weight: normal;
-  letter-spacing: nds.$text-letter-spacing-label;
-  line-height: nds.$text-line-height-none;
 }
 
 @media (forced-colors: active) {

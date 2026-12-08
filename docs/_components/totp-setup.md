@@ -8,9 +8,9 @@ lead: >
 ## Authentication app setup
 
 The layout is a form page built from shared components. Each step is a
-`.card.stack.stack--gap-24` inside a `.nds-totp-setup__steps` list, headed by a
-single-item `<ol start="N">` with `.nds-totp-setup__step-heading` so the step
-number hangs outside wrapped heading text. Step 3 pairs the
+[card]({{ site.baseurl }}/cards/) inside a `.setup-steps` list, headed in its
+`.card__stack` by a single-item `<ol start="N">` with `.setup-steps__heading`
+so the step number hangs outside wrapped heading text. Step 3 pairs the
 `.nds-totp-setup__qrcode` block with a [Field readout with a copy action]({{ site.baseurl }}/field-readout/#with-a-copy-action).
 Setup confirms a successful copy with a toast instead of the standalone checkmark.
 The steps are followed by a [flat checkbox]({{ site.baseurl }}/checkbox-flat/)

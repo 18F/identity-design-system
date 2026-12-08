@@ -394,15 +394,24 @@ $flat-checkbox-indeterminate: icon.$minus-white;
   width: 100%;
 }
 
+// The control and its text sit centered in the box as one unit; the text
+// stays start-aligned beside the control when it wraps.
 .checkbox__input--bordered + .checkbox__label {
-  display: table;
+  box-sizing: border-box;
+  column-gap: $flat-checkbox-label-gap;
+  display: grid;
+  grid-template-columns: $flat-checkbox-size minmax(0, max-content);
+  justify-content: center;
   margin: nds.space(8) 0;
-  width: 100%;
   padding: $flat-checkbox-bordered-inset;
-  padding-left: $flat-checkbox-bordered-inset + $flat-checkbox-size + $flat-checkbox-label-gap;
+  width: 100%;
 
   &::before {
-    left: $flat-checkbox-bordered-inset;
-    top: $flat-checkbox-bordered-inset;
+    grid-row: span 2;
+    position: static;
+  }
+
+  > * {
+    grid-column: 2;
   }
 }

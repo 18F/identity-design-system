@@ -63,7 +63,8 @@ body.site {
   min-height: 100vh;
 
   @media (width >= #{$nds-layout-breakpoint-m}) {
-    --nds-page-main-block-start: #{nds.space(96)};
+    --nds-page-main-block-start: #{nds.space(80)};
+    --nds-page-main-block-end: #{nds.space(80)};
     --nds-page-main-justify: center;
   }
 }
@@ -289,15 +290,17 @@ body.site {
 
 @media (width < #{$nds-layout-breakpoint-m}) {
   .auth-page {
-    --nds-screen-inline-padding: #{nds.space(16)};
+    --nds-screen-inline-padding: #{nds.space(24)};
   }
 }
 
 @mixin stacked-header {
+  display: flex;
   flex: 0 0 auto;
   flex-direction: column;
   gap: nds.space(12);
   height: auto;
+  justify-content: center;
   min-height: nds.space(72);
   padding: nds.space(16) var(--nds-screen-inline-padding);
   position: static;
@@ -318,16 +321,53 @@ body.site {
     position: static;
     width: 100%;
   }
-}
 
-// Once the row fits, the logo no longer needs a mask over the progress slot.
-@media (width >= #{$nds-layout-breakpoint-m}) {
-  .auth-page__top-chrome[data-progress-fits] .auth-page__logo-banner::before {
-    content: none;
+  // With progress: 24px above the logo, 20px to the pills, 12px below them.
+  // The progress block padding only centers the pills in the 84px desktop
+  // row, so the stacked header drops it and spaces the pills itself.
+  // The column gap matches the desktop grid so the script measures the same row in both layouts.
+  &:has(.auth-page__top-chrome-progress) {
+    gap: nds.space(20) nds.space(24);
+    padding-block: nds.space(24) nds.space(12);
   }
 
-  // Start stacked until the actual logo, seal and progress labels have been measured.
-  .auth-page__top-chrome:has(.auth-page__top-chrome-progress):not([data-progress-fits]) {
+  .auth-page__top-chrome-progress :is(.progress, .progress__scroll, .progress__step) {
+    padding-block: 0;
+  }
+}
+
+// Desktop progress sits in the middle column of a logo | progress | trailing grid. Equal side
+// columns center it on the viewport when there is room; when there isn't, the logo column keeps
+// its full width and the progress shifts toward the end, so the two can never overlap. The row
+// renders this way on first paint; the script stacks it only when the steps can't fit at all.
+@media (width >= #{$nds-layout-breakpoint-m}) {
+  .auth-page__top-chrome:has(.auth-page__top-chrome-progress) {
+    column-gap: nds.space(24);
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+
+    .auth-page__logo-banner {
+      grid-column: 1;
+      justify-self: start;
+
+      &::before {
+        content: none;
+      }
+    }
+
+    .auth-page__top-chrome-progress {
+      grid-column: 2;
+      padding-inline: 0;
+      position: static;
+    }
+
+    > :not(.auth-page__logo-banner, .auth-page__top-chrome-progress) {
+      grid-column: 3;
+      justify-self: end;
+    }
+  }
+
+  .auth-page__top-chrome[data-progress-overflows] {
     @include stacked-header();
   }
 }

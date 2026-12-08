@@ -127,7 +127,6 @@ branding, the header switches to two rows with progress below the centered logo 
               <div class="progress__step" aria-current="step">
                 <span class="progress__step-surface">
                   {% include helpers/progress-ring.html %}
-                  <span class="progress__step-counter">3</span>
                   Verification
                 </span>
               </div>

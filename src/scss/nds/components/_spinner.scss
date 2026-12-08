@@ -54,3 +54,14 @@ $nds-spinner-animation: nds-spinner-rotate $nds-spinner-duration linear infinite
   }
   vertical-align: middle;
 }
+
+// A spinner beside its visible status text, centered as one row.
+.nds-spinner-status {
+  align-items: center;
+  gap: nds.space(8);
+  justify-content: center;
+
+  &:not([hidden]) {
+    display: flex;
+  }
+}

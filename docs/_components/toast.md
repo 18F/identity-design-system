@@ -8,8 +8,8 @@ lead: >
 
 The `.toast` component is a compact notification pinned to the viewport. It is
 shown by setting `data-open="true"` and hidden by removing that attribute.
-In NDS it is centered 40px from the viewport's top edge on desktop or bottom
-edge on mobile, above other page components. It slides and fades in, then fades out in place. With reduced motion
+In NDS it is centered 40px from the viewport's top edge, or 20px under the page
+header from the medium breakpoint, and 24px from the bottom edge on mobile, above other page components. It slides and fades in, then fades out in place. With reduced motion
 it appears and disappears immediately. Use **Show toast** to try each example.
 
 Keep the visual toast `aria-hidden="true"` in both states. Provide a separate,

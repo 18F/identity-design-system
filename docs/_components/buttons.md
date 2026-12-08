@@ -15,6 +15,11 @@ subnav:
 
 ## Button sizes and states
 
+A form marked `data-nds-submit-gate` keeps its submit button disabled until its
+required fields are valid. When the page root has the `js` class, that button
+shows as disabled from first paint until the gate script marks the form
+`data-nds-form-submitters-ready="true"`, so it never flashes enabled.
+
 ### Default
 
 ### Primary

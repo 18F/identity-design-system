@@ -80,6 +80,11 @@ $account-breakpoint-m: nds.$breakpoint-medium;
   + .account__row {
     border-top: nds.$stroke-hairline solid nds.$border-tertiary;
   }
+
+  // Rows without an action keep the height of rows with a medium button.
+  > .account__row-main {
+    min-height: nds.space(44);
+  }
 }
 
 .account__row {
@@ -214,5 +219,10 @@ $account-breakpoint-m: nds.$breakpoint-medium;
     align-items: flex-start;
     flex-direction: column;
     gap: nds.space(12);
+    justify-content: center;
+
+    > .account__row-text {
+      flex-grow: 0;
+    }
   }
 }

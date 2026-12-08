@@ -16,15 +16,26 @@ export function resetCopyFeedback(control) {
   if (status) status.textContent = '';
 }
 
-/** @param {Element} control */
-export function showCopyFeedback(control) {
+export const COPY_FEEDBACK_MS = 2000;
+
+/**
+ * Swaps the control's label for its `[data-copy-confirmation]` label and announces it.
+ * The label reverts after `resetAfter` milliseconds; pass 0 to revert it yourself with
+ * `resetCopyFeedback`, for example when a confirmation toast dismisses.
+ *
+ * @param {Element} control
+ * @param {{ resetAfter?: number }} [options]
+ */
+export function showCopyFeedback(control, { resetAfter = COPY_FEEDBACK_MS } = {}) {
   const confirmation = control.querySelector('[data-copy-confirmation]');
   if (confirmation) {
     resetCopyFeedback(control);
     control.setAttribute('data-copied', '');
     confirmation.removeAttribute('hidden');
     confirmation.previousElementSibling?.setAttribute('hidden', '');
-    resets.set(control, window.setTimeout(() => resetCopyFeedback(control), 2000));
+    if (resetAfter > 0) {
+      resets.set(control, window.setTimeout(() => resetCopyFeedback(control), resetAfter));
+    }
   }
   const status = control.querySelector('[data-copy-status]');
   if (status) {

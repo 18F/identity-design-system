@@ -43,8 +43,13 @@
 
 // Emit disabled declarations for the base disabled selector and every
 // interactive-disabled combination USWDS styles, then re-assert the focus ring
-// for focusable-disabled controls. Every variant reuses this.
+// for focusable-disabled controls. Every variant reuses this. A gated form's
+// submit (`data-nds-submit-gate`) also looks disabled from first paint until the
+// gate script binds (`data-nds-form-submitters-ready`), so it never flashes enabled.
 @mixin nds-button-disabled {
+  .js
+    [data-nds-submit-gate]:not([data-nds-form-submitters-ready='true'])
+    &[type='submit']:not([formnovalidate]),
   &:is(:disabled, [aria-disabled='true'], .usa-button--disabled),
   &:is(:disabled, [aria-disabled='true'], .usa-button--disabled):is(
       :hover,
@@ -185,10 +190,10 @@
   }
 }
 
-// --secondary → frosted base tint with a 50px backdrop blur, ink text.
+// --secondary → base tint, ink text. No backdrop blur: on solid surfaces it adds nothing,
+// and browsers repaint it in stale strips when nearby content changes (e.g. typing in a field).
 .usa-button--secondary,
 :where(.usa-alert) .usa-alert__action {
-  backdrop-filter: blur(nds.$blur-glass);
   background: nds.$base-lightest;
   box-shadow: none;
   color: nds.$black;
@@ -208,7 +213,6 @@
   }
 
   &:is(:focus-visible, .usa-focus) {
-    backdrop-filter: none;
     background: nds.$base-lightest;
     color: nds.$black;
   }
@@ -540,7 +544,8 @@
   }
 }
 
-// Action containers stretch their buttons full-width.
+// Action containers stretch their labeled buttons full-width; icon-only
+// buttons (e.g. an Animated media toggle inside a form) keep their size.
 .form,
 .auth__actions,
 .actions,
@@ -550,7 +555,7 @@
     width: 100%;
   }
 
-  :where(.usa-button) {
+  :where(.usa-button:not(.usa-button--icon-only)) {
     display: flex;
     width: 100%;
   }

@@ -7,7 +7,8 @@ lead: Displays a personal recovery key with actions to copy, download, or print 
 
 Use the surrounding layout to set the card width. Supply the generation date
 and key as text, preserving leading zeros. All three actions use the displayed
-key. Without JavaScript, the key remains available to select and copy manually.
+key; the Copy, Download and Print row is the shared
+[code actions]({{ site.baseurl }}/code-list/) row. Without JavaScript, the key remains available to select and copy manually.
 The date and recovery key below are examples only.
 
 {% capture example %}
@@ -17,7 +18,8 @@ The date and recovery key below are examples only.
     <div class="personal-key-display__code">
       <code>0193 - 0039 - 4739 - 9920</code>
     </div>
-    <div class="personal-key-display__actions" hidden>
+    <div class="code-actions" hidden>
+      <div class="code-actions__list">
       {% assign actions = "Copy,Download,Print" | split: "," %}
       {% for label in actions %}
       {% assign action = label | downcase %}
@@ -26,6 +28,7 @@ The date and recovery key below are examples only.
         {% if action == "copy" %}<span class="clipboard-label"><span>Copy</span><span data-copy-confirmation hidden>Copied</span></span>{% else %}<span>{{ label }}</span>{% endif %}
       </button>
       {% endfor %}
+      </div>
     </div>
   </div>
   <div role="status" data-copy-status></div>

@@ -1,5 +1,6 @@
 // NDS component overlays.
 
+@forward 'focus';
 @forward 'accordion';
 @forward 'agency-seal';
 @forward 'alert';
@@ -12,7 +13,9 @@
 @forward 'checkbox-flat';
 @forward 'checkbox-forced-colors';
 @forward 'clipboard-button';
+@forward 'code-actions';
 @forward 'code-formatting';
+@forward 'code-list';
 @forward 'date-fields';
 @forward 'duplicate-profiles';
 @forward 'fieldset';
@@ -41,6 +44,7 @@
 @forward 'radio';
 @forward 'radio-flat';
 @forward 'search';
+@forward 'setup-steps';
 @forward 'side-navigation';
 @forward 'spinner';
 @forward 'status-icon';

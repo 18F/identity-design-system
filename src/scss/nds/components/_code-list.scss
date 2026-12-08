@@ -1,0 +1,36 @@
+// NDS code list — `.code-list` and `.code-list__item`.
+//
+// A list of single-use codes (backup codes) in the mono face. Codes flow down
+// two balanced columns, keeping their reading order, and fall back to one
+// column when two would not fit a full code.
+//
+// Depends on NDS tokens only. Loaded after `@forward 'uswds'`.
+
+@use 'tokens/nds' as nds;
+
+.code-list {
+  // Column width fits one code; set --code-list-item-width for longer codes.
+  --code-list-item-width: 14ch;
+
+  column-gap: nds.space(16);
+  columns: var(--code-list-item-width) 2;
+  font-family: nds.$font-family-mono;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+.code-list__item {
+  break-inside: avoid;
+  color: nds.$text-primary;
+  font-size: nds.$text-body-m;
+  font-weight: nds.$font-regular;
+  line-height: nds.$text-line-height-body;
+  margin: 0 0 nds.space(16);
+  overflow-wrap: anywhere;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}

@@ -13,6 +13,17 @@
 // within narrow columns.
 .usa-fieldset {
   min-inline-size: 0;
+  // Groups line up with their fields even on pages that center their copy.
+  text-align: start;
+}
+
+// A visible question sits 16px above its options.
+.usa-fieldset > .usa-legend:not(.usa-sr-only):has(+ :is(.radio-group, .checkbox-group)) {
+  margin-block-end: 0;
+}
+
+.usa-fieldset > legend:not(.usa-sr-only) + :is(.radio-group, .checkbox-group) {
+  margin-top: nds.space(16);
 }
 
 // Fieldset spacing must not change standalone form groups on other pages.
@@ -61,4 +72,13 @@
   max-width: none;
   text-align: left;
   width: auto;
+}
+
+// Centered question above a group, for pages whose Figma centers it. Drops the
+// field-inset padding so the text is centered on the column, not offset by it.
+.usa-legend--centered {
+  max-width: none;
+  padding-inline: 0;
+  text-align: center;
+  width: 100%;
 }

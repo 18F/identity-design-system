@@ -2,12 +2,15 @@ const selector = 'button.animated-media__toggle[data-label-play][data-label-paus
 /** @type {Set<HTMLButtonElement>} */
 const buttons = new Set();
 
-/** @param {Event} event */
-function toggle(event) {
-  const button = /** @type {HTMLButtonElement} */ (event.currentTarget);
+/**
+ * Sets the playback state, and plays or pauses a `<video>` frame to match.
+ *
+ * @param {HTMLButtonElement} button
+ * @param {boolean} playing
+ */
+function setPlaying(button, playing) {
   const media = button.closest('.animated-media');
   if (!media) return;
-  const playing = media.getAttribute('data-playing') !== 'true';
   media.setAttribute('data-playing', String(playing));
   button.setAttribute(
     'aria-label',
@@ -15,6 +18,26 @@ function toggle(event) {
   );
   button.querySelector('.animated-media__icon--play')?.toggleAttribute('hidden', playing);
   button.querySelector('.animated-media__icon--pause')?.toggleAttribute('hidden', !playing);
+  media.querySelectorAll('video.animated-media__frame').forEach((element) => {
+    const video = /** @type {HTMLVideoElement} */ (element);
+    if (playing) {
+      video.play()?.catch(() => {});
+    } else {
+      video.pause();
+    }
+  });
+}
+
+/** @param {Event} event */
+function toggle(event) {
+  const button = /** @type {HTMLButtonElement} */ (event.currentTarget);
+  const media = button.closest('.animated-media');
+  if (!media) return;
+  setPlaying(button, media.getAttribute('data-playing') !== 'true');
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 }
 
 export default {
@@ -24,6 +47,12 @@ export default {
       const button = /** @type {HTMLButtonElement} */ (element);
       button.addEventListener('click', toggle);
       buttons.add(button);
+      // Playback starts here rather than from `autoplay`, so media never moves for users who
+      // prefer reduced motion; they get a play button instead.
+      const media = button.closest('.animated-media');
+      if (media?.getAttribute('data-playing') === 'true') {
+        setPlaying(button, !prefersReducedMotion());
+      }
     });
   },
   off() {

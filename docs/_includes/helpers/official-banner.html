@@ -8,7 +8,7 @@
   </div>
 </section>
 
-<dialog id="{{ include.id }}-explainer" class="modal modal--header-bar official-banner-modal" aria-labelledby="{{ include.id }}-explainer-title" autofocus>
+<dialog id="{{ include.id }}-explainer" class="modal official-banner-modal" aria-labelledby="{{ include.id }}-explainer-title" autofocus>
   <div class="modal__body">
     {% assign explainer_id = include.id | append: '-explainer' %}
     {% include helpers/modal-header.html id=explainer_id title="U.S. Government Websites" %}

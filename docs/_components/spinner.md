@@ -33,9 +33,11 @@ the loading text when loading begins, so screen readers announce the change.
 
 ### With visible text
 
+Use `.nds-spinner-status` to center the spinner and its text in one row, 8px apart.
+
 {% capture example %}
-<div role="status">
-  <span class="nds-spinner margin-right-1" aria-hidden="true"></span>
+<div class="nds-spinner-status" role="status">
+  <span class="nds-spinner" aria-hidden="true"></span>
   Searching for Post Offices
 </div>
 {% endcapture %}

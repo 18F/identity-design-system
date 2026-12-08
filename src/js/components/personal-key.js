@@ -46,7 +46,7 @@ export default {
   /** @param {ParentNode} root */
   on(root = document) {
     for (const card of root.querySelectorAll('[data-personal-key]')) {
-      const actions = card.querySelector('.personal-key-display__actions');
+      const actions = card.querySelector('.code-actions');
       const status = card.querySelector('[role="status"]');
       const code = card.querySelector('.personal-key-display__code code');
       if (!(actions instanceof HTMLElement) || !code || !status || cleanups.has(card)) continue;

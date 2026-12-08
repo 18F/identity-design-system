@@ -42,7 +42,9 @@
 
 .popover-menu-disclosure > .popover-menu {
   box-sizing: border-box;
-  max-height: var(--menu-available-height, none);
+  // Long menus (e.g. the phone country list) scroll inside the panel instead of
+  // growing the page; the script narrows this to the space beside the trigger.
+  max-height: min(var(--menu-available-height, 100vh), #{nds.$popover-menu-max-height});
   max-width: calc(100vw - #{nds.space(8)});
   min-width: min(#{nds.space(160)}, calc(100vw - #{nds.space(8)}));
   overflow: auto;

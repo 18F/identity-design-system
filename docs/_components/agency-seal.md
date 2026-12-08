@@ -14,7 +14,7 @@ rows. The examples use the U.S. General Services Administration seal as sample
 artwork; the component does not supply a default agency image.
 
 {% capture example %}
-<span class="agency-seal agency-seal--bordered">
+<span class="agency-seal">
   <img class="agency-seal__image" src="{{ site.baseurl }}/img/sample-agency-seal.webp" alt="U.S. General Services Administration">
 </span>
 {% endcapture %}
@@ -51,7 +51,7 @@ Use `.agency-seal--48` (or no size modifier) in consent and agency rows.
 Use `.agency-seal--80` when a heading needs a smaller seal than the 100px hero.
 
 {% capture example %}
-<span class="agency-seal agency-seal--80 agency-seal--bordered">
+<span class="agency-seal agency-seal--80">
   <img class="agency-seal__image" src="{{ site.baseurl }}/img/sample-agency-seal.webp" alt="U.S. General Services Administration">
 </span>
 {% endcapture %}
@@ -59,13 +59,24 @@ Use `.agency-seal--80` when a heading needs a smaller seal than the 100px hero.
 
 ### 100px
 
-Use `.agency-seal--100` for the hero seal above a page heading, such as
-identity verification welcome, "Identity verified", and "Login.gov account
-created".
+Use `.agency-seal--100` when a seal must stay 100px on every screen size.
 
 {% capture example %}
 <span class="agency-seal agency-seal--100" style="--nds-agency-seal-bg: #151038">
   <img class="agency-seal__image" src="{{ site.baseurl }}/img/sample-agency-seal.webp" alt="U.S. General Services Administration">
+</span>
+{% endcapture %}
+{% include helpers/code-example.html code=example %}
+
+### Hero
+
+Use `.agency-seal--hero` for the seal above a page heading, such as sign in, create account, identity verification welcome and
+"Identity verified". It is 100px, or 80px below the small breakpoint. Put the
+agency name under it.
+
+{% capture example %}
+<span class="agency-seal agency-seal--hero">
+  <img class="agency-seal__image" src="{{ site.baseurl }}/img/sample-agency-seal.webp" alt="">
 </span>
 {% endcapture %}
 {% include helpers/code-example.html code=example %}
@@ -75,7 +86,7 @@ created".
 Use `.agency-seal--180` in the dashboard welcome modal collage.
 
 {% capture example %}
-<span class="agency-seal agency-seal--180 agency-seal--bordered">
+<span class="agency-seal agency-seal--180">
   <img class="agency-seal__image" src="{{ site.baseurl }}/img/sample-agency-seal.webp" alt="U.S. General Services Administration">
 </span>
 {% endcapture %}
@@ -86,14 +97,13 @@ Use `.agency-seal--180` in the dashboard welcome modal collage.
 Seals that don't fill their circle show a background color behind the image.
 The color depends on the agency, so set it with the `--nds-agency-seal-bg`
 custom property instead of adding a class per agency. The default is white.
-Add `.agency-seal--bordered` to give a white or light seal a hairline edge
-against a white page.
+Seals have no border, because not every seal is circular.
 
 {% capture example %}
 <span class="agency-seal agency-seal--100" style="--nds-agency-seal-bg: #151038">
   <img class="agency-seal__image" src="{{ site.baseurl }}/img/sample-agency-seal.webp" alt="U.S. General Services Administration">
 </span>
-<span class="agency-seal agency-seal--100 agency-seal--bordered margin-top-2">
+<span class="agency-seal agency-seal--100 margin-top-2">
   <img class="agency-seal__image" src="{{ site.baseurl }}/img/sample-agency-seal.webp" alt="U.S. General Services Administration">
 </span>
 {% endcapture %}
@@ -104,7 +114,7 @@ against a white page.
 When there is no need for a wrapper, apply the classes directly to the `<img>`.
 
 {% capture example %}
-<img class="agency-seal agency-seal--48 agency-seal--bordered" src="{{ site.baseurl }}/img/sample-agency-seal.webp" alt="U.S. General Services Administration">
+<img class="agency-seal agency-seal--48" src="{{ site.baseurl }}/img/sample-agency-seal.webp" alt="U.S. General Services Administration">
 {% endcapture %}
 {% include helpers/code-example.html code=example %}
 

@@ -8,6 +8,8 @@ lead: >
 
 Use the shared Primary `.usa-button` without a clipboard style modifier.
 After a successful copy, the label briefly reads “Copied!” before returning to “Copy to clipboard”.
+When a copy also shows a confirmation toast, call `showCopyFeedback(control, { resetAfter: 0 })`
+and `resetCopyFeedback(control)` when the toast dismisses, so the label and toast end together.
 
 {% capture example %}
 <lg-clipboard-button data-nds-copy clipboard-text="1234-5678">

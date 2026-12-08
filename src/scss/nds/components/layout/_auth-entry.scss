@@ -128,7 +128,7 @@ a.auth-entry__whats-new {
 .auth-entry__headline {
   color: nds.$black;
   font-size: nds.$text-heading-l;
-  font-weight: nds.$font-medium;
+  font-weight: nds.$text-weight-heading-l;
   letter-spacing: nds.$text-letter-spacing-heading;
   line-height: 1.05;
 }
@@ -351,10 +351,6 @@ a.auth-entry__whats-new {
 
     .auth-entry__seal {
       @include agency-seal.seal-size-80();
-    }
-
-    .auth-entry__desktop-only {
-      display: none;
     }
   }
 

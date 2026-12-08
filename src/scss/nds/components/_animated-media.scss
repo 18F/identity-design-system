@@ -87,6 +87,13 @@
   display: none;
 }
 
+// Paused media freezes any CSS animation inside its frame (for example an
+// animated SVG illustration) where it is.
+.animated-media[data-playing='false'] .animated-media__frame,
+.animated-media[data-playing='false'] .animated-media__frame * {
+  animation-play-state: paused;
+}
+
 @media (width < #{nds.$breakpoint-medium}) {
   .animated-media.animated-media--desktop {
     display: none;

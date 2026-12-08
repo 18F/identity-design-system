@@ -46,6 +46,7 @@ $consent-rule: nds.$stroke-hairline solid nds.$border-tertiary;
 .consent__heading {
   @include service.section-heading();
   font-size: nds.$text-heading-m;
+  font-weight: nds.$text-weight-heading-m;
   letter-spacing: nds.$text-letter-spacing-heading;
   line-height: nds.$text-line-height-heading-m;
 }

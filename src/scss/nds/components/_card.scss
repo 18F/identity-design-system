@@ -18,7 +18,8 @@
   display: block;
   font-family: nds.$font-family;
   max-width: 100%;
-  padding: nds.space(24);
+  // Insets are measured from the card's outer edge, so the hairline border counts toward them.
+  padding: calc(#{nds.space(24)} - #{nds.$stroke-hairline});
   position: relative;
   text-align: left;
   width: 100%;
@@ -46,7 +47,8 @@
   color: nds.$success-dark;
 }
 
-// MFA option list.
+// Authentication method list. The mfaOptions script shows the first two
+// methods and reveals the rest from `.mfa-options__more`.
 .mfa-options {
   align-items: stretch;
   display: flex;
@@ -69,49 +71,38 @@
   }
 }
 
+// A method whose content is hidden (such as an unsupported passkey) takes no
+// slot or gap.
+.mfa-options__item:not(:has(> :not([hidden]))) {
+  display: none;
+}
+
 .mfa-options__more.usa-button {
   align-self: center;
   width: auto;
 }
 
-.mfa-options--expanded .mfa-options__more {
+.mfa-options__more[hidden] {
   display: none;
 }
 
-// MFA card.
+// Authentication method card: a `.card--interactive` whose title row leads with
+// a 24px method icon, 16px above the description.
 .card--mfa {
-  border-color: nds.$border-secondary;
-  color: nds.$black;
-  padding-inline-end: nds.space(16);
-
   .card__stack {
     gap: nds.space(16);
   }
 
   .card__row > .usa-icon {
-    color: nds.$black;
     flex: 0 0 auto;
     height: nds.space(24);
     width: nds.space(24);
-  }
-
-  .card__title {
-    color: nds.$black;
-  }
-
-  .card__description {
-    color: nds.$text-secondary;
-  }
-
-  .card__trailing {
-    align-self: center;
-    color: nds.$text-secondary;
   }
 }
 
 // Density / elevation / alignment modifiers (on the root box).
 .card--compact {
-  padding: nds.space(16);
+  padding: calc(#{nds.space(16)} - #{nds.$stroke-hairline});
 }
 
 .card--with-badge > .card__body {
@@ -133,7 +124,7 @@
 }
 
 .card--spacious {
-  padding: nds.space(40);
+  padding: calc(#{nds.space(40)} - #{nds.$stroke-hairline});
 }
 
 @mixin card-elevation {
@@ -159,7 +150,10 @@
 }
 
 // Shared surface states for controls whose whole card is interactive.
-@mixin interactive-card-surface($border: nds.$border-secondary) {
+@mixin interactive-card-surface(
+  $border: nds.$border-tertiary,
+  $hover-border: nds.$border-secondary
+) {
   border-color: $border;
   cursor: pointer;
   text-decoration: none;
@@ -170,26 +164,30 @@
   }
 
   &:hover {
-    border-color: nds.$base;
+    border-color: $hover-border;
     color: nds.$black;
     text-decoration: none;
   }
 
-  // Keep the border's space while the elevated shadow draws the hovered edge.
-  &:where(a[href]:not([aria-disabled='true'], :focus-visible)):hover {
-    @include card-elevation();
-    border-color: transparent;
+  // Enabled link and button cards elevate on hover (mouse and trackpad only, so
+  // a tap doesn't leave it stuck).
+  @media (hover: hover) {
+    &:where(:not(:disabled, [aria-disabled='true'], :focus-visible)):hover {
+      @include card-elevation();
+    }
   }
 
   &:active {
     background: nds.$disabled-light;
   }
 
-  &:focus {
+  // :not(:disabled) outranks USWDS's button:not([disabled]):focus outline, so
+  // button cards get the design-system ring and only on keyboard focus.
+  &:not(:disabled):focus {
     outline: none;
   }
 
-  &:focus-visible {
+  &:not(:disabled):focus-visible {
     @include nds.transparent-focus-ring();
   }
 
@@ -228,9 +226,10 @@
   width: 100%;
 }
 
-// Body is a flex-column layout container, not description text.
+// Body is a flex-column layout container, not description text. The gap alone
+// spaces its children, so their own top margins (such as a form field's) are reset.
 .card__body {
-  @include nds.stack($gap: nds.space(24), $width: 100%, $box-border: true);
+  @include nds.stack($gap: nds.space(24), $width: 100%, $reset-flow: true, $box-border: true);
 
   flex: 1 1 auto;
   min-width: 0;

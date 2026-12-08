@@ -67,8 +67,22 @@
   glyph, filled with the current text color, rotating unless the user prefers
   reduced motion.
 
+- NDS: Add code list (`.nds-code-list`), code actions row
+  (`.nds-code-actions`), setup steps, focus ring, and MFA option styles for
+  backup codes, personal key, and authentication method setup screens.
+- NDS: Auth entry layout updates: responsive card widths, agency seal sizes
+  (100px desktop, 80px below), and a centered single-action card.
+- NDS: Progress edge fades are set in CSS with scroll-driven animation, so they
+  render on first paint. Browsers without support keep the script fallback.
+  Remove the visible substep counter.
+
 ### Bug Fixes
 
+- NDS: Stop exporting the clipboard copy-feedback helpers as auto-initialized
+  behaviors. They are still exported from the package entry point.
+- NDS: Show the auth entry government employee ID action at every viewport
+  width; consumers hide it by device instead. Remove the unused desktop-only
+  action rule.
 - Inline the NDS checkbox checked and indeterminate glyphs as data URIs. They
   were referenced as files that consumers don't ship, so they 404'd.
 - Correct the font and image path depth in the NDS bundle, and include the

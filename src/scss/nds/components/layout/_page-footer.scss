@@ -57,11 +57,16 @@ lg-nds-page-footer {
 }
 
 .page-footer__agency-name {
-  font-size: nds.$text-body-s;
+  font-size: nds.$text-body-m;
   font-weight: nds.$font-regular;
   line-height: nds.$text-line-height-body;
   overflow-x: auto;
   white-space: nowrap;
+
+  @media (width < #{nds.$breakpoint-small}) {
+    font-size: nds.$text-body-s-mobile;
+    font-weight: nds.$font-medium;
+  }
 }
 
 .page-footer__actions {
@@ -234,6 +239,7 @@ lg-nds-page-footer {
   color: inherit;
   display: block;
   flex: 0 1 auto;
+  margin: 0;
   text-align: inherit;
   width: auto;
 }

@@ -13,7 +13,7 @@
   --nds-section-gap: #{nds.space(40)};
   --nds-form-gap: #{nds.space(32)};
   --nds-action-gap: #{nds.space(12)};
-  --nds-intro-gap: #{nds.space(12)};
+  --nds-intro-gap: #{nds.space(16)};
   --nds-flow-align: var(--nds-layout-align, center);
   --nds-flow-width: var(--nds-page-content-width, #{nds.$form-width});
   --nds-flow-text-align: var(--nds-layout-text-align, center);
@@ -48,14 +48,26 @@
 .auth--form-page {
   --nds-section-gap: #{nds.space(32)};
   --nds-action-gap: #{nds.space(12)};
-  --nds-intro-gap: #{nds.space(12)};
+  --nds-intro-gap: #{nds.space(16)};
+}
+
+// An empty alert target (filled by script, e.g. a verification error) takes
+// no section gap until it has content. Dividers (<hr>) are always empty, so they're excluded.
+.auth--form-page > :empty:not(hr) {
+  display: none;
 }
 
 // simple_form stamps a global default `margin-top-4` class on every form.
 // This bundle loads the utilities, so neutralize that margin inside the auth
-// flow — spacing here comes from the stack/section gaps.
+// flow and page shell — spacing here comes from the stack/section gaps.
 /* stylelint-disable-next-line selector-class-pattern -- simple_form is a framework-generated class name */
-.auth .simple_form {
+:is(.auth, .auth-page) .simple_form {
+  margin-top: 0;
+}
+
+// USWDS gives every form group a top margin; spacing here comes from the stack
+// and section gaps instead.
+:is(.auth, .auth-page) .usa-form-group {
   margin-top: 0;
 }
 
@@ -76,14 +88,19 @@
 }
 
 .auth__intro {
-  @include nds.stack($align: center, $gap: var(--nds-intro-gap), $width: 100%, $text-align: center);
+  @include nds.stack(
+    $align: center,
+    $gap: var(--nds-intro-gap, #{nds.space(16)}),
+    $width: 100%,
+    $text-align: center
+  );
 }
 
 .auth__intro h1 {
   color: nds.$black;
   font-family: nds.$font-family;
   font-size: nds.$text-heading-m;
-  font-weight: nds.$font-medium;
+  font-weight: nds.$text-weight-heading-m;
   letter-spacing: nds.$text-letter-spacing-heading;
   line-height: nds.$text-line-height-heading-m;
   margin: 0;
@@ -92,10 +109,16 @@
   overflow-wrap: anywhere;
   text-align: center;
   text-wrap: pretty;
+
+  @media (width < #{nds.$breakpoint-medium}) {
+    font-size: nds.$text-heading-section;
+    letter-spacing: nds.$text-letter-spacing-heading-section;
+    line-height: nds.$text-line-height-heading-section;
+  }
 }
 
 .auth__intro-description {
-  color: nds.alpha(nds.$black, 60%);
+  color: nds.$text-secondary;
   font-family: nds.$font-family;
   font-size: nds.$text-body-m;
   font-weight: 400;
@@ -110,10 +133,19 @@
     margin: 0;
   }
 
+  p + p {
+    margin-top: nds.space(12);
+  }
+
   strong,
   b {
     font-weight: inherit;
   }
+}
+
+// Keeps <strong> emphasis, e.g. the phone number a one-time code was sent to.
+.auth__intro-description--emphasis :is(strong, b) {
+  font-weight: nds.$text-weight-body-m-emphasis;
 }
 
 .auth__form-page-body {
@@ -140,8 +172,8 @@
   }
 }
 
-// Links inside the auth flow are blue, except muted-copy links which inherit
-// the muted color.
+// Links inside the auth flow are blue, except links inside muted copy or the
+// intro, which inherit the muted color.
 .auth .link {
   color: nds.$primary;
 
@@ -150,7 +182,7 @@
   }
 }
 
-.auth .copy--muted .link {
+.auth :is(.copy--muted, .auth__intro-description) .link {
   color: inherit;
 
   &:is(:link, :visited, :hover, :active, :focus-visible) {
@@ -203,6 +235,14 @@
   margin: 0;
 }
 
+// A paragraph only holds inline content, so `p.copy` flows as one run of text and links
+// instead of stacking each link on its own line. Copy holding an inline button form
+// (`.link-form`) flows the same way.
+p.copy,
+.copy:has(> .link-form) {
+  display: block;
+}
+
 .copy--centered {
   text-align: center;
 }
@@ -211,12 +251,17 @@
   color: nds.$text-secondary;
 }
 
+// Lists inside muted copy follow the copy color.
+.copy--muted .list {
+  color: inherit;
+}
+
 .heading-s,
 .copy h2 {
   color: nds.$text-primary;
   font-family: nds.$font-family;
   font-size: nds.$text-heading-section;
-  font-weight: nds.$font-medium;
+  font-weight: nds.$text-weight-heading-section;
   letter-spacing: nds.$text-letter-spacing-heading-section;
   line-height: nds.$text-line-height-heading-section;
   margin: 0;
@@ -241,7 +286,11 @@
   text-align: center;
 }
 
-.copy a {
+.copy a,
+// Plain inline links in an intro, e.g. "Learn more" or "try again", read like links in copy.
+.auth__intro-description a:not([class]),
+// Links in a checkbox label, e.g. "privacy and security" or "Rules of Use", match the label ink.
+.usa-checkbox__label a:not(.link) {
   color: nds.$text-primary;
   text-decoration-line: underline;
   text-decoration-thickness: from-font;
@@ -263,7 +312,8 @@
   }
 }
 
-.copy--muted a {
+.copy--muted a,
+.auth__intro-description a:not([class]) {
   color: nds.$text-secondary;
 
   &:is(:link, :visited),
@@ -286,6 +336,14 @@
     border-block-start: nds.$stroke-hairline solid CanvasText;
     height: 0;
   }
+}
+
+// A divider inside an action stack separates groups by the form gap, like a divider
+// between form sections, instead of the tighter action gap.
+.auth__actions > .divider {
+  margin-block: calc(
+    var(--nds-form-gap, #{nds.space(32)}) - var(--nds-action-gap, #{nds.space(12)})
+  );
 }
 
 // Labelled "or" separator.

@@ -2,7 +2,7 @@
   <div class="auth">
     {% if include.agency %}
     <div class="stack stack--align-center stack--gap-8">
-      <span class="agency-seal agency-seal--100 agency-seal--bordered auth-entry__seal" aria-hidden="true">
+      <span class="agency-seal agency-seal--100 auth-entry__seal" aria-hidden="true">
         {% if include.seal %}<img class="agency-seal__image" src="{{ site.baseurl }}/img/{{ include.seal }}" alt="">{% endif %}
       </span>
       <div class="copy copy--centered"><strong>{{ include.agency }}</strong></div>
@@ -25,7 +25,7 @@
       </div>
     </div>
     <p class="copy copy--muted copy--centered">This site is protected by reCAPTCHA.</p>
-    <hr class="divider auth-entry__desktop-only">
-    <button type="button" class="usa-button usa-button--tertiary usa-button--lg auth-entry__desktop-only">Sign in with government employee ID</button>
+    <hr class="divider">
+    <button type="button" class="usa-button usa-button--tertiary usa-button--lg">Sign in with government employee ID</button>
   </div>
 </div>

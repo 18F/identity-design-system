@@ -1,0 +1,34 @@
+// NDS setup steps — the numbered step cards on MFA setup pages
+// (authentication app, security key, PIV/CAC).
+//
+//   .setup-steps           List of step cards (16 gap, 12 on small viewports)
+//   .setup-steps__heading  Single-item numbered `<ol start>` heading, with the
+//                          number hanging outside the text
+//
+// Each step is a `.card`. Loaded after `@forward 'uswds'`.
+
+@use 'tokens/nds' as nds;
+
+.setup-steps {
+  @include nds.stack($gap: nds.space(16), $reset-flow: true, $width: 100%);
+
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+// The step number sits in a gutter outside the heading text, so a wrapped
+// heading aligns under its first word. The NDS `.usa-list` overlay (inside
+// marker, no indent) loads after this module, so the paired selector out-ranks it.
+.setup-steps__heading,
+.usa-list.setup-steps__heading {
+  list-style: decimal outside;
+  margin: 0;
+  padding-inline-start: nds.space(24);
+}
+
+@media (width < #{nds.$breakpoint-small}) {
+  .setup-steps {
+    gap: nds.space(12);
+  }
+}

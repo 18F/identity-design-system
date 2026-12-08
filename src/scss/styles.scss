@@ -5,6 +5,7 @@
 @use 'masked-text-toggle';
 @use 'nds/components/password-strength';
 @use 'nds/components/spinner';
+@use 'nds/components/code-actions';
 @use 'nds/components/modal-scroll';
 @use 'nds/components/media-placeholder';
 @use 'nds/components/layout/stack';
@@ -125,56 +126,8 @@ button.link {
   container: personal-key / inline-size;
 }
 
-[data-personal-key] .personal-key-display {
-  container: key-content / inline-size;
-}
-
 [data-personal-key] .personal-key-display__code code {
   background-color: transparent;
-}
-
-[data-personal-key] .personal-key-display__actions:not([hidden]) {
-  display: grid;
-  gap: nds.space(4);
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-
-  .usa-button {
-    margin: 0;
-    white-space: nowrap;
-  }
-
-  .usa-icon {
-    height: nds.space(20);
-    width: nds.space(20);
-  }
-}
-
-@container personal-key (max-width: 25rem) {
-  [data-personal-key] .personal-key-display__actions:not([hidden]) {
-    grid-template-columns: repeat(3, minmax(max-content, 1fr));
-
-    .usa-button {
-      padding-inline: 0;
-    }
-
-    .usa-icon {
-      display: none;
-    }
-  }
-}
-
-@container key-content (max-width: 12em) {
-  [data-personal-key] .personal-key-display__actions:not([hidden]) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@container personal-key (width > 25rem) {
-  @container key-content (max-width: 20em) {
-    [data-personal-key] .personal-key-display__actions:not([hidden]) {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
 }
 
 .nds-search {
@@ -404,10 +357,6 @@ dialog.modal:has(> .modal__body--media) {
   height: 100%;
   object-fit: cover;
   width: 100%;
-}
-
-.agency-seal--bordered {
-  border: nds.$stroke-hairline solid nds.$base-lightest;
 }
 
 .agency-seal--24 {

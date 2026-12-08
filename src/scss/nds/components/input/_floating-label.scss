@@ -103,6 +103,19 @@
   padding-block: nds.space(24) nds.space(12);
 }
 
+// A multi-line floating field, such as a long read-only value, wraps and grows
+// with its content. A single line keeps the 56px control height.
+.usa-input-group--floating textarea.usa-input {
+  display: block;
+  field-sizing: content;
+  height: auto;
+  min-height: nds.space(56);
+  line-height: nds.space(20);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  resize: none;
+}
+
 // The label plays the placeholder role, so hide the real placeholder.
 .usa-input-group--floating .usa-input::placeholder,
 .usa-input__control--floating::placeholder {
