@@ -17,9 +17,10 @@
   text-align: start;
 }
 
-// A visible question sits 16px above its options.
+// A visible question sits 16px above its options, flush with the group's edge.
 .usa-fieldset > .usa-legend:not(.usa-sr-only):has(+ :is(.radio-group, .checkbox-group)) {
   margin-block-end: 0;
+  padding-inline-start: 0;
 }
 
 .usa-fieldset > legend:not(.usa-sr-only) + :is(.radio-group, .checkbox-group) {

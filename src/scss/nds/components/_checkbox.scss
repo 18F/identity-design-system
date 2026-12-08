@@ -343,14 +343,6 @@ $nds-switch-inset: nds.space(4);
   border-radius: nds.radius(24);
 }
 
-// From tablet up, a bordered row extends past the column by its inset plus border, so the box
-// lines up with the column's copy.
-@media (width >= #{nds.$breakpoint-small}) {
-  .usa-checkbox__input--bordered:not(.usa-checkbox__input--switch) + .usa-checkbox__label {
-    margin-inline: calc(-1 * (var(--checkbox-inset) + #{nds.$stroke-hairline}));
-  }
-}
-
 .usa-checkbox__label .usa-checkbox__label-description {
   color: nds.$text-secondary;
   display: block;

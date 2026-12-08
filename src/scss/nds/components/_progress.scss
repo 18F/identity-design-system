@@ -122,8 +122,13 @@ $nds-progress-ring-stroke: 2px;
 
   opacity: var(--progress-arc-opacity);
   stroke: nds.$black;
-  stroke-dasharray: var(--nds-progress-ring-value, 50%) 100;
   stroke-linecap: round;
+}
+
+// A `stroke-dasharray` attribute (in `pathLength` units) sets the fill without
+// an inline style, for pages whose Content Security Policy blocks them.
+.progress__ring-fill:not([stroke-dasharray]) {
+  stroke-dasharray: var(--nds-progress-ring-value, 50%) 100;
 }
 
 .progress__step[data-complete='true'] .progress__step-surface {

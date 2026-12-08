@@ -13,7 +13,6 @@
 @use 'spinner';
 
 $nds-file-border-width: nds.$stroke-hairline;
-$nds-file-border-width-focus: nds.$stroke-control;
 $nds-file-icon-size: nds.space(20);
 $nds-file-icon-gap: nds.space(16);
 
@@ -45,7 +44,6 @@ $nds-file-icon-loader: spinner.$nds-spinner-glyph;
 
 .usa-file-input {
   display: block;
-  max-width: nds.$floating-input-max-width;
   width: 100%;
 }
 
@@ -91,9 +89,12 @@ $nds-file-icon-loader: spinner.$nds-spinner-glyph;
     border-style: solid;
     border-color: nds.$border-tertiary;
     display: flex;
-    flex-flow: row wrap;
+    flex-flow: row nowrap;
     gap: nds.space(16);
     justify-content: space-between;
+    min-height: 0;
+    padding: calc(#{nds.space(16)} - var(--nds-file-stroke));
+    padding-inline-start: calc(#{nds.space(24)} - var(--nds-file-stroke));
     text-align: left;
   }
 }
@@ -162,7 +163,16 @@ $nds-file-icon-loader: spinner.$nds-spinner-glyph;
   }
 }
 
-.usa-file-input__choose {
+// Optional heading naming the upload (e.g. "Front of passport card") above
+// the drag text.
+.usa-file-input__instructions-heading {
+  color: nds.$text-primary;
+  display: block;
+  font-weight: nds.$text-weight-body-m-emphasis;
+}
+
+// Scoped under the instructions so it wins over the legacy document-capture styles.
+.usa-file-input__instructions .usa-file-input__choose {
   color: nds.$text-secondary;
   font-weight: nds.$font-regular;
   text-decoration: underline;
@@ -274,10 +284,10 @@ $nds-file-icon-loader: spinner.$nds-spinner-glyph;
   cursor: not-allowed;
 }
 
-// Focus ring is drawn on the target since the overlay itself is transparent.
+// The button focus ring is drawn on the target since the overlay itself is transparent.
+// As a box-shadow it follows the target's corner radius, so the ring stays concentric.
 .usa-file-input__target:has(.usa-file-input__input:not([disabled]):focus-visible) {
-  outline: $nds-file-border-width-focus solid nds.$text-primary;
-  outline-offset: -#{$nds-file-border-width-focus};
+  @include nds.focus-ring();
 }
 
 // Selected file, JS-enhanced structure. USWDS injects a "Selected file"
@@ -304,6 +314,11 @@ $nds-file-icon-loader: spinner.$nds-spinner-glyph;
   .usa-file-input__choose {
     color: nds.$text-primary;
     font-size: nds.$text-body-m;
+  }
+  // A Remove button can replace the Change file link; it sits above the file input overlay.
+  .usa-file-input__remove {
+    font-size: nds.$text-body-m;
+    pointer-events: auto;
   }
 }
 
@@ -337,6 +352,53 @@ $nds-file-icon-loader: spinner.$nds-spinner-glyph;
 
 .usa-file-input__preview-image {
   display: none;
+}
+
+// Image preview variant: the selected image fills the box, with a
+// full-width Remove button below it.
+.usa-file-input__target--image-preview:has(.usa-file-input__preview-heading) {
+  align-items: stretch;
+  flex-direction: column;
+  padding: calc(#{nds.space(16)} - var(--nds-file-stroke));
+
+  .usa-file-input__preview {
+    justify-content: center;
+
+    &::before {
+      content: none;
+    }
+  }
+
+  .usa-file-input__preview-image {
+    border-radius: nds.radius(8);
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+
+  .usa-file-input__remove {
+    width: 100%;
+  }
+}
+
+// Long filenames truncate in the middle so the extension stays visible.
+.usa-file-input__preview {
+  min-width: 0;
+}
+
+.usa-file-input__preview-name {
+  display: flex;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.usa-file-input__preview-name-start {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.usa-file-input__preview-name-end {
+  flex: none;
 }
 
 // Disabled state: tinted surface, solid hairline border, muted text.

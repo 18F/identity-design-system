@@ -26,12 +26,15 @@ $nds-enhanced-toggle-size: nds.space(20);
 }
 
 // Wrapper: strip the base control surface so only the inner control is a box.
+// The wrapper also drops the USWDS control's top margin, so stack gaps alone
+// space it (the margin otherwise adds 4px above the first field in a group).
 .usa-input:has(.usa-input__control) {
   background-color: transparent;
   border: 0;
   border-radius: 0;
   box-shadow: none;
   height: auto;
+  margin-top: 0;
   padding: 0;
 
   &:hover,

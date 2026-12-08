@@ -445,6 +445,11 @@
   width: nds.space(20);
 }
 
+// A brand logo beside a label needs more room than a 20px icon.
+.usa-button:has(> img) {
+  gap: nds.space(8);
+}
+
 // A wrapped label identifies the icon edge without new modifier classes.
 .usa-button:not(.usa-button--icon-only) {
   --nds-button-icon-inset: #{nds.space(12)};

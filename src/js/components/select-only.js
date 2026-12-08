@@ -36,13 +36,15 @@ function configure(group, comboBox) {
   const error = document.createElement('span');
   error.id = `${input.id}--validation`;
   error.className = 'usa-error-message';
+  let linkedId = '';
   const clearError = () => {
-    if (!error.isConnected) return;
+    if (!linkedId) return;
     error.remove();
     input.removeAttribute('aria-invalid');
-    const ids = (input.getAttribute('aria-describedby') || '').split(' ').filter(id => id !== error.id);
+    const ids = (input.getAttribute('aria-describedby') || '').split(' ').filter(id => id !== linkedId);
     if (ids.length) input.setAttribute('aria-describedby', ids.join(' '));
     else input.removeAttribute('aria-describedby');
+    linkedId = '';
   };
   const sync = () => {
     input.value = select.value ? select.selectedOptions[0].text : '';
@@ -133,11 +135,20 @@ function configure(group, comboBox) {
   }, options);
   select.addEventListener('invalid', event => {
     event.preventDefault();
-    if (!error.isConnected) {
-      (group.closest('.usa-form-group') || group).after(error);
-      input.setAttribute('aria-describedby', [input.getAttribute('aria-describedby'), error.id].filter(Boolean).join(' '));
+    // Markup that supplies its own NDS error region (`[data-nds-error]`, as NDS
+    // inputs do) reports the message there; this only links it and marks the field.
+    const formGroup = group.closest('.usa-form-group') || group;
+    const region = formGroup.parentElement?.querySelector(':scope > [data-nds-error]');
+    if (!region) {
+      if (!error.isConnected) formGroup.after(error);
+      error.textContent = select.validationMessage;
     }
-    error.textContent = select.validationMessage;
+    const id = region?.id || error.id;
+    if (linkedId !== id) {
+      const ids = (input.getAttribute('aria-describedby') || '').split(' ').filter(other => other && other !== linkedId);
+      input.setAttribute('aria-describedby', [...ids, id].join(' '));
+      linkedId = id;
+    }
     input.setAttribute('aria-invalid', 'true');
     const firstInvalid = select.form && Array.from(select.form.elements)
       .find(el => el.matches('input:invalid, select:invalid, textarea:invalid'));

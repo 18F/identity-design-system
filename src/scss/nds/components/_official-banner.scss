@@ -16,7 +16,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: nds.space(4) nds.space(16);
-  justify-content: flex-start;
+  justify-content: center;
   padding: nds.space(8) nds.space(48);
   position: relative;
   width: 100%;
@@ -51,7 +51,6 @@
   margin: 0;
   min-width: 0;
   overflow-wrap: anywhere;
-  text-align: start;
 }
 
 .official-banner__how {
@@ -84,14 +83,6 @@
   &:not(:disabled):focus-visible {
     @include nds.transparent-focus-ring();
   }
-}
-
-.official-banner__test-notice {
-  inset-inline-end: nds.space(48);
-  position: absolute;
-  text-align: end;
-  top: 50%;
-  transform: translateY(-50%);
 }
 
 .official-banner-modal__item {
@@ -130,55 +121,24 @@
   width: 100%;
 }
 
-// Centered layout: the flag, text and info button centered on one row, with
+// The flag, text and info button are centered on one row at every width, with
 // the test-site notice centered on its own row below.
-@mixin centered-layout {
-  .official-banner__content {
-    align-items: center;
-    flex: 1 1 auto;
-    gap: nds.space(8);
-    justify-content: center;
-  }
+.official-banner__content {
+  flex: 1 1 auto;
+  justify-content: center;
+}
 
-  .official-banner__text {
-    text-align: center;
-  }
+.official-banner__text {
+  text-align: center;
+}
 
-  .official-banner__test-notice {
-    flex: 1 0 100%;
-    inset-inline-end: auto;
-    position: static;
-    text-align: center;
-    top: auto;
-    transform: none;
-  }
+.official-banner__test-notice {
+  flex: 1 0 100%;
+  text-align: center;
 }
 
 @media (width < #{nds.$breakpoint-small}) {
   .official-banner {
     padding-inline: nds.space(24);
   }
-
-  @include centered-layout();
-}
-
-// Auth-entry pages center the banner as soon as their content stacks into a
-// centered column.
-@media (width < #{nds.$auth-entry-breakpoint}) {
-  body:has(.auth-entry) {
-    @include centered-layout();
-  }
-}
-
-// Page-shell pages center the banner whenever the header stacks into a
-// centered column: below the layout breakpoint, or when the progress steps
-// don't fit beside the logo.
-@media (width < #{nds.$breakpoint-medium}) {
-  body:has(.auth-page__top-chrome) {
-    @include centered-layout();
-  }
-}
-
-body:has(.auth-page__top-chrome[data-progress-overflows]) {
-  @include centered-layout();
 }

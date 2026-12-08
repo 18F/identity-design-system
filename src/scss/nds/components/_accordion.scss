@@ -103,6 +103,7 @@
   line-height: nds.$text-line-height-body;
   margin-top: 0;
   padding: nds.space(24);
+  text-align: start;
 }
 
 .usa-accordion__content :is(code, kbd, samp) {
@@ -110,7 +111,10 @@
 }
 
 @media (min-width: nds.$breakpoint-medium) {
-  .usa-accordion > .usa-accordion__heading + .usa-accordion__content > p {
+  .usa-accordion:not(.usa-accordion--bordered)
+    > .usa-accordion__heading
+    + .usa-accordion__content
+    > p {
     max-width: 75%;
   }
 }

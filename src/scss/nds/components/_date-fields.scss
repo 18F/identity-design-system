@@ -30,3 +30,11 @@
     padding-inline: $input-padding;
   }
 }
+
+// Single-field date enhancement: with scripts on, the single field shows from the
+// first paint and the three fields it replaces stay hidden, so they never flash.
+// Without scripts, only the three fields show.
+html.js [data-nds-date-fallback],
+html.no-js [data-nds-date-single] {
+  display: none;
+}

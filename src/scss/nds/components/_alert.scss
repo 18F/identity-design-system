@@ -120,7 +120,9 @@ $alert-icon-error: icon.$error;
 
   // Heading → body copy gap is spacing/2; the icon → content gap is spacing/12
   // (the icon's own margin-block-end).
+  // Under a heading, the body copy is secondary text.
   .usa-alert__heading + .usa-alert__text {
+    color: nds.$text-secondary;
     margin-top: nds.space(2);
   }
 

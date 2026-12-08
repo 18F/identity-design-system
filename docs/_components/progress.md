@@ -52,8 +52,10 @@ The current step draws a radial-progress ring before its label. The ring is
 drawn with a round-capped SVG stroke and is hidden from
 assistive technology; `aria-current="step"` already announces the step. The
 ring shows a half-filled arc by default. Set `--nds-progress-ring-value` (a
-percentage from `0%` to `100%`) on the current step. Update that value as the
-user moves through the step; the same ring redraws without changing steps.
+percentage from `0%` to `100%`) on the current step, or set a
+`stroke-dasharray` attribute such as `"25 100"` on `.progress__ring-fill` when
+inline styles are blocked. Update that value as the user moves through the
+step; the same ring redraws without changing steps.
 
 {% capture example %}
 <div class="progress">

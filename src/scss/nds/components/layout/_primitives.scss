@@ -243,6 +243,10 @@ p.copy,
   display: block;
 }
 
+p.copy {
+  margin: 0;
+}
+
 .copy--centered {
   text-align: center;
 }
@@ -388,4 +392,9 @@ p.copy,
     --rule-color: #{$line};
     color: $label;
   }
+}
+
+.display-none {
+  /* stylelint-disable-next-line declaration-no-important -- JS toggle must beat component display rules */
+  display: none !important;
 }
