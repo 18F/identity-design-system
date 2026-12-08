@@ -393,6 +393,7 @@ a.auth-entry__whats-new {
       border-block-end: 0;
       flex: 0 0 auto;
       height: auto;
+      justify-content: flex-start;
       min-height: nds.space(72);
       padding-block: nds.space(32) 0;
     }

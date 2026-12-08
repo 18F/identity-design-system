@@ -80,6 +80,8 @@
 
 - NDS: Stop exporting the clipboard copy-feedback helpers as auto-initialized
   behaviors. They are still exported from the package entry point.
+- NDS: Keep the auth entry logo 32px below the top of the header at every
+  stacked width. It dropped 10px below 768px.
 - NDS: Show the auth entry government employee ID action at every viewport
   width; consumers hide it by device instead. Remove the unused desktop-only
   action rule.
