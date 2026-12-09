@@ -214,6 +214,10 @@ $consent-rule: nds.$stroke-hairline solid nds.$border-tertiary;
 }
 
 @media (width < #{nds.$breakpoint-small}) {
+  // Product Flows pads the bottom of the mobile consent page 40px.
+  .auth-page__main:has(> .consent--single) {
+    --nds-page-main-block-end: #{nds.space(40)};
+  }
   .consent-stage {
     padding: nds.space(32) nds.space(24) nds.space(40);
   }
