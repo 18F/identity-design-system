@@ -181,6 +181,28 @@
   }
 }
 
+// Bordered accordion that lifts into an elevated card while expanded.
+.usa-accordion--bordered.usa-accordion--elevated {
+  border-radius: nds.radius(24);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: box-shadow nds.$tr-duration-md nds.$tr-easing-cubic;
+  }
+
+  &:has(> .usa-accordion__heading > .usa-accordion__button[aria-expanded='true']) {
+    box-shadow: nds.$shadow-elevated-surface;
+
+    > .usa-accordion__heading > .usa-accordion__button,
+    > .usa-accordion__content {
+      border-color: transparent;
+    }
+
+    @media (forced-colors: active) {
+      outline: nds.$stroke-hairline solid CanvasText;
+    }
+  }
+}
+
 // FAQ rows use the existing heading/button/panel markup. Keep the bordered
 // card variant and the official banner's disclosure separate.
 .usa-accordion:not(.usa-accordion--bordered) {
