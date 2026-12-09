@@ -42,9 +42,19 @@ $history-breakpoint-m: nds.$breakpoint-medium;
 }
 
 // Device details: the back button leads the heading, flush with the panel.
+// The heading stays on the button's row and truncates with an ellipsis.
 .history__header:has(> .history__back) {
+  flex-wrap: nowrap;
   justify-content: flex-start;
   padding-inline: 0;
+
+  > .history__heading {
+    flex: 1 1 auto;
+    overflow: hidden;
+    overflow-wrap: normal;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }
 
 // USWDS stretches buttons to full width on narrow viewports; header and row
