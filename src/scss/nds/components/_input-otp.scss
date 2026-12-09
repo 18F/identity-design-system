@@ -3,6 +3,9 @@
 // A net-new component with no USWDS base equivalent. Loaded after
 // `@forward 'uswds'`. Token-only dependencies.
 //
+// Enhanced styles apply as soon as the page marks itself `.js`, so the plain
+// field doesn't paint before the script runs.
+//
 // The custom element `lg-nds-input-otp` wraps a visually-hidden real input
 // (carrying the enhanced control class `.usa-input__control`) and renders the
 // visible per-character slots; the visual state lives on the slots.
@@ -14,7 +17,7 @@ lg-nds-input-otp {
 }
 
 // Visually-hidden label.
-lg-nds-input-otp[data-enhanced='true'] .input-otp__label {
+lg-nds-input-otp:is(.js *, [data-enhanced='true']) .input-otp__label {
   border: 0;
   clip-path: inset(50%);
   height: 1px;
@@ -130,7 +133,7 @@ lg-nds-input-otp[data-enhanced='true'] .input-otp__label {
   margin: nds.space(8) 0 0;
 }
 
-lg-nds-input-otp[data-enhanced='true'] {
+lg-nds-input-otp:is(.js *, [data-enhanced='true']) {
   .input-otp__shell {
     display: block;
     max-width: 100%;
@@ -190,7 +193,10 @@ lg-nds-input-otp[data-enhanced='true'] {
 }
 
 @media (width <= calc(#{nds.$form-width} + #{nds.space(56)})) {
-  lg-nds-input-otp[data-enhanced='true'][data-push-password-manager-strategy='increase_width']
+  lg-nds-input-otp:is(
+      .js *,
+      [data-enhanced='true']
+    )[data-push-password-manager-strategy='increase_width']
     .input-otp__input {
     width: 100%;
   }

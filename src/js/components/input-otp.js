@@ -162,6 +162,16 @@ export default {
     document.addEventListener('reset', handleReset, true);
     containers(root).forEach((container) => {
       const wrapper = container.closest('lg-nds-input-otp') || container;
+      const input = /** @type {HTMLInputElement | null} */ (container.querySelector(INPUT));
+      const doc = container.ownerDocument;
+      // Settle autofocus and the caret before the first render, matching the
+      // server-rendered active slot so it doesn't blink or jump on load.
+      if (input && input.autofocus && (!doc.activeElement || doc.activeElement === doc.body)) {
+        input.focus({ preventScroll: true });
+      }
+      if (input && doc.activeElement === input && input.selectionStart === input.selectionEnd) {
+        selectSlot(input, input.value.length, container.querySelectorAll(SLOT).length);
+      }
       render(container);
       wrapper.setAttribute(ENHANCED, 'true');
     });
