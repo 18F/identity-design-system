@@ -241,6 +241,12 @@
   }
 }
 
+// Panels render collapsed (`hidden`) so they don't paint open and then snap shut
+// when the script runs. Without JavaScript nothing can open them, so show them.
+.no-js .usa-accordion__content[hidden] {
+  display: block;
+}
+
 // USWDS controls `hidden`. Defer display:none until the panel has finished
 // closing; browsers without intrinsic-size transitions keep the native toggle.
 @media (prefers-reduced-motion: no-preference) {
@@ -258,7 +264,7 @@
         padding-block nds.$tr-duration-md nds.$tr-easing-out,
         display nds.$tr-duration-md nds.$tr-easing-out allow-discrete;
 
-      .usa-accordion &[hidden] {
+      :root:not(.no-js) .usa-accordion &[hidden] {
         height: 0;
         interactivity: inert;
         padding-block: 0;

@@ -582,3 +582,9 @@
     @include nds-button-size(nds.space(56), nds.space(24));
   }
 }
+
+// The display above otherwise overrides the `hidden` attribute, so buttons a
+// script reveals would show before it runs.
+.usa-button[hidden] {
+  display: none;
+}
