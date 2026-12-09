@@ -191,6 +191,7 @@ $nds-input-pad-x: nds.$field-padding-inline;
   gap: nds.space(8);
   letter-spacing: nds.$text-letter-spacing-label;
   line-height: nds.$text-line-height-body;
+  margin: 0;
   max-width: nds.$form-width;
   padding: nds.space(8) 0 0;
   text-align: start;

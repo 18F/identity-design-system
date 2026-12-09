@@ -355,9 +355,10 @@ a.auth-entry__whats-new {
   }
 
   .auth-entry__copy {
-    align-items: flex-start;
+    align-items: center;
     margin-block-start: nds.space(16);
     order: 3;
+    text-align: center;
   }
 
   .auth-entry__headline {

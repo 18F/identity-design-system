@@ -13,7 +13,7 @@
 @mixin section-heading {
   color: nds.$text-primary;
   font-size: nds.$text-heading-section;
-  font-weight: nds.$font-medium;
+  font-weight: nds.$text-weight-heading-section;
   letter-spacing: nds.$text-letter-spacing-heading-section;
   line-height: nds.$text-line-height-heading-section;
 }

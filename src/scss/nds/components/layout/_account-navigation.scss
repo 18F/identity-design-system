@@ -284,6 +284,18 @@ $account-nav-width: 15.75rem;
   @include nav-link-states();
 }
 
+// In the mobile menu every item looks the same: the current item keeps its
+// aria-current but shows the outline icon and no fill until hovered.
+.account-nav--mobile .account-nav__link:is(.account-nav__link--current, [aria-current]) {
+  > img.usa-icon {
+    content: normal;
+  }
+
+  &:not(:hover, :active, :focus-visible, [aria-disabled='true']) {
+    background: transparent;
+  }
+}
+
 .account-mobile-menu {
   display: none;
   position: relative;
@@ -324,38 +336,71 @@ $account-nav-width: 15.75rem;
   }
 }
 
-.account-mobile-menu > .account-mobile-menu__panel {
-  min-width: min(20rem, calc(100vw - #{nds.space(32)}));
+// The open mobile menu spans the header, inset 16px from each edge, anchored to
+// the header (the disclosure is static there) rather than to the menu button.
+// .popover-menu is repeated to outrank the popover script's [data-opens-*] placement.
+.account-mobile-menu.popover-menu-disclosure > .account-mobile-menu__panel.popover-menu {
+  border-radius: nds.radius(24);
+  left: nds.space(16);
+  max-width: none;
+  min-width: 0;
+  padding: nds.space(8);
+  right: nds.space(16);
+  top: calc(100% - #{nds.space(8)});
+  translate: none;
+  width: auto;
 }
 
 .account-nav--mobile {
   padding: 0;
 }
 
+// Sign out reads as the last list item: the panel's 4px gap plus this padding
+// matches the list's 8px item gap.
 .account-mobile-menu__logout {
-  border-top: nds.$stroke-hairline solid nds.alpha(nds.$black, 10%);
-  margin-top: nds.space(8);
-  padding-top: nds.space(8);
+  padding-top: nds.space(4);
 }
 
 .account-mobile-menu__logout-form {
   margin: 0;
 }
 
-.account-mobile-menu__logout-button {
-  justify-content: flex-start;
-  width: 100%;
-}
+// Mobile header: the wordmark is centered and the user menu gives way to the
+// .account-mobile-menu icon button. Applied below 768px, or at any width with
+// .account-header--mobile.
+@mixin account-header-mobile {
+  flex-basis: nds.space(72);
+  height: nds.space(72);
+  padding-inline: nds.space(16);
+  position: relative;
 
-@media (width < #{$account-nav-breakpoint-m}) {
-  .account-header {
-    flex-basis: nds.space(72);
-    height: nds.space(72);
-    padding-inline: nds.space(16);
+  .account-header__logo-link {
+    left: 50%;
+    position: absolute;
+    translate: -50% 0;
+  }
+
+  .account-header__actions {
+    margin-inline-start: auto;
   }
 
   .account-header__menu {
     display: none;
+  }
+
+  .account-mobile-menu {
+    display: block;
+    position: static;
+  }
+}
+
+.account-header--mobile {
+  @include account-header-mobile();
+}
+
+@media (width < #{$account-nav-breakpoint-m}) {
+  .account-header {
+    @include account-header-mobile();
   }
 
   .account-shell {
@@ -368,10 +413,6 @@ $account-nav-width: 15.75rem;
 
   .account-shell__main {
     padding: nds.space(48) nds.space(24) nds.space(80);
-  }
-
-  .account-mobile-menu {
-    display: block;
   }
 }
 

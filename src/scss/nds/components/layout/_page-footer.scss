@@ -339,11 +339,32 @@ lg-nds-page-footer {
   }
 }
 
-// Keep the stacked action row on one line on the narrowest screens.
-@container page-footer (width < 24rem) {
+// On phones, the actions stack into full-width rows so no label has to squeeze or scroll,
+// and the agency name wraps.
+@container page-footer (width < 36rem) {
+  .page-footer__actions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: nds.space(4);
+  }
+
+  .page-footer__actions > .usa-button,
+  .page-footer__menu,
+  .page-footer__menu > summary.usa-button {
+    justify-content: center;
+    width: 100%;
+  }
+
+  // Full-width rows use the medium button height (44px).
   .page-footer__actions .usa-button {
-    --nds-button-icon-inset: #{nds.space(4)};
-    padding-inline: nds.space(4);
+    height: nds.space(44);
+    min-height: nds.space(44);
+  }
+
+  .page-footer__agency-name {
+    overflow-x: visible;
+    text-align: center;
+    white-space: normal;
   }
 }
 

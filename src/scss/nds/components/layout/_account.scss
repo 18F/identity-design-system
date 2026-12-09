@@ -30,7 +30,7 @@ $account-breakpoint-m: nds.$breakpoint-medium;
 .account__heading {
   color: nds.$black;
   font-size: nds.$text-heading-section;
-  font-weight: nds.$font-medium;
+  font-weight: nds.$text-weight-heading-section;
   letter-spacing: nds.$text-letter-spacing-heading-section;
   line-height: 1.2;
   margin: 0;
@@ -125,6 +125,7 @@ $account-breakpoint-m: nds.$breakpoint-medium;
   letter-spacing: nds.$text-letter-spacing-label;
   line-height: 1.5;
   margin: 0;
+  max-width: 100%;
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -179,6 +180,27 @@ $account-breakpoint-m: nds.$breakpoint-medium;
 
 .usa-button.account__danger-action:not(:disabled, [aria-disabled='true'], .usa-button--disabled) {
   color: nds.$text-destructive;
+}
+
+// Verified identity details sit inside an accordion: a tighter 16px corner, and
+// the footer note is divided from the last row like the rows themselves.
+.account__verified-label {
+  align-items: center;
+  display: inline-flex;
+  gap: nds.space(8);
+}
+
+.card.account__verified-summary {
+  border-radius: nds.radius(16);
+
+  .stack:has(> .nds-summary) {
+    gap: nds.space(16);
+  }
+}
+
+.account__verified-summary-footer {
+  border-top: 1px solid nds.$base-lighter;
+  padding-top: nds.space(16);
 }
 
 @media (width < #{$account-breakpoint-m}) {

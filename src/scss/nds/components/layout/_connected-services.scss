@@ -99,10 +99,11 @@ $connected-services-breakpoint-m: nds.$breakpoint-medium;
   position: relative;
 }
 
+// On desktop, the greeting and section headers line up with the agency seals inside the panels.
 .connected-services-page {
   .dashboard-home__greeting,
   .connected-services__header {
-    padding-inline: nds.space(24);
+    padding-inline: calc(#{nds.space(24)} - #{nds.$stroke-hairline});
   }
 
   .dashboard-home__greeting {
@@ -138,26 +139,22 @@ $connected-services-breakpoint-m: nds.$breakpoint-medium;
   .connected-service__connect svg {
     display: none;
   }
-}
 
-.connected-services .connected-service__menu-item--danger {
-  &,
-  &:is(:link, :visited),
-  &:hover,
-  &:active {
-    color: nds.$text-destructive;
+  // The trailing icon only shows on mobile, so drop the button's trailing-icon
+  // inset and keep the label centered.
+  .connected-service__connect.usa-button:has(> .usa-icon:last-child:not(:first-child)) {
+    padding-inline-end: calc(var(--nds-button-padding) - var(--nds-button-stroke, 0px));
   }
 }
 
 @media (width < #{$connected-services-breakpoint-m}) {
+  // The account shell already insets mobile content 24px, matching the other account tabs.
   .connected-services-page {
-    box-sizing: border-box;
-    padding: nds.space(32) nds.space(24);
     gap: nds.space(48);
 
     .dashboard-home__greeting,
     .connected-services__header {
-      padding: 0;
+      padding-inline: 0;
     }
 
     .dashboard-home__greeting {
@@ -178,11 +175,18 @@ $connected-services-breakpoint-m: nds.$breakpoint-medium;
     container-type: inline-size;
     padding: nds.space(20);
 
+    // A labeled action stacks the seal, copy and a full-width button in one column; an
+    // icon-only action (the options menu) stays beside the copy.
     .connected-service__row {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+      gap: nds.space(16);
+    }
+
+    .connected-service__row:has(.connected-service__actions .usa-button--icon-only) {
       grid-template-columns: nds.space(40) minmax(0, 1fr) auto;
       align-items: center;
-      gap: nds.space(16);
     }
 
     .agency-seal {
@@ -190,7 +194,17 @@ $connected-services-breakpoint-m: nds.$breakpoint-medium;
       height: nds.space(40);
     }
     .connected-service__actions {
+      grid-column: 1;
+      justify-self: stretch;
+    }
+
+    .connected-service__actions .usa-button:not(.usa-button--icon-only) {
+      width: 100%;
+    }
+
+    .connected-service__row:has(.usa-button--icon-only) .connected-service__actions {
       grid-column: 3;
+      justify-self: auto;
     }
     .connected-services__rows > li + li {
       margin-top: nds.space(20);
@@ -202,37 +216,19 @@ $connected-services-breakpoint-m: nds.$breakpoint-medium;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-
-    .connected-service__actions .connected-service__connect {
-      background: transparent;
-      backdrop-filter: none;
-      color: nds.$text-secondary;
-      padding: 0;
-      width: nds.space(44);
-      height: nds.space(44);
-      // Borrow 12px on each side so the 20px icon and copy column stay put.
-      margin-inline: -(nds.space(12));
-
-      span {
-        display: none;
-      }
-      svg {
-        display: block;
-        width: nds.space(20);
-        height: nds.space(20);
-      }
-    }
   }
 
   // Below phone-frame widths, keep the full agency name readable.
   @container (width < #{nds.space(240)}) {
-    .connected-services__panel .connected-service__row {
+    .connected-services__panel .connected-service__row:has(.usa-button--icon-only) {
       grid-template-columns: nds.space(40) minmax(0, 1fr);
     }
     .connected-services__panel .connected-service__title {
       white-space: normal;
     }
-    .connected-services__panel .connected-service__actions {
+    .connected-services__panel
+      .connected-service__row:has(.usa-button--icon-only)
+      .connected-service__actions {
       grid-column: 2;
     }
   }

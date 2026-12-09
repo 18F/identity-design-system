@@ -81,3 +81,29 @@ ul {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+// Truncates from the middle, keeping the end visible (for example, an email's domain).
+.truncate-middle {
+  display: flex;
+  max-width: 100%;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.truncate-middle__start {
+  min-width: 2.5em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// Leaves room for the start's minimum width, so it's cut only when the end alone is too long.
+.truncate-middle__end {
+  flex-shrink: 0;
+  max-width: calc(100% - 2.5em);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.truncate-middle__end:only-child {
+  max-width: 100%;
+}

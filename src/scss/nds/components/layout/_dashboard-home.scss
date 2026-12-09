@@ -37,23 +37,16 @@ $dashboard-home-breakpoint-m: nds.$breakpoint-medium;
   overflow-wrap: anywhere;
 }
 
-.js .dashboard-home__greeting[data-greeting] {
-  opacity: 0;
-  transform: translateY(#{nds.space(8)});
-  transition:
-    opacity nds.$tr-duration-md nds.$tr-easing-cubic,
-    transform nds.$tr-duration-md nds.$tr-easing-cubic;
+// The time-of-day greeting stays hidden until script picks it, so it appears once without a swap.
+// It is revealed after 2s if the script never runs.
+.js .dashboard-home__greeting[data-greeting]:not(.is-resolved) {
+  animation: dashboard-home-greeting-reveal 0s 2s forwards;
+  visibility: hidden;
 }
 
-.js .dashboard-home__greeting[data-greeting].is-resolved {
-  opacity: 1;
-  transform: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .js .dashboard-home__greeting[data-greeting] {
-    transform: none;
-    transition: opacity nds.$tr-duration-md nds.$tr-easing-cubic;
+@keyframes dashboard-home-greeting-reveal {
+  to {
+    visibility: visible;
   }
 }
 

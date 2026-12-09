@@ -1,5 +1,6 @@
 <div class="connected-services-page__sections">
 {% for group in site.data.connected_services %}
+  {% if include.connected == false and forloop.first %}{% continue %}{% endif %}
   <section class="connected-services" aria-labelledby="services-{{ forloop.index }}">
     <header class="connected-services__header">
       <h2 class="connected-services__heading" id="services-{{ forloop.index }}">{{ group.heading }}</h2>
@@ -35,7 +36,7 @@
                   <svg class="usa-icon" aria-hidden="true" focusable="false"><use href="{{ site.baseurl }}/assets/img/nds-icons/symbols.svg#ellipse"></use></svg>
                 </summary>
                 <div class="popover-menu">
-                  <button type="button" class="popover-menu__item connected-service__menu-item--danger" aria-label="Disconnect {{ agency[0] }}">Disconnect</button>
+                  <button type="button" class="popover-menu__item" aria-label="Disconnect {{ agency[0] }}">Disconnect</button>
                 </div>
               </details>
               {% endif %}
