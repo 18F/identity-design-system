@@ -1,4 +1,4 @@
-import { acquireDismissal } from './menu-dismissal.js';
+import { acquireDismissal, enforceSingleOpenMenu } from './menu-dismissal.js';
 
 /** @type {Map<HTMLDetailsElement, () => void>} */
 const cleanups = new Map();
@@ -6,6 +6,11 @@ const cleanups = new Map();
 export default {
   /** @param {ParentNode} root */
   on(root = document) {
+    enforceSingleOpenMenu(root instanceof Document ? root : root.ownerDocument ?? document);
+    root.querySelectorAll('details.page-footer__menu').forEach((menu) => {
+      if (!(menu instanceof HTMLDetailsElement) || cleanups.has(menu)) return;
+      cleanups.set(menu, acquireDismissal(menu));
+    });
     root.querySelectorAll('details.popover-menu-disclosure').forEach((details) => {
       if (!(details instanceof HTMLDetailsElement) || cleanups.has(details)) return;
       const panel = details.querySelector(':scope > .popover-menu');

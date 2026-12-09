@@ -1,4 +1,4 @@
-import { acquireDismissal } from './menu-dismissal.js';
+import { acquireDismissal, enforceSingleOpenMenu } from './menu-dismissal.js';
 
 /** @type {Map<Element, () => void>} */
 const cleanups = new Map();
@@ -6,6 +6,7 @@ const cleanups = new Map();
 export default {
   /** @param {ParentNode} root */
   on(root = document) {
+    enforceSingleOpenMenu(root instanceof Document ? root : root.ownerDocument ?? document);
     root.querySelectorAll('.connected-services-page details.connected-service__menu').forEach((menu) => {
       if (!(menu instanceof HTMLDetailsElement) || cleanups.has(menu)) return;
       const release = acquireDismissal(menu);
