@@ -35,6 +35,12 @@
 }
 
 // Opens upward, growing from the trigger's top edge instead of its bottom.
+// A closed menu takes no space, so a panel that would hang past the viewport edge
+// cannot widen the page.
+details:not([open]) > .popover-menu {
+  display: none;
+}
+
 .popover-menu--up {
   bottom: calc(100% + #{nds.space(4)});
   top: auto;

@@ -315,7 +315,7 @@ lg-nds-page-footer {
     flex-direction: column;
     gap: nds.space(20);
     justify-content: center;
-    padding: nds.space(12) nds.space(16) nds.space(20);
+    padding: nds.space(12) nds.space(24) nds.space(20);
   }
 
   .page-footer__actions {
@@ -365,12 +365,5 @@ lg-nds-page-footer {
     overflow-x: visible;
     text-align: center;
     white-space: normal;
-  }
-}
-
-// Leave more of the single-line agency name visible at narrow widths.
-@media (width <= 22rem) {
-  .page-footer {
-    padding-inline: nds.space(8);
   }
 }

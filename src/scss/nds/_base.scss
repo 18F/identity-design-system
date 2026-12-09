@@ -52,6 +52,8 @@ body {
   color: nds.$black;
   font-family: nds.$font-family;
   margin: 0;
+  // Long unbroken text such as a URL wraps instead of widening the page.
+  overflow-wrap: break-word;
   padding: 0;
 }
 

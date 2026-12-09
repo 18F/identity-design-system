@@ -336,16 +336,16 @@ $account-nav-width: 15.75rem;
   }
 }
 
-// The open mobile menu spans the header, inset 16px from each edge, anchored to
+// The open mobile menu spans the header, inset 24px from each edge (the page gutter), anchored to
 // the header (the disclosure is static there) rather than to the menu button.
 // .popover-menu is repeated to outrank the popover script's [data-opens-*] placement.
 .account-mobile-menu.popover-menu-disclosure > .account-mobile-menu__panel.popover-menu {
   border-radius: nds.radius(24);
-  left: nds.space(16);
+  left: nds.space(24);
   max-width: none;
   min-width: 0;
   padding: nds.space(8);
-  right: nds.space(16);
+  right: nds.space(24);
   top: calc(100% - #{nds.space(8)});
   translate: none;
   width: auto;
@@ -371,7 +371,7 @@ $account-nav-width: 15.75rem;
 @mixin account-header-mobile {
   flex-basis: nds.space(72);
   height: nds.space(72);
-  padding-inline: nds.space(16);
+  padding-inline: nds.space(24);
   position: relative;
 
   .account-header__logo-link {
