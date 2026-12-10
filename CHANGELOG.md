@@ -29,40 +29,22 @@
     key, duplicate profiles, location collection, official banner, animated
     media, and link.
   - Layouts: layout primitives, stack and transition utilities, page shell,
-    page footer, auth entry, account navigation, account and authentication
-    methods, dashboard home, connected services, and service list.
+    page footer, auth entry, and account navigation.
 - Add the `inputOtp`, `inputSsn`, and `phoneInput` JavaScript behaviors (with
   types) for the NDS one-time-code, SSN, and phone inputs.
 - Add the NDS fullscreen status message: a `.status-page` layout
   (`__media`, `__heading`, `__rule`, `__body`, `__actions`) that composes the
   status icon, `.divider`, `.copy`, `.actions`, and buttons, plus
   `.nds-status-icon--success` and `.nds-status-icon--info` modifiers.
-- NDS: Add `.discovery-service--disconnected`, `--connected`, and
-  `--authorized` row states to the dashboard home layout.
 - NDS: Draw a CSS radial-progress ring before the current progress step's
   label (`--nds-progress-ring-value` sets the fill; defaults to 50%).
-- NDS: Fill in the account history layout: `.history` sections and panels of
-  `.history-row` entries (with an optional "Details" action that collapses to
-  a chevron on mobile) plus a `.history__back` header for device details.
 - Add the NDS NIST trust badge: `.nist-badge` with `__seal`, `__copy`,
   `__title`, and `__subtitle` elements, plus a single optimized
   `img/nist-badge/nist-seal.svg` exported from Figma.
-- Add the NDS consent layout (`.consent`) for the America.gov delegation
-  consent page: a card of `.consent-service` agency rows built on native
-  `<details>` disclosures (seal, name, description, chevron; expanded About /
-  permissions / shared-information sections, "Learn more", optional Remove),
-  an "Add more services" row, a bordered "remember my selection" checkbox,
-  and the Allow / Cancel actions.
 - NDS: Add the `.page-footer__experience-notice` A/B opt-out strip ("You're part
   of a group experiencing our refreshed interface." + "Switch to legacy") to the
   page footer layout. Desktop places the copy left and the action right; mobile
   stacks and centers them.
-- NDS: Fill in the authentication app (TOTP) setup layout. Adds
-  `.nds-totp-setup__qrcode` (the QR code block identity-idp already emits;
-  220px, 180px on small viewports), `.nds-totp-setup__steps` (step card list,
-  16px gap, 12px on small viewports), and `.nds-totp-setup__step-heading`
-  (numbered step heading with a hanging number), plus an "Authentication app
-  setup" docs page showing the full layout.
 - Add an NDS standalone spinner (`.nds-spinner`): the 20px Figma `loader radial`
   glyph, filled with the current text color, rotating unless the user prefers
   reduced motion.
@@ -92,6 +74,11 @@
 
 ### Internal
 
+- NDS: Page-specific layouts for single identity-idp screens (account,
+  authentication methods, history, dashboard home, connected services, service
+  list, consent, and authentication app setup) moved to identity-idp, which
+  owns its page-level styles. Their docs pages and the `connectedServices` and
+  `totpSetup` behaviors are removed. The tokens those styles use stay here.
 - Docs: load the NDS stylesheet when the URL has `?ui_test_bucket=nds`, and keep
   the parameter when navigating between pages.
 - Add a `prepare` script so a git commit can be installed and compiled

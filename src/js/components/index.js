@@ -6,7 +6,6 @@ import button from '@uswds/uswds/js/usa-button';
 import characterCount from '@uswds/uswds/js/usa-character-count';
 import clipboardButton from './clipboard-button.js';
 import comboBox from '@uswds/uswds/js/usa-combo-box';
-import connectedServices from './connected-services.js';
 import datePicker from '@uswds/uswds/js/usa-date-picker';
 import dateRangePicker from '@uswds/uswds/js/usa-date-range-picker';
 import fileInput from '@uswds/uswds/js/usa-file-input';
@@ -39,7 +38,6 @@ import table from '@uswds/uswds/js/usa-table';
 import tooltip from '@uswds/uswds/js/usa-tooltip';
 import toast from './toast.js';
 import { withTooltipInteractions } from './tooltip.js';
-import totpSetup from './totp-setup.js';
 import validator from '@uswds/uswds/js/usa-validation';
 
 const selectionBehavior = withSelectOnly(comboBox);
@@ -70,7 +68,6 @@ export {
   characterCount,
   clipboardButton,
   selectionBehavior as comboBox,
-  connectedServices,
   datePicker,
   dateRangePicker,
   fileInput,
@@ -100,6 +97,5 @@ export {
   table,
   toast,
   tooltipBehavior as tooltip,
-  totpSetup,
   validator,
 };
