@@ -37,22 +37,6 @@ test('published examples retain their contracts inside forms, narrow viewports a
     assert.equal(await page.$('form[data-submitted]'), null);
   }
 
-  await go('totp-setup');
-  assert.deepEqual(await page.evaluate(async () => {
-    const form = document.querySelectorAll<HTMLFormElement>('form.nds-totp-setup')[1];
-    const input = form.querySelector<HTMLInputElement>('[data-totp-nickname]')!;
-    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
-    input.value = '';
-    input.dispatchEvent(new Event('input', { bubbles: true }));
-    form.addEventListener('reset', event => event.preventDefault(), { once: true });
-    form.reset();
-    await new Promise(resolve => setTimeout(resolve, 20));
-    const canceled = button.disabled;
-    form.reset();
-    await new Promise(resolve => setTimeout(resolve, 20));
-    return [canceled, form.checkValidity(), button.disabled];
-  }), [true, true, false]);
-
   await page.setViewport({ width: 320, height: 390 });
   await go('account-navigation');
   const cdp = await page.createCDPSession();
@@ -73,12 +57,6 @@ test('published examples retain their contracts inside forms, narrow viewports a
   await page.mouse.click(1, 1);
   assert.ok(await page.$eval(summary, e => !e.closest('details')!.open));
   await cdp.send('Emulation.setEmulatedMedia', { features: [] });
-
-  await go('connected-services');
-  await page.click('.connected-service__menu summary');
-  await page.hover('.connected-service__menu[open] button');
-  const result = await new AxePuppeteer(page, axeSource).include('.connected-service__menu[open]').withRules('color-contrast').analyze();
-  assert.deepEqual(result.violations, []);
 
   await go('animated-media');
   const time = () => page.$eval('.demo-traveler', el => Number(el.getAnimations()[0].currentTime));

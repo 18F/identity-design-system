@@ -44,25 +44,25 @@ account sections and sign out in a panel.
         <nav class="account-nav account-nav--mobile" aria-label="Account">
           <ul class="account-nav__list">
             <li class="account-nav__item">
-              <a href="{{ site.baseurl }}/dashboard-home/" class="account-nav__link">
+              <a href="#" class="account-nav__link">
                 <img class="usa-icon" src="{{ site.baseurl }}/assets/img/nds-icons/library/house.svg" style="--account-nav-current-icon: url('{{ site.baseurl }}/assets/img/nds-icons/library/house-filled.svg')" alt="">
                 Home
               </a>
             </li>
             <li class="account-nav__item">
-              <a href="{{ site.baseurl }}/account/" class="account-nav__link account-nav__link--current" aria-current="page">
+              <a href="#" class="account-nav__link account-nav__link--current" aria-current="page">
                 <img class="usa-icon" src="{{ site.baseurl }}/assets/img/nds-icons/library/profile-circle.svg" style="--account-nav-current-icon: url('{{ site.baseurl }}/assets/img/nds-icons/library/profile-circle-filled.svg')" alt="">
                 Account
               </a>
             </li>
             <li class="account-nav__item">
-              <a href="{{ site.baseurl }}/authentication-methods/" class="account-nav__link">
+              <a href="#" class="account-nav__link">
                 <img class="usa-icon" src="{{ site.baseurl }}/assets/img/nds-icons/library/lock.svg" style="--account-nav-current-icon: url('{{ site.baseurl }}/assets/img/nds-icons/library/lock-filled.svg')" alt="">
                 Security
               </a>
             </li>
             <li class="account-nav__item">
-              <a href="{{ site.baseurl }}/history/" class="account-nav__link">
+              <a href="#" class="account-nav__link">
                 <img class="usa-icon" src="{{ site.baseurl }}/assets/img/nds-icons/library/clock.svg" style="--account-nav-current-icon: url('{{ site.baseurl }}/assets/img/nds-icons/library/clock-filled.svg')" alt="">
                 History
               </a>
@@ -103,25 +103,25 @@ sits on the right. Add `.account-header--mobile` to show this layout at any widt
         <nav class="account-nav account-nav--mobile" aria-label="Account">
           <ul class="account-nav__list">
             <li class="account-nav__item">
-              <a href="{{ site.baseurl }}/dashboard-home/" class="account-nav__link">
+              <a href="#" class="account-nav__link">
                 <img class="usa-icon" src="{{ site.baseurl }}/assets/img/nds-icons/library/house.svg" alt="">
                 Home
               </a>
             </li>
             <li class="account-nav__item">
-              <a href="{{ site.baseurl }}/account/" class="account-nav__link account-nav__link--current" aria-current="page">
+              <a href="#" class="account-nav__link account-nav__link--current" aria-current="page">
                 <img class="usa-icon" src="{{ site.baseurl }}/assets/img/nds-icons/library/profile-circle.svg" alt="">
                 Account
               </a>
             </li>
             <li class="account-nav__item">
-              <a href="{{ site.baseurl }}/authentication-methods/" class="account-nav__link">
+              <a href="#" class="account-nav__link">
                 <img class="usa-icon" src="{{ site.baseurl }}/assets/img/nds-icons/library/lock.svg" alt="">
                 Security
               </a>
             </li>
             <li class="account-nav__item">
-              <a href="{{ site.baseurl }}/history/" class="account-nav__link">
+              <a href="#" class="account-nav__link">
                 <img class="usa-icon" src="{{ site.baseurl }}/assets/img/nds-icons/library/clock.svg" alt="">
                 History
               </a>
@@ -153,25 +153,25 @@ as the image source and its filled library counterpart for `--account-nav-curren
 <nav class="account-nav" aria-label="Account">
   <ul class="account-nav__list">
     <li class="account-nav__item">
-      <a href="{{ site.baseurl }}/dashboard-home/" class="account-nav__link">
+      <a href="#" class="account-nav__link">
         <img class="usa-icon" src="{{ site.baseurl }}/assets/img/nds-icons/library/house.svg" style="--account-nav-current-icon: url('{{ site.baseurl }}/assets/img/nds-icons/library/house-filled.svg')" alt="">
         Home
       </a>
     </li>
     <li class="account-nav__item">
-      <a href="{{ site.baseurl }}/account/" class="account-nav__link account-nav__link--current" aria-current="page">
+      <a href="#" class="account-nav__link account-nav__link--current" aria-current="page">
         <img class="usa-icon" src="{{ site.baseurl }}/assets/img/nds-icons/library/profile-circle.svg" style="--account-nav-current-icon: url('{{ site.baseurl }}/assets/img/nds-icons/library/profile-circle-filled.svg')" alt="">
         Account
       </a>
     </li>
     <li class="account-nav__item">
-      <a href="{{ site.baseurl }}/authentication-methods/" class="account-nav__link">
+      <a href="#" class="account-nav__link">
         <img class="usa-icon" src="{{ site.baseurl }}/assets/img/nds-icons/library/lock.svg" style="--account-nav-current-icon: url('{{ site.baseurl }}/assets/img/nds-icons/library/lock-filled.svg')" alt="">
         Security
       </a>
     </li>
     <li class="account-nav__item">
-      <a href="{{ site.baseurl }}/history/" class="account-nav__link">
+      <a href="#" class="account-nav__link">
         <img class="usa-icon" src="{{ site.baseurl }}/assets/img/nds-icons/library/clock.svg" style="--account-nav-current-icon: url('{{ site.baseurl }}/assets/img/nds-icons/library/clock-filled.svg')" alt="">
         History
       </a>

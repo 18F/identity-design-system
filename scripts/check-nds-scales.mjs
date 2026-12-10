@@ -12,7 +12,6 @@ for (const [fn, partial] of [['space', 'spacing'], ['radius', 'radius']]) {
 const exceptions = {
   '_agency-seal.scss': ['100', '180'],
   '_popover-menu.scss': ['160'],
-  'layout/_connected-services.scss': ['240'],
 };
 const root = 'src/scss/nds/components/';
 for await (const file of glob(`${root}**/*.scss`)) {

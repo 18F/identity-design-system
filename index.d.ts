@@ -28,5 +28,3 @@ export const ndsFileInput: NDSBehavior;
 export const inputSsn: NDSBehavior;
 export const phoneInput: NDSBehavior;
 export const clipboardButton: NDSBehavior;
-export const connectedServices: NDSBehavior;
-export const totpSetup: NDSBehavior;
