@@ -27,7 +27,8 @@ async function getScreenshot(page, url) {
 const esbuildContext = await esbuild.context({});
 const { port } = await esbuildContext.serve({ servedir: 'dist' });
 const browser = await puppeteer.launch({
-  args: ['--no-sandbox'],
+  args: ['--no-sandbox', '--disable-dev-shm-usage'],
+  protocolTimeout: 120_000,
   defaultViewport: {
     width: 1024,
     height: 768,
@@ -37,14 +38,20 @@ const localURL = `http://localhost:${port}/`;
 const outputDirectory = join('tmp/screenshot/branches', branch);
 
 await mkdir(outputDirectory, { recursive: true });
-await Promise.all(
-  paths.map(async (path) => {
-    const page = await browser.newPage();
-    const screenshot = await getScreenshot(page, localURL + path);
-    const filename = join(outputDirectory, `${basename(path, extname(path))}.png`);
-    process.stdout.write(`Writing ${filename}...\n`);
-    await writeFile(filename, screenshot);
-    await page.close();
-  }),
-);
+
+// Cap concurrency so Chrome isn't rendering every doc page at once, which
+// can exhaust /dev/shm or CPU/memory in CI and cause screenshot timeouts.
+const concurrency = 5;
+for (let i = 0; i < paths.length; i += concurrency) {
+  await Promise.all(
+    paths.slice(i, i + concurrency).map(async (path) => {
+      const page = await browser.newPage();
+      const screenshot = await getScreenshot(page, localURL + path);
+      const filename = join(outputDirectory, `${basename(path, extname(path))}.png`);
+      process.stdout.write(`Writing ${filename}...\n`);
+      await writeFile(filename, screenshot);
+      await page.close();
+    }),
+  );
+}
 await Promise.all([browser.close(), esbuildContext.dispose()]);
