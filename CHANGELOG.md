@@ -83,6 +83,8 @@
   the parameter when navigating between pages.
 - Add a `prepare` script so a git commit can be installed and compiled
   (visual-regression CI skips install scripts to keep its snapshots).
+- Snapshots: retry a screenshot in a browser of its own when it fails or stalls
+  for 3 seconds, and fail only if the page has no screenshot after 120 seconds.
 - Add `npm run watch:link` to mirror source into a linked consumer's package
   directories.
 - Bump `json` from 2.21.1 to 2.21.2.
