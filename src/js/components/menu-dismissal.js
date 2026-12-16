@@ -32,7 +32,7 @@ export function enforceSingleOpenMenu(doc = document) {
   }, true);
 }
 
-// Standalone connectedServices and popoverMenu may initialize the same menu.
+// Registrations are reference-counted, so more than one behavior can acquire the same menu.
 /** @param {HTMLDetailsElement} menu */
 export function acquireDismissal(menu) {
   let registration = registrations.get(menu);
