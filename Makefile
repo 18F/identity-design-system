@@ -78,7 +78,7 @@ build-sass-packages-uswds:
 	cp src/scss/nds/components/layout/_stack.scss packages-uswds/nds/components/layout/
 	cp src/scss/nds/_icon-assets.scss packages-uswds/nds/
 	cp src/scss/nds/components/_spinner.scss packages-uswds/nds/components/
-	cp src/scss/nds/components/_modal-scroll.scss src/scss/nds/components/_media-placeholder.scss src/scss/nds/components/_password-strength.scss packages-uswds/nds/components/
+	cp src/scss/nds/components/_code-actions.scss src/scss/nds/components/_modal-scroll.scss src/scss/nds/components/_media-placeholder.scss src/scss/nds/components/_password-strength.scss packages-uswds/nds/components/
 
 build-sass-packages-nds:
 	mkdir -p packages-nds
