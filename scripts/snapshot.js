@@ -36,13 +36,17 @@ const launchOptions = {
  * @param {string} url
  */
 async function capture(browser, url) {
-  const page = await browser.newPage();
+  // A context of its own has no history, so links to pages captured earlier
+  // are not drawn as visited. A retry in a new browser then matches a first
+  // attempt.
+  const context = await browser.createBrowserContext();
   try {
+    const page = await context.newPage();
     await page.goto(url);
     return await page.screenshot({ fullPage: true, optimizeForSpeed: true });
   } finally {
     // Not awaited: closing a stalled tab can itself wait on the browser.
-    page.close().catch(() => {});
+    context.close().catch(() => {});
   }
 }
 
