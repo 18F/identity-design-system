@@ -1,5 +1,52 @@
 ## Unreleased
 
+### Breaking Changes
+
+- The default (non-NDS) stylesheet and the `uswds` Sass entry in
+  `packages-uswds/` and `packages/` now include shared layout and component
+  rules. `packages-uswds/_uswds.scss` is a copy of `src/scss/styles.scss`
+  instead of a forward of the base USWDS overrides.
+  - New unprefixed global classes: `.stack`, `.form`, `.actions`, `.links`
+    (flex column with gap, plus `--gap-*` and `--align-*` modifiers), `.flow`,
+    `a.link`, `button.link`, `.block-link`, `.copy`, `.copy--centered`,
+    `.copy--muted`, `.nowrap`, `.separator`, `.action-row`, `.progress`,
+    `.agency-seal`, `.masked-text--toggleable`, `.password-strength`,
+    `.code-actions`, `.media-placeholder`, and `.popover-menu-disclosure`.
+    Existing markup that already uses one of these names picks up the new
+    styles. `.usa-button` children of `.stack`, `.form`, `.actions`, and
+    `.links` lose their inline margin.
+  - `dialog.modal` and `.modal` get scroll-lock and scrollbar rules.
+  - `.usa-tag` wraps long text (`max-width: 100%`, `overflow-wrap: anywhere`).
+  - `.usa-error-message` uses the body line height (1.5).
+  - `.usa-accordion__button` and code in `.usa-accordion__content` wrap long
+    words (`overflow-wrap: anywhere`).
+  - `.usa-radio__input` has new forced-colors styles.
+  - The `.usa-show-password` toggle is hidden unless an ancestor has
+    `data-password-toggle-ready`, which the `password` behavior sets. Pages
+    that load this stylesheet without initializing the package's `password`
+    behavior (for example through `auto` or `password.on()`) no longer show the
+    toggle.
+- `tooltip` is reimplemented on top of the USWDS tooltip. Show and hide for
+  every `.usa-tooltip` now come from delegated hover and focus handlers that
+  keep the tooltip open until both hover and focus leave, reposition it while
+  open, hide it when the trigger scrolls out of view, and dismiss it on
+  Escape. USWDS's own `tooltip.on()` handlers are no longer attached,
+  `teardown` is an alias of `off`, and `init()` only sets up
+  `.usa-tooltip[title]` elements.
+- The `auto` entry converts `.usa-checkbox__input[data-indeterminate]` to the
+  `indeterminate` DOM property and removes the attribute on load. CSS or
+  scripts that select or toggle `[data-indeterminate]` on those inputs after
+  load no longer see it.
+- The `auto` entry initializes the new NDS behaviors on every page. Each one
+  is inert without its NDS markup, but `popoverMenu` always adds a
+  document-level `toggle` listener.
+- `password` sets `data-password-toggle-ready` on its root.
+- `index.d.ts` re-exports types from `@uswds/uswds` instead of
+  `@uswds/uswds/js`, and adds NDS behavior types.
+- The package declares `engines.node` `>=22`, which the build scripts and
+  tests already require. Installs on older Node.js versions warn, and fail
+  where engines are enforced (`engine-strict` in npm or pnpm, or Yarn Classic).
+
 ### New Features
 
 - Add the NDS agency seal (`.agency-seal`), a circular partner-agency seal or
@@ -13,7 +60,8 @@
   the top chrome progress slot.
 - Populate the NDS overlay (`packages-nds/`, compiled to
   `dist/assets/css/nds/`). Consumers opt in by pointing their Sass load path
-  at `packages-nds/`; the default `packages-uswds/` output is unchanged.
+  at `packages-nds/`. Changes to the default `packages-uswds/` output are
+  listed under Breaking Changes.
   - Tokens: spacing, radius, grid, mixins, color, typography, shadow, motion,
     and focus. Color tokens use semantic families (`base`, `primary`,
     `secondary`, `success`, `warning`, plus `black`, `white`, `disabled`, and
