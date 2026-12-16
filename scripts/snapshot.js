@@ -50,6 +50,9 @@ async function capture(browser, url) {
   }
 }
 
+/** @type {Set<Promise<import('puppeteer').Browser>>} */
+const retryBrowsers = new Set();
+
 /**
  * @param {import('puppeteer').Browser} sharedBrowser
  * @param {string} url
@@ -67,6 +70,7 @@ async function getScreenshot(sharedBrowser, url) {
       );
     });
     const ownBrowser = attempt > 1 ? puppeteer.launch(launchOptions) : undefined;
+    if (ownBrowser) retryBrowsers.add(ownBrowser);
     const screenshot = ownBrowser
       ? ownBrowser.then((browser) => capture(browser, url))
       : capture(sharedBrowser, url);
@@ -81,7 +85,10 @@ async function getScreenshot(sharedBrowser, url) {
       process.stdout.write(`Retrying ${url} (attempt ${attempt}: ${reason})...\n`);
     } finally {
       clearTimeout(timer);
-      ownBrowser?.then((browser) => browser.close()).catch(() => {});
+      ownBrowser
+        ?.then((browser) => browser.close())
+        .then(() => retryBrowsers.delete(ownBrowser))
+        .catch(() => {});
     }
   }
 }
@@ -97,14 +104,22 @@ await mkdir(outputDirectory, { recursive: true });
 // Cap concurrency so Chrome isn't rendering every doc page at once, which
 // can exhaust /dev/shm or CPU/memory in CI and cause screenshot timeouts.
 const concurrency = 5;
-for (let i = 0; i < paths.length; i += concurrency) {
-  await Promise.all(
-    paths.slice(i, i + concurrency).map(async (path) => {
-      const screenshot = await getScreenshot(browser, localURL + path);
-      const filename = join(outputDirectory, `${basename(path, extname(path))}.png`);
-      process.stdout.write(`Writing ${filename}...\n`);
-      await writeFile(filename, screenshot);
-    }),
+try {
+  for (let i = 0; i < paths.length; i += concurrency) {
+    await Promise.all(
+      paths.slice(i, i + concurrency).map(async (path) => {
+        const screenshot = await getScreenshot(browser, localURL + path);
+        const filename = join(outputDirectory, `${basename(path, extname(path))}.png`);
+        process.stdout.write(`Writing ${filename}...\n`);
+        await writeFile(filename, screenshot);
+      }),
+    );
+  }
+} finally {
+  // A retry browser that is still starting or closing would outlive this
+  // script, so end those before exiting.
+  await Promise.allSettled(
+    [...retryBrowsers].map(async (launching) => (await launching).process()?.kill('SIGKILL')),
   );
+  await Promise.all([browser.close(), esbuildContext.dispose()]);
 }
-await Promise.all([browser.close(), esbuildContext.dispose()]);
