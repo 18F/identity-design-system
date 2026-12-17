@@ -81,6 +81,9 @@
   `totpSetup` behaviors are removed. The tokens those styles use stay here.
 - Docs: load the NDS stylesheet when the URL has `?ui_test_bucket=nds`, and keep
   the parameter when navigating between pages.
+- Remove the `box-sizing` rule for buttons inside `.connected-services` and
+  `.consent` from the button overrides. Those are identity-idp page sections,
+  and their buttons are already `border-box`.
 - Add a `prepare` script so a git commit can be installed and compiled
   (visual-regression CI skips install scripts to keep its snapshots).
 - Add `npm run watch:link` to mirror source into a linked consumer's package
