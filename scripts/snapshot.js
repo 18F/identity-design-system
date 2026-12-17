@@ -35,10 +35,14 @@ const launchOptions = {
 // bring the page to rest first: finish animations and transitions that end,
 // and return ones that repeat forever to their starting state. This is what
 // Playwright does for its screenshots. Finishing one transition can start
-// another, so repeat until two frames in a row have nothing in motion.
+// another, so repeat until two frames in a row have nothing in motion. Pages
+// settle in about 0.1 seconds; stop after 1 second, well inside the attempt
+// limit, and report whether the page came to rest.
 async function settle() {
-  await document.fonts.ready;
-  for (let frame = 0, still = 0; still < 2 && frame < 100; frame++) {
+  const deadline = performance.now() + 1_000;
+  await Promise.race([document.fonts.ready, new Promise((resolve) => setTimeout(resolve, 1_000))]);
+  for (let still = 0; still < 2; ) {
+    if (performance.now() > deadline) return false;
     const moving = document.getAnimations().filter(({ playState }) => playState !== 'finished');
     for (const animation of moving) {
       if (animation.effect?.getComputedTiming().endTime === Infinity) animation.cancel();
@@ -50,6 +54,7 @@ async function settle() {
       setTimeout(resolve, 50);
     });
   }
+  return true;
 }
 
 /**
@@ -64,7 +69,8 @@ async function capture(browser, url) {
   try {
     const page = await context.newPage();
     await page.goto(url);
-    await page.evaluate(settle);
+    if (!(await page.evaluate(settle)))
+      process.stdout.write(`Still in motion after 1s, capturing anyway: ${url}\n`);
     return await page.screenshot({ fullPage: true, optimizeForSpeed: true });
   } finally {
     // Not awaited: closing a stalled tab can itself wait on the browser.
