@@ -66,3 +66,74 @@ test('masked corrections preserve untouched digits and disabling omits the SSN',
     await browser.close();
   }
 });
+
+const SSN_FIELD = `<div class="usa-input--ssn">
+  <input name="ssn" class="usa-input__control--ssn">
+  <input type="hidden" data-nds-ssn-value>
+</div>`;
+
+test('digits entered through an input method are stored once', async () => {
+  const browser = await puppeteer.launch({ args: ['--no-sandbox'] });
+  try {
+    const page = await browser.newPage();
+    const cdp = await page.createCDPSession();
+    const input = '.usa-input__control--ssn';
+    const submitted = () => page.evaluate(() => new FormData(document.forms[0]).get('ssn'));
+    // An input method shows each keystroke as composing text, then commits it.
+    const compose = async (steps: string[], commit: string) => {
+      for (const text of steps) {
+        await cdp.send('Input.imeSetComposition', {
+          text,
+          selectionStart: text.length,
+          selectionEnd: text.length,
+        });
+      }
+      await cdp.send('Input.insertText', { text: commit });
+    };
+
+    for (const [typed, steps, commit, expected] of [
+      ['', ['1', '12', '123'], '123', '123'],
+      ['12', ['3', '34'], '34', '1234'],
+      ['123456', ['7', '78', '789'], '789', '123-45-6789'],
+    ] as const) {
+      await page.setContent(`<form>${SSN_FIELD}</form>`);
+      await page.addScriptTag({ path: 'dist/assets/js/main.js' });
+      await page.focus(input);
+      await page.keyboard.type(typed);
+      await compose([...steps], commit);
+      assert.equal(await submitted(), expected, `"${typed}" then composing "${commit}"`);
+    }
+
+    // Full-width digits, as a CJK input method in full-width mode produces.
+    await page.setContent(`<form>${SSN_FIELD}</form>`);
+    await page.addScriptTag({ path: 'dist/assets/js/main.js' });
+    await page.focus(input);
+    await page.evaluate(() => document.execCommand('insertText', false, '１２３４５６７８９'));
+    assert.equal(await submitted(), '123-45-6789');
+    assert.equal(await page.$eval(input, (el) => (el as HTMLInputElement).value), '•••-••-•••9');
+  } finally {
+    await browser.close();
+  }
+});
+
+test('a field added after the behavior started is left alone until it is enhanced', async () => {
+  const browser = await puppeteer.launch({ args: ['--no-sandbox'] });
+  try {
+    const page = await browser.newPage();
+    await page.setContent('<form></form>');
+    await page.addScriptTag({ path: 'dist/assets/js/main.js' });
+    await page.$eval('form', (form, html) => { form.innerHTML = html; }, SSN_FIELD);
+    const input = '.usa-input__control--ssn';
+    await page.type(input, '123456789');
+    // The visible field still carries the name, so it must hold what was typed.
+    assert.deepEqual(
+      await page.evaluate(() => {
+        const control = document.querySelector<HTMLInputElement>('.usa-input__control--ssn')!;
+        return [control.value, new FormData(document.forms[0]).getAll('ssn')];
+      }),
+      ['123456789', ['123456789']],
+    );
+  } finally {
+    await browser.close();
+  }
+});

@@ -142,6 +142,10 @@
 - `tooltip.on()` with a root that is itself a tooltip trigger closes the
   tooltip when the pointer leaves through the tooltip. It stayed open and kept
   measuring its trigger on every frame.
+- NDS: The Social Security number input stores digits entered through an
+  input method editor once (they were duplicated), accepts full-width digits,
+  and leaves a field that was added after `inputSsn.on()` ran as plain text
+  until it is enhanced. Such a field submitted its masked display.
 
 ### Internal
 
