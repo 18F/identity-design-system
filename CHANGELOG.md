@@ -168,6 +168,9 @@
   the option whose label starts with the characters typed, as a native select
   does. Its field is read-only, so until now typing did nothing and a long
   list could only be stepped through with the arrow keys.
+- NDS: In forced colors (Windows High Contrast), alerts keep an edge and their
+  status mark, and the one-time code input no longer draws its value a second
+  time over the first slot. Other color modes are unchanged.
 
 ### Internal
 

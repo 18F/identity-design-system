@@ -44,6 +44,13 @@ $alert-icon-error: icon.$error;
   text-align: start;
   width: 100%;
 
+  // Forced colors removes the tint and the inset edge, which leaves the alert
+  // as bare text. An outline adds the edge back without changing its size.
+  @media (forced-colors: active) {
+    outline: nds.$stroke-hairline solid CanvasText;
+    outline-offset: calc(-1 * #{nds.$stroke-hairline});
+  }
+
   // USWDS draws a left status bar via the alert's own ::before; the flat
   // tinted card look neutralizes it.
   &::before {
@@ -83,6 +90,12 @@ $alert-icon-error: icon.$error;
     mask: #{$alert-icon-info} no-repeat center / contain;
     position: static;
     width: nds.space(24);
+
+    // Forced colors would repaint the mark's fill as the page background.
+    @media (forced-colors: active) {
+      background-color: CanvasText;
+      forced-color-adjust: none;
+    }
   }
 
   .usa-alert__heading,
