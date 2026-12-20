@@ -5,6 +5,11 @@ lead: Choose one option from a list. This Select does not accept typed text or f
 
 {% include helpers/base-component.html component="select" %}
 
+Typing moves to the option whose label starts with the typed characters, as in
+a native select: the list opens at the first match, the same letter again
+moves to the next one, and letters typed in quick succession match a longer
+prefix. Enter or Space then chooses the option.
+
 ## Default
 
 {% capture example %}
