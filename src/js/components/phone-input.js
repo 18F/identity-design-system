@@ -118,7 +118,8 @@ function render(container) {
   const option = checked.closest(OPTION);
   const dial = option ? option.querySelector(OPTION_DIAL) : null;
   if (dial && dial.textContent) code.textContent = dial.textContent.trim().replace(/^\(|\)$/g, '');
-  container.querySelector('summary')?.setAttribute('aria-label', `Country calling code: ${option?.textContent?.trim().replace(/\s+/g, ' ')}`);
+  const label = container.dataset.labelCountry || 'Country calling code';
+  container.querySelector('summary')?.setAttribute('aria-label', `${label}: ${option?.textContent?.trim().replace(/\s+/g, ' ')}`);
 }
 
 /**

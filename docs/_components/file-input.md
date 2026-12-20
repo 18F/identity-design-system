@@ -86,3 +86,20 @@ the receiving application must validate uploads separately.
 </div>
 {% endcapture %}
 {% include helpers/code-example.html code=example %}
+
+## Text added by the script
+
+The script adds some text of its own. It is English unless the file `input` supplies it,
+which is how a page in another language translates it.
+
+| Attribute | Default |
+| --- | --- |
+| `data-label-change` | Change file |
+| `data-label-change-multiple` | Change files |
+| `data-label-selected-file` | Selected file |
+| `data-label-selected-files` | `{count}` files selected |
+| `data-label-selected` | Selected: `{names}` |
+| `data-label-none` | No file selected. |
+| `data-errormessage` | This file type is not accepted |
+
+`{count}` is replaced with the number of files and `{names}` with their names.

@@ -125,6 +125,17 @@
 - NDS: Progress edge fades are set in CSS with scroll-driven animation, so they
   render on first paint. Browsers without support keep the script fallback.
   Remove the visible substep counter.
+- NDS: Text that the behaviors add can be supplied by the markup, so a page in
+  another language can translate it. Each has the current English text as
+  its default. The attributes are listed on each component's page:
+  `data-label-remove`, `data-label-available`, and `data-label-none` (select);
+  `data-label-change`, `data-label-change-multiple`,
+  `data-label-selected-file`, `data-label-selected-files`,
+  `data-label-selected`, and `data-label-none` (file input);
+  `data-label-country` (phone input); `data-label-copy-error`,
+  `data-label-print`, `data-label-heading`, and `data-download-name` (personal
+  key); `data-label-copied` and `data-label-copy-error` (clipboard button);
+  and `data-label-content` (modal).
 
 ### Bug Fixes
 

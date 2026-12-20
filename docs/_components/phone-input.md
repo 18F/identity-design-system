@@ -49,3 +49,14 @@ supported-country data), one `.usa-phone-input__country-option` per country.
 {% endcapture %}
 {% include helpers/code-example.html code=example %}
 {% endfor %}
+
+## Text added by the script
+
+The script adds some text of its own. It is English unless the `.usa-phone-input` element supplies it,
+which is how a page in another language translates it.
+
+| Attribute | Default |
+| --- | --- |
+| `data-label-country` | Country calling code |
+
+The label is followed by the selected country, for example "Country calling code: United States (+1)".

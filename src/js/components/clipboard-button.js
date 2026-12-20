@@ -40,7 +40,8 @@ export function showCopyFeedback(control, { resetAfter = COPY_FEEDBACK_MS } = {}
   const status = control.querySelector('[data-copy-status]');
   if (status) {
     status.classList.toggle('usa-sr-only', Boolean(confirmation));
-    status.textContent = confirmation?.textContent || 'Copied.';
+    status.textContent = confirmation?.textContent ||
+      control.getAttribute('data-label-copied') || 'Copied.';
   }
 }
 
@@ -60,7 +61,7 @@ async function copy(event) {
     if (status) {
       resetCopyFeedback(control);
       status.classList.remove('usa-sr-only');
-      status.textContent = 'Copy unavailable. Try again.';
+      status.textContent = control.getAttribute('data-label-copy-error') || 'Copy unavailable. Try again.';
     }
     control.dispatchEvent(new Event('nds:copy-error', { bubbles: true }));
     return;
