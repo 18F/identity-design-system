@@ -153,6 +153,9 @@
   (visual-regression CI skips install scripts to keep its snapshots).
 - Add `npm run watch:link` to mirror source into a linked consumer's package
   directories.
+- `make clean` removes the built Sass load paths (`packages/`,
+  `packages-uswds/`, and `packages-nds/`), so a publish cannot ship files left
+  from an earlier build. `make start` and `npm run build` rebuild them first.
 - Bump `json` from 2.21.1 to 2.21.2.
 
 ## 9.8.0
