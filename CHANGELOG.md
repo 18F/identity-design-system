@@ -153,6 +153,10 @@
   `[0-9]{6}`, `\d+`), not only when it is exactly `[0-9]*`; such a field now
   refuses other characters. A complete code inserted in one step replaces the
   value.
+- NDS: The select-only combo box (`.usa-combo-box[data-select-only]`) moves to
+  the option whose label starts with the characters typed, as a native select
+  does. Its field is read-only, so until now typing did nothing and a long
+  list could only be stepped through with the arrow keys.
 
 ### Internal
 
