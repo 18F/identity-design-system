@@ -139,7 +139,15 @@ test('typing moves to the option that starts with the typed characters', async t
   await page.keyboard.type('c');
   assert.deepEqual(await focused(), [true, 'California', '0'], 'and wraps around');
   await pause();
-  await page.keyboard.type('new y', { delay: 20 });
+  // Send these keys in one task, so that a slow machine cannot spread them
+  // further apart than the time typed characters are remembered.
+  await page.evaluate(() => {
+    for (const key of 'new y') {
+      document.activeElement!.dispatchEvent(
+        new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }),
+      );
+    }
+  });
   assert.deepEqual(await focused(), [true, 'New York', '0'], 'letters typed together match a longer prefix');
   assert.equal(await submitted(), '', 'moving through the options does not choose one');
   await pause();
