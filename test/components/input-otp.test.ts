@@ -94,3 +94,66 @@ test('native paste and form reset keep the submitted code and slots in sync', as
     await page.close();
   }
 });
+
+test('pasted codes are cleaned up, and a digit pattern of any length rejects other characters', async t => {
+  const server = await esbuild.context({});
+  t.after(() => server.dispose());
+  const { port } = await server.serve({ servedir: 'dist' });
+  const origin = `http://localhost:${port}`;
+  const browser = await puppeteer.launch({ args: ['--no-sandbox'] });
+  t.after(() => browser.close());
+  const session = await browser.target().createCDPSession();
+  await session.send('Browser.grantPermissions', {
+    origin, permissions: ['clipboardReadWrite', 'clipboardSanitizedWrite'],
+  });
+  const page = await browser.newPage();
+  await page.goto(`${origin}/input-otp/?ui_test_bucket=nds`);
+  const keys = await page.createCDPSession();
+  const paste = async (text: string) => {
+    await page.evaluate(s => navigator.clipboard.writeText(s), text);
+    await keys.send('Input.dispatchKeyEvent', { type: 'rawKeyDown', key: 'v', commands: ['Paste'] });
+    await keys.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'v' });
+  };
+  // Start each case from the same partly entered code, with the caret at its end.
+  const start = async (pattern: string, value = '123') => {
+    await page.$eval('#otp-demo', (el, [p, v]) => {
+      const input = el as HTMLInputElement;
+      input.pattern = p;
+      input.value = v;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    }, [pattern, value]);
+    await page.focus('#otp-demo');
+    await page.keyboard.press('End');
+  };
+  const state = () => page.$eval('#otp-demo', el => {
+    const input = el as HTMLInputElement;
+    const slots = input.parentElement!.querySelectorAll('.input-otp__slot');
+    return [input.value, Array.from(slots, slot => slot.textContent).join('')];
+  });
+
+  for (const pattern of ['[0-9]*', '[0-9]{6}']) {
+    // What a code copied from a message or an email usually looks like.
+    for (const copied of ['654321\n', '654321 ', ' 654321', '\t654321', '654 321', '654-321']) {
+      await start(pattern);
+      await paste(copied);
+      assert.deepEqual(await state(), ['654321', '654321'], `${pattern}: ${JSON.stringify(copied)}`);
+    }
+    await start(pattern);
+    await paste('12ab56');
+    assert.deepEqual(await state(), ['123', '123'], `${pattern}: a paste with letters is refused`);
+    await page.keyboard.type('x4');
+    assert.deepEqual(await state(), ['1234', '1234'], `${pattern}: a typed letter is refused`);
+    // A complete code inserted in one step, as one-time-code autofill does.
+    await start(pattern, '11');
+    await keys.send('Input.insertText', { text: '654321' });
+    assert.deepEqual(await state(), ['654321', '654321'], `${pattern}: a whole code replaces the value`);
+  }
+
+  // A code with letters keeps them, and still loses the surrounding white space.
+  await start('[a-zA-Z0-9]{6}');
+  await paste(' ab12cd\n');
+  assert.deepEqual(await state(), ['ab12cd', 'ab12cd']);
+  await start('[a-zA-Z0-9]{6}');
+  await page.keyboard.type('x4');
+  assert.deepEqual(await state(), ['123x4', '123x4']);
+});
