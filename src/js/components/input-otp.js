@@ -14,6 +14,20 @@ const SLOT_ACTIVE = 'input-otp__slot--active';
 const SLOT_CARET = 'input-otp__slot--caret';
 const ENHANCED = 'data-enhanced';
 const EVENTS = ['beforeinput', 'paste', 'input', 'keydown', 'keyup', 'select', 'mousedown', 'click', 'focusin', 'focusout'];
+// A pattern that allows only ASCII digits, whatever its length: `[0-9]*`, `[0-9]{6}`, `\d+`.
+const DIGITS_ONLY = /^(?:\[0-9\]|\\d)(?:[*+]|\{\d+(?:,\d*)?\})?$/;
+
+/**
+ * Insert text at the selection as an edit the browser can undo.
+ *
+ * @param {HTMLInputElement} input
+ * @param {string} text
+ */
+function insertText(input, text) {
+  if (input.ownerDocument.execCommand('insertText', false, text)) return;
+  input.setRangeText(text, input.selectionStart ?? 0, input.selectionEnd ?? 0, 'end');
+  input.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertFromPaste', data: text }));
+}
 
 /** @param {HTMLInputElement} input @param {number} index @param {number} capacity */
 function selectSlot(input, index, capacity) {
@@ -72,13 +86,31 @@ function handleEvent(event) {
   const container = /** @type {HTMLElement | null} */ (input.closest(OTP));
   if (!container) return;
   if (event.type === 'beforeinput' || event.type === 'paste') {
-    const text = event instanceof ClipboardEvent ? event.clipboardData?.getData('text/plain') :
+    const raw = event instanceof ClipboardEvent ? event.clipboardData?.getData('text/plain') :
       event instanceof InputEvent && !event.isComposing ? event.data : null;
-    if (input.pattern === '[0-9]*' && text && /[^0-9]/.test(text)) {
+    if (!raw) return;
+    const numeric = DIGITS_ONLY.test(input.pattern);
+    const editable = !event.defaultPrevented && !input.readOnly && !input.disabled;
+    const capacity = container.querySelectorAll(SLOT).length;
+    if (event.type === 'paste') {
+      // A code copied from a message often brings the white space around it,
+      // and a numeric one the dashes or spaces it was grouped with.
+      const text = raw.replace(numeric ? /[\s-]/g : /\s/g, '');
+      if (numeric && /[^0-9]/.test(text)) {
+        event.preventDefault();
+      } else if (editable) {
+        // A complete code replaces the value; a shorter one edits the selection.
+        if (text.length === capacity) input.select();
+        if (text !== raw) {
+          event.preventDefault();
+          if (text) insertText(input, text);
+        }
+      }
+    } else if (numeric && /[^0-9]/.test(raw)) {
       event.preventDefault();
-    } else if (event.type === 'paste' && !event.defaultPrevented && !input.readOnly &&
-        !input.disabled && text && text.length === container.querySelectorAll(SLOT).length) {
-      // Let native paste replace the complete value, preserving input events and undo.
+    } else if (editable && raw.length === capacity && event instanceof InputEvent &&
+        (event.inputType === 'insertText' || event.inputType === 'insertReplacementText')) {
+      // A complete code inserted in one step, as one-time-code autofill does.
       input.select();
     }
     return;

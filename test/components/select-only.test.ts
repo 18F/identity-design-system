@@ -109,3 +109,69 @@ test('disabled choices are skipped and the first missing Select gets focus', asy
     await browser.close();
   }
 });
+
+test('typing moves to the option that starts with the typed characters', async t => {
+  const browser = await puppeteer.launch({ args: ['--no-sandbox'] });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.setContent(`<form><label for="state">State</label><div class="usa-combo-box" data-select-only>
+    <select id="state" name="state"><option value="">Choose</option>
+    <option value="AL">Alabama</option><option value="CA">California</option>
+    <option value="CO">Colorado</option><option value="NE">Nebraska</option>
+    <option value="ND" disabled>North Dakota</option><option value="NY">New York</option>
+    </select></div></form>`);
+  await page.addStyleTag({ path: 'dist/assets/css/nds/styles.css' });
+  await page.addScriptTag({ path: 'dist/assets/js/main.js' });
+  const focused = () => page.evaluate(() => {
+    const list = document.querySelector<HTMLElement>('.usa-combo-box__list')!;
+    const row = document.activeElement?.closest('[role=option]');
+    return [!list.hidden, row?.textContent ?? null, row?.getAttribute('tabindex') ?? null];
+  });
+  const submitted = () => page.evaluate(() => new FormData(document.forms[0]).get('state'));
+  // Long enough for the typed characters to be forgotten.
+  const pause = () => new Promise(resolve => setTimeout(resolve, 700));
+
+  await page.focus('#state');
+  await page.keyboard.type('c');
+  assert.deepEqual(await focused(), [true, 'California', '0'], 'a letter opens the list at its first match');
+  await page.keyboard.type('c');
+  assert.deepEqual(await focused(), [true, 'Colorado', '0'], 'the same letter again moves to the next match');
+  await page.keyboard.type('c');
+  assert.deepEqual(await focused(), [true, 'California', '0'], 'and wraps around');
+  await pause();
+  // Send these keys in one task, so that a slow machine cannot spread them
+  // further apart than the time typed characters are remembered.
+  await page.evaluate(() => {
+    for (const key of 'new y') {
+      document.activeElement!.dispatchEvent(
+        new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }),
+      );
+    }
+  });
+  assert.deepEqual(await focused(), [true, 'New York', '0'], 'letters typed together match a longer prefix');
+  assert.equal(await submitted(), '', 'moving through the options does not choose one');
+  await pause();
+  await page.keyboard.type('no');
+  assert.deepEqual(await focused(), [true, 'Nebraska', '0'], 'a disabled option is never a match');
+  await pause();
+  await page.keyboard.press('Space');
+  assert.equal(await submitted(), 'NE', 'Space chooses once the typed characters are forgotten');
+  assert.deepEqual(
+    await page.$eval('#state', el => [(el as HTMLInputElement).value, document.activeElement === el]),
+    ['Nebraska', true],
+  );
+
+  // Starting again from the closed field: type, then choose with Enter.
+  await page.keyboard.type('a');
+  await page.keyboard.press('Enter');
+  assert.equal(await submitted(), 'AL');
+  await pause();
+  // Modified keys are shortcuts, and the Remove button keeps its own keys.
+  await page.keyboard.down('Control');
+  await page.keyboard.press('c');
+  await page.keyboard.up('Control');
+  assert.equal((await focused())[0], false, 'a shortcut does not open the list');
+  await page.focus('.usa-combo-box__clear-input');
+  await page.keyboard.press('Space');
+  assert.equal(await submitted(), '', 'Space on Remove still clears the value');
+});

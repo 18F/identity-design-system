@@ -142,6 +142,21 @@
 - `tooltip.on()` with a root that is itself a tooltip trigger closes the
   tooltip when the pointer leaves through the tooltip. It stayed open and kept
   measuring its trigger on every frame.
+- NDS: The Social Security number input stores digits entered through an
+  input method editor once (they were duplicated), accepts full-width digits,
+  and leaves a field that was added after `inputSsn.on()` ran as plain text
+  until it is enhanced. Such a field submitted its masked display.
+- NDS: The one-time code input removes white space from a pasted code, and
+  dashes too when the field accepts only digits. A paste such as `654321`
+  followed by a line break, or `654 321`, was refused. A field is treated as
+  digits-only when its `pattern` allows only digits at any length (`[0-9]*`,
+  `[0-9]{6}`, `\d+`), not only when it is exactly `[0-9]*`; such a field now
+  refuses other characters. A complete code inserted in one step replaces the
+  value.
+- NDS: The select-only combo box (`.usa-combo-box[data-select-only]`) moves to
+  the option whose label starts with the characters typed, as a native select
+  does. Its field is read-only, so until now typing did nothing and a long
+  list could only be stepped through with the arrow keys.
 
 ### Internal
 

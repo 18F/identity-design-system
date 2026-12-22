@@ -13,7 +13,10 @@ code as one field while seeing it laid out one character at a time.
 In the slotted control, click a digit or use the arrow keys to select it.
 Typing replaces the selected digit and advances. Clicking an empty slot
 continues at the end of the code. Pasting a complete code replaces the field;
-shorter pastes edit the current selection. These examples accept digits only.
+shorter pastes edit the current selection. White space around or inside a
+pasted code is removed first. A field whose `pattern` allows only digits, such
+as `[0-9]*` or `[0-9]{6}`, refuses other characters and also removes dashes
+from a pasted code. These examples accept digits only.
 Leave `data-enhanced` off the markup: the script sets it when the slots are ready.
 
 {% capture example %}
