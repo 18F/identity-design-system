@@ -134,6 +134,11 @@
 - Add `npm run watch:link` to mirror source into a linked consumer's package
   directories.
 - Bump `json` from 2.21.1 to 2.21.2.
+- NDS icons: give the six library icons that had Figma node IDs in their
+  filenames and catalog keys descriptive names (`filter-list`,
+  `photo-landscape`, `receipt-dollar`, `weather-wind`, `flag-us`, and
+  `flag-us-18`), and remove the six unused copies of library drawings from the
+  top level of `nds-icons/`. None of these paths were in a published release.
 
 ## 9.8.0
 
