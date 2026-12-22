@@ -181,14 +181,26 @@
   `totpSetup` behaviors are removed. The tokens those styles use stay here.
 - Docs: load the NDS stylesheet when the URL has `?ui_test_bucket=nds`, and keep
   the parameter when navigating between pages.
+- Remove the `box-sizing` rule for buttons inside `.connected-services` and
+  `.consent` from the button overrides. Those are identity-idp page sections,
+  and their buttons are already `border-box`.
 - Add a `prepare` script so a git commit can be installed and compiled
   (visual-regression CI skips install scripts to keep its snapshots).
+- Snapshots: capture each page in its own browser context, which stops the
+  screenshot stalls in CI. If a capture still fails or stalls for 3 seconds,
+  retry it in a browser of its own, and fail only if the page has no screenshot
+  after 120 seconds.
 - Add `npm run watch:link` to mirror source into a linked consumer's package
   directories.
 - `make clean` removes the built Sass load paths (`packages/`,
   `packages-uswds/`, and `packages-nds/`), so a publish cannot ship files left
   from an earlier build. `make start` and `npm run build` rebuild them first.
 - Bump `json` from 2.21.1 to 2.21.2.
+- NDS icons: give the six library icons that had Figma node IDs in their
+  filenames and catalog keys descriptive names (`filter-list`,
+  `photo-landscape`, `receipt-dollar`, `weather-wind`, `flag-us`, and
+  `flag-us-18`), and remove the six unused copies of library drawings from the
+  top level of `nds-icons/`. None of these paths were in a published release.
 
 ## 9.8.0
 
