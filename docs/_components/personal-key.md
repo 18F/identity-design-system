@@ -35,3 +35,17 @@ The date and recovery key below are examples only.
 </div>
 {% endcapture %}
 {% include helpers/code-example.html code=example %}
+
+## Text added by the script
+
+The script adds some text of its own. It is English unless the `[data-personal-key]` element supplies it,
+which is how a page in another language translates it.
+
+| Attribute | Default |
+| --- | --- |
+| `data-label-copy-error` | Copy unavailable. Select and copy the key manually. |
+| `data-label-print` | Print personal key |
+| `data-label-heading` | Personal key |
+| `data-download-name` | personal-key.txt |
+
+`data-label-print` names the print frame, `data-label-heading` is the title and heading of the printed page, and `data-download-name` is the name of the downloaded file.

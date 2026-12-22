@@ -32,7 +32,8 @@ function configure(group, comboBox) {
   input.readOnly = true;
   input.removeAttribute('aria-autocomplete');
   clear.classList.add('usa-button', 'usa-button--secondary', 'usa-button--sm');
-  clear.textContent = 'Remove';
+  // Text this behavior adds is English unless the group supplies its own.
+  clear.textContent = group.dataset.labelRemove || 'Remove';
   clear.removeAttribute('aria-label');
 
   const error = document.createElement('span');
@@ -90,7 +91,9 @@ function configure(group, comboBox) {
     });
     input.setAttribute('aria-activedescendant', focused?.id || '');
     if (lostFocus) (focused instanceof HTMLElement ? focused : input).focus();
-    statusEl.textContent = enabled.length ? `${enabled.length} available.` : 'No available options.';
+    statusEl.textContent = enabled.length
+      ? (group.dataset.labelAvailable || '{count} available.').replace('{count}', String(enabled.length))
+      : group.dataset.labelNone || 'No available options.';
     if (!enabled.length) {
       const empty = listEl.querySelector('li') || document.createElement('li');
       if (empty.getAttribute('aria-disabled') === 'true') return;

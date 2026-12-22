@@ -23,3 +23,15 @@ and `resetCopyFeedback(control)` when the toast dismisses, so the label and toas
 </lg-clipboard-button>
 {% endcapture %}
 {% include helpers/code-example.html code=example %}
+
+## Text added by the script
+
+The script adds some text of its own. It is English unless the `lg-clipboard-button` element supplies it,
+which is how a page in another language translates it.
+
+| Attribute | Default |
+| --- | --- |
+| `data-label-copied` | Copied. |
+| `data-label-copy-error` | Copy unavailable. Try again. |
+
+`data-label-copied` is only used when the control has no `[data-copy-confirmation]` label.

@@ -20,7 +20,10 @@ export function openNativeDialog(dialog) {
       if (addRole) region.setAttribute('role', 'region');
       if (addName) {
         if (title) region.setAttribute('aria-labelledby', title);
-        else region.setAttribute('aria-label', dialog.getAttribute('aria-label') || 'Dialog content');
+        else {
+          region.setAttribute('aria-label', dialog.getAttribute('aria-label') ||
+            dialog.getAttribute('data-label-content') || 'Dialog content');
+        }
       }
     } else {
       if (tabIndex === null) region.removeAttribute('tabindex');

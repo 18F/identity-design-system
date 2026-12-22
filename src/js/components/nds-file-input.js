@@ -26,8 +26,13 @@ function bind(field) {
 
   const render = (invalid = false) => {
     const names = Array.from(input.files || [], (file) => file.name);
-    const action = names.length > 1 ? 'Change files' : 'Change file';
-    const description = invalid ? error : names.length ? `Selected: ${names.join(', ')}` : 'No file selected.';
+    // Text this behavior adds is English unless the input supplies its own.
+    const labels = input.dataset;
+    const action = names.length > 1
+      ? labels.labelChangeMultiple || 'Change files'
+      : labels.labelChange || 'Change file';
+    const selected = (labels.labelSelected || 'Selected: {names}').replace('{names}', () => names.join(', '));
+    const description = invalid ? error : names.length ? selected : labels.labelNone || 'No file selected.';
     result.replaceChildren();
     instructions.hidden = invalid || names.length > 0;
     target.classList.toggle('has-invalid-file', invalid);
@@ -43,7 +48,10 @@ function bind(field) {
       if (names.length) {
         const heading = document.createElement('div');
         heading.className = 'usa-file-input__preview-heading';
-        heading.append(names.length === 1 ? 'Selected file ' : `${names.length} files selected `);
+        const summary = names.length === 1
+          ? labels.labelSelectedFile || 'Selected file'
+          : (labels.labelSelectedFiles || '{count} files selected').replace('{count}', String(names.length));
+        heading.append(`${summary} `);
         const change = document.createElement('span');
         change.className = 'usa-file-input__choose';
         change.textContent = action;

@@ -125,6 +125,17 @@
 - NDS: Progress edge fades are set in CSS with scroll-driven animation, so they
   render on first paint. Browsers without support keep the script fallback.
   Remove the visible substep counter.
+- NDS: Text that the behaviors add can be supplied by the markup, so a page in
+  another language can translate it. Each has the current English text as
+  its default. The attributes are listed on each component's page:
+  `data-label-remove`, `data-label-available`, and `data-label-none` (select);
+  `data-label-change`, `data-label-change-multiple`,
+  `data-label-selected-file`, `data-label-selected-files`,
+  `data-label-selected`, and `data-label-none` (file input);
+  `data-label-country` (phone input); `data-label-copy-error`,
+  `data-label-print`, `data-label-heading`, and `data-download-name` (personal
+  key); `data-label-copied` and `data-label-copy-error` (clipboard button);
+  and `data-label-content` (modal).
 
 ### Bug Fixes
 
@@ -157,6 +168,9 @@
   the option whose label starts with the characters typed, as a native select
   does. Its field is read-only, so until now typing did nothing and a long
   list could only be stepped through with the arrow keys.
+- NDS: In forced colors (Windows High Contrast), alerts keep an edge and their
+  status mark, and the one-time code input no longer draws its value a second
+  time over the first slot. Other color modes are unchanged.
 
 ### Internal
 

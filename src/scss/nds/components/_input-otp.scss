@@ -156,6 +156,12 @@ lg-nds-input-otp:is(.js *, [data-enhanced='true']) {
     -webkit-text-fill-color: transparent;
     z-index: 1;
 
+    // Forced colors would repaint this transparent text and draw the value
+    // over the first slot. The slots already show it.
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+    }
+
     &::selection {
       background: transparent;
       color: transparent;

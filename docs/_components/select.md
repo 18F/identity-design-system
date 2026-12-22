@@ -26,3 +26,16 @@ prefix. Enter or Space then chooses the option.
 </div>
 {% endcapture %}
 {% include helpers/code-example.html code=example %}
+
+## Text added by the script
+
+The script adds some text of its own. It is English unless the `.usa-combo-box[data-select-only]` element supplies it,
+which is how a page in another language translates it.
+
+| Attribute | Default |
+| --- | --- |
+| `data-label-remove` | Remove |
+| `data-label-available` | `{count}` available. |
+| `data-label-none` | No available options. |
+
+`{count}` is replaced with the number of options.

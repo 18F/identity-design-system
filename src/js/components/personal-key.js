@@ -3,12 +3,12 @@ import { resetCopyFeedback, showCopyFeedback } from './clipboard-button.js';
 /** @type {Map<Element, () => void>} */
 const cleanups = new Map();
 
-/** @param {string} value */
-function download(value) {
+/** @param {string} value @param {string} name */
+function download(value, name) {
   const url = URL.createObjectURL(new Blob([value], { type: 'text/plain;charset=utf-8' }));
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'personal-key.txt';
+  link.download = name;
   document.body.append(link);
   link.click();
   link.remove();
@@ -16,10 +16,10 @@ function download(value) {
 }
 
 // Print just this card, never the surrounding product page or another key.
-/** @param {string} value @param {string} date */
-function printKey(value, date) {
+/** @param {string} value @param {string} date @param {string} frameTitle @param {string} documentTitle */
+function printKey(value, date, frameTitle, documentTitle) {
   const frame = document.createElement('iframe');
-  frame.title = 'Print personal key';
+  frame.title = frameTitle;
   frame.tabIndex = -1;
   frame.setAttribute('aria-hidden', 'true');
   frame.style.cssText = 'position:fixed;inset-inline-start:-10000px;border:0;pointer-events:none';
@@ -30,7 +30,7 @@ function printKey(value, date) {
     frame.remove();
     return;
   }
-  doc.title = 'Personal key';
+  doc.title = documentTitle;
   const heading = doc.createElement('h1');
   heading.textContent = doc.title;
   const meta = doc.createElement('p');
@@ -65,14 +65,20 @@ export default {
               if (!cleanups.has(card)) return;
               resetCopyFeedback(card);
               status.classList.remove('usa-sr-only');
-              status.textContent = 'Copy unavailable. Select and copy the key manually.';
+              status.textContent = card.getAttribute('data-label-copy-error') ||
+                'Copy unavailable. Select and copy the key manually.';
             }
             break;
           case 'download':
-            download(value);
+            download(value, card.getAttribute('data-download-name') || 'personal-key.txt');
             break;
           case 'print':
-            printKey(value, card.querySelector('.personal-key-display__meta')?.textContent || '');
+            printKey(
+              value,
+              card.querySelector('.personal-key-display__meta')?.textContent || '',
+              card.getAttribute('data-label-print') || 'Print personal key',
+              card.getAttribute('data-label-heading') || 'Personal key',
+            );
             break;
         }
       };

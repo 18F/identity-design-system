@@ -76,3 +76,14 @@ the content below keeps its own padding.
 </dialog>
 {% endcapture %}
 {% include helpers/code-example.html code=example %}
+
+## Text added by the script
+
+The script adds some text of its own. It is English unless the `dialog` supplies it,
+which is how a page in another language translates it.
+
+| Attribute | Default |
+| --- | --- |
+| `data-label-content` | Dialog content |
+
+The label names the scrolling region of a dialog that has neither `aria-labelledby` nor `aria-label`.
