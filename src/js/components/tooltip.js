@@ -74,10 +74,14 @@ export function withTooltipInteractions(tooltip) {
         active.delete(trigger);
       }
     }
-    root.addEventListener('mouseover', update, options);
-    root.addEventListener('mouseout', update, options);
-    root.addEventListener('focusin', update, options);
-    root.addEventListener('focusout', update, options);
+    // USWDS wraps a trigger in a `.usa-tooltip` element and adds the tooltip
+    // as the trigger's sibling. A root that is itself a trigger never hears
+    // the pointer leave through that sibling, so listen on the wrapper.
+    const host = (root instanceof HTMLElement && root.closest('.usa-tooltip')) || root;
+    host.addEventListener('mouseover', update, options);
+    host.addEventListener('mouseout', update, options);
+    host.addEventListener('focusin', update, options);
+    host.addEventListener('focusout', update, options);
     const doc = root.ownerDocument ?? /** @type {Document} */ (root);
     doc.addEventListener('keydown', event => {
       if (event.key !== 'Escape') return;

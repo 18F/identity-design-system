@@ -139,6 +139,9 @@
   were referenced as files that consumers don't ship, so they 404'd.
 - Correct the font and image path depth in the NDS bundle, and include the
   repository fonts in the build output.
+- `tooltip.on()` with a root that is itself a tooltip trigger closes the
+  tooltip when the pointer leaves through the tooltip. It stayed open and kept
+  measuring its trigger on every frame.
 
 ### Internal
 
