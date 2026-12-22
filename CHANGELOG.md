@@ -160,6 +160,9 @@
   after 120 seconds.
 - Add `npm run watch:link` to mirror source into a linked consumer's package
   directories.
+- `make clean` removes the built Sass load paths (`packages/`,
+  `packages-uswds/`, and `packages-nds/`), so a publish cannot ship files left
+  from an earlier build. `make start` and `npm run build` rebuild them first.
 - Bump `json` from 2.21.1 to 2.21.2.
 - NDS icons: give the six library icons that had Figma node IDs in their
   filenames and catalog keys descriptive names (`filter-list`,

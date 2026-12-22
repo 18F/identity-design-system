@@ -61,7 +61,7 @@
     "lint": "run-p lint:*",
     "typecheck": "tsc",
     "test": "make test",
-    "build": "run-p build:docs build:pkg",
+    "build": "make build-sass-packages && run-p build:docs build:pkg",
     "pages": "make build-assets",
     "prepublishOnly": "make lint && make clean && make build-assets build-package",
     "prepare": "make clean && make build-assets build-package",
