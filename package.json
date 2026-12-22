@@ -1,14 +1,19 @@
 {
   "name": "@18f/identity-design-system",
-  "version": "9.8.0",
+  "version": "10.0.0",
   "description": "The global style of Login.gov",
   "main": "./build/esm/index.js",
   "type": "module",
   "exports": {
     ".": {
-      "types": "./index.d.ts",
-      "require": "./build/cjs/index.js",
-      "import": "./build/esm/index.js"
+      "import": {
+        "types": "./index.d.ts",
+        "default": "./build/esm/index.js"
+      },
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./build/cjs/index.js"
+      }
     },
     "./auto": {
       "require": "./build/cjs/auto.js",
@@ -64,11 +69,12 @@
     "build": "make build-sass-packages && run-p build:docs build:pkg",
     "pages": "make build-assets",
     "prepublishOnly": "make lint && make clean && make build-assets build-package",
-    "prepare": "make clean && make build-assets build-package",
+    "prepare": "node scripts/prepare.mjs",
     "install-browser": "puppeteer browsers install"
   },
   "files": [
     "index.d.ts",
+    "index.d.cts",
     "build",
     "dist/assets/**/*",
     "packages",
