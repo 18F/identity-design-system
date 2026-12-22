@@ -1,11 +1,19 @@
-## Unreleased
+## 10.0.0
 
 ### Breaking Changes
 
 - The default (non-NDS) stylesheet and the `uswds` Sass entry in
   `packages-uswds/` and `packages/` now include shared layout and component
   rules. `packages-uswds/_uswds.scss` is a copy of `src/scss/styles.scss`
-  instead of a forward of the base USWDS overrides.
+  instead of a forward of the base USWDS overrides. The previous entry is
+  published as `uswds-base`: use `@use 'uswds-base'` to keep only the USWDS
+  overrides without the rules below.
+  - The `uswds` entry in `packages-uswds/` and `packages/` loads the NDS
+    tokens (`tokens/nds`), NDS component partials (`nds/`), and the
+    `progress-layout`, `masked-text-toggle`, `password-strength-feedback`, and
+    `password-toggle-fallback` partials, which those load paths now include.
+    They resolve relative to the entry, so files of the same names on a
+    consumer's own load path are not replaced.
   - New unprefixed global classes: `.stack`, `.form`, `.actions`, `.links`
     (flex column with gap, plus `--gap-*` and `--align-*` modifiers), `.flow`,
     `a.link`, `button.link`, `.block-link`, `.copy`, `.copy--centered`,
@@ -14,7 +22,8 @@
     `.code-actions`, `.media-placeholder`, and `.popover-menu-disclosure`.
     Existing markup that already uses one of these names picks up the new
     styles. `.usa-button` children of `.stack`, `.form`, `.actions`, and
-    `.links` lose their inline margin.
+    `.links` lose their inline margin, and every link inside `.copy` turns
+    red-70 while pressed (`:active`).
   - Other new class and attribute rules: `.nds-search`, `.nds-spinner`,
     `.nds-spinner-status`, `.password-strength-field`, `.status-page__heading`,
     `.troubleshooting-options--cards`, `.usa-phone-input__country-list`, and
@@ -50,19 +59,28 @@
   load no longer see it.
 - The `auto` entry initializes the new NDS behaviors on every page. Each one
   is inert without its NDS markup, but `popoverMenu` always adds a
-  document-level `toggle` listener.
+  document-level `toggle` listener. It is not removed by `popoverMenu.off()`,
+  and when a menu opens it closes any other open `details` whose direct child
+  is a `.popover-menu` and any open `.popover-menu[popover]`. Other `details`
+  elements are not affected.
 - `password` sets `data-password-toggle-ready` on its root.
 - The package entry also exports `showCopyFeedback` and `resetCopyFeedback`.
   They are functions, not behaviors, so code that calls `.on()` on every
   export of the entry must skip them. The `auto` entry does not initialize
   them.
-- `comboBox` and `search` are wrappers around the USWDS behaviors.
+- `comboBox`, `search`, and `password` are wrappers around the USWDS
+  behaviors, so they are no longer the same objects that `@uswds/uswds`
+  exports.
   `comboBox.on()` also adds a capture-phase `keydown` listener to its root and
   configures `.usa-combo-box[data-select-only]` groups. `search.on()` also
   manages the submit button's `disabled` state in `form.nds-search`. Without
   that markup both behave as before.
 - `index.d.ts` re-exports types from `@uswds/uswds` instead of
-  `@uswds/uswds/js`, and adds NDS behavior types.
+  `@uswds/uswds/js`, and adds NDS behavior types. The `.` export now has a
+  `types` condition for each of `import` and `require` (`index.d.ts` and
+  `index.d.cts`), so TypeScript resolves the package's types with
+  `moduleResolution` `bundler`, `node16`, and `nodenext`, including from
+  CommonJS files.
 - The package declares `engines.node` `>=22`, which the build scripts and
   tests already require. Installs on older Node.js versions warn, and fail
   where engines are enforced (`engine-strict` in npm or pnpm, or Yarn Classic).
@@ -100,6 +118,12 @@
     page footer, auth entry, and account navigation.
 - Add the `inputOtp`, `inputSsn`, and `phoneInput` JavaScript behaviors (with
   types) for the NDS one-time-code, SSN, and phone inputs.
+- Add the NDS JavaScript behaviors (with types) `animatedMedia`, `authEntry`,
+  `clipboardButton`, `mfaOptions`, `nativeModal`, `ndsFileInput`,
+  `officialBanner`, `pageFooter`, `personalKey`, `popoverMenu`, `progress`,
+  `siteHeader`, and `toast`. The `auto` entry initializes them.
+- The hero background image is set by the `$identity-hero-image` Sass
+  setting, configurable through `uswds-core`.
 - Add the NDS fullscreen status message: a `.status-page` layout
   (`__media`, `__heading`, `__rule`, `__body`, `__actions`) that composes the
   status icon, `.divider`, `.copy`, `.actions`, and buttons, plus
@@ -116,7 +140,6 @@
 - Add an NDS standalone spinner (`.nds-spinner`): the 20px Figma `loader radial`
   glyph, filled with the current text color, rotating unless the user prefers
   reduced motion.
-
 - NDS: Add code list (`.nds-code-list`), code actions row
   (`.nds-code-actions`), setup steps, focus ring, and MFA option styles for
   backup codes, personal key, and authentication method setup screens.
@@ -178,14 +201,18 @@
   authentication methods, history, dashboard home, connected services, service
   list, consent, and authentication app setup) moved to identity-idp, which
   owns its page-level styles. Their docs pages and the `connectedServices` and
-  `totpSetup` behaviors are removed. The tokens those styles use stay here.
+  `totpSetup` behaviors, which were never in a published release, are
+  removed. The tokens those styles use stay here.
 - Docs: load the NDS stylesheet when the URL has `?ui_test_bucket=nds`, and keep
   the parameter when navigating between pages.
 - Remove the `box-sizing` rule for buttons inside `.connected-services` and
   `.consent` from the button overrides. Those are identity-idp page sections,
   and their buttons are already `border-box`.
 - Add a `prepare` script so a git commit can be installed and compiled
-  (visual-regression CI skips install scripts to keep its snapshots).
+  (visual-regression CI skips install scripts to keep its snapshots). It
+  builds only when the package is installed as a git dependency, which needs
+  `make` and the package's devDependencies. Installing in this repository and
+  `npm pack` or `npm publish` skip it.
 - Snapshots: capture each page in its own browser context, which stops the
   screenshot stalls in CI. If a capture still fails or stalls for 3 seconds,
   retry it in a browser of its own, and fail only if the page has no screenshot
