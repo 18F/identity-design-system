@@ -1,3 +1,5 @@
+import navigation from '@uswds/uswds/js/usa-header';
+
 /** @type {Map<Element, () => void>} */
 const cleanups = new Map();
 
@@ -19,6 +21,7 @@ function initialize(header) {
       button.setAttribute('aria-expanded', String(nav?.classList.contains('is-visible'))));
   }
   const layout = () => {
+    const wasCompact = header.hasAttribute('data-header-compact');
     // Measure the natural row layout first: the compact attribute changes the
     // row's geometry, so it must be absent while measuring.
     header.removeAttribute('data-header-compact');
@@ -40,6 +43,13 @@ function initialize(header) {
     signIn.classList.toggle('usa-button--secondary', !compact);
     signIn.classList.toggle('usa-button--md', !compact);
     signIn.classList.toggle('usa-button--lg', compact);
+    // USWDS closes the drawer on resize only when its close button is already
+    // hidden, but the close button hides only once this runs a frame later.
+    const closer = nav.querySelector('.usa-nav__close');
+    if (wasCompact && !compact && nav.classList.contains('is-visible') && closer &&
+      navigation.focusTrap) {
+      navigation.toggleNav.call(closer, false);
+    }
   };
   const controller = new AbortController();
   const options = { signal: controller.signal };
