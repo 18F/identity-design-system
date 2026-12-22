@@ -1,4 +1,6 @@
 const selector = '.usa-combo-box[data-select-only]';
+// How long typed characters are remembered as one label prefix.
+const TYPE_AHEAD_MS = 500;
 /** @type {WeakMap<Element, () => void>} */
 const cleanups = new WeakMap();
 /** @type {WeakMap<HTMLElement, () => void>} */
@@ -127,6 +129,39 @@ function configure(group, comboBox) {
   };
   listEl.addEventListener('click', guard, options);
   listEl.addEventListener('keydown', guard, options);
+  // Typing moves to the option whose label starts with the typed characters,
+  // as it does in a native select. The readonly field cannot filter the list.
+  let typed = '';
+  let typedAt = 0;
+  group.addEventListener('keydown', event => {
+    if (event.key.length !== 1 || event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
+    const target = event.target;
+    const onOption = target instanceof Element && listEl.contains(target.closest('li[data-value]'));
+    if (target !== input && !onOption) return;
+    if (input.disabled || input.getAttribute('aria-disabled') === 'true') return;
+    const continuing = typed !== '' && event.timeStamp - typedAt < TYPE_AHEAD_MS;
+    // On its own, Space opens the list or chooses the focused option.
+    if (event.key === ' ' && !continuing) return;
+    event.preventDefault();
+    event.stopPropagation();
+    typed = continuing ? typed + event.key : event.key;
+    typedAt = event.timeStamp;
+    if (listEl.hidden) comboBox.displayList(input);
+    prune();
+    const rows = Array.from(listEl.querySelectorAll('li[data-value]'));
+    const letters = typed.toLowerCase();
+    // Repeating one letter steps through the options that start with it.
+    const repeated = letters.length > 1 && Array.from(letters).every(letter => letter === letters[0]);
+    const prefix = repeated ? letters[0] : letters;
+    const current = rows.findIndex(row => row === document.activeElement);
+    const from = repeated || letters.length === 1 ? current + 1 : Math.max(current, 0);
+    const match = [...rows.slice(from), ...rows.slice(0, from)]
+      .find(row => (row.textContent || '').trim().toLowerCase().startsWith(prefix));
+    if (match instanceof HTMLElement) {
+      match.focus();
+      prune();
+    }
+  }, { capture: true, signal: controller.signal });
   // The upstream editable field resolves draft text by value on blur/Escape.
   // A readonly field has no draft; that reconciliation can replace its label
   // with the first same-valued option's label.

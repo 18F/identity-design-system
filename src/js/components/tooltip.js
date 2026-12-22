@@ -1,6 +1,6 @@
 /** @param {typeof import('@uswds/uswds/js/usa-tooltip').default} tooltip */
 export function withTooltipInteractions(tooltip) {
-  /** @type {WeakMap<HTMLElement, () => void>} */
+  /** @type {WeakMap<HTMLElement | Document, () => void>} */
   const cleanups = new WeakMap();
 
   /** @param {HTMLElement | Document} [root] */
@@ -12,7 +12,7 @@ export function withTooltipInteractions(tooltip) {
     });
   }
 
-  /** @param {HTMLElement} [root] */
+  /** @param {HTMLElement | Document} [root] */
   function on(root = document.body) {
     if (cleanups.has(root)) return;
     init(root);
@@ -50,8 +50,9 @@ export function withTooltipInteractions(tooltip) {
       }
     }
 
-    /** @param {MouseEvent | FocusEvent} event */
-    function update(event) {
+    /** @param {Event} domEvent */
+    function update(domEvent) {
+      const event = /** @type {MouseEvent | FocusEvent} */ (domEvent);
       if (!(event.target instanceof Element)) return;
       const entering = event.type === 'mouseover' || event.type === 'focusin';
       const raw = event.target.closest('.usa-tooltip[title]');
@@ -73,11 +74,16 @@ export function withTooltipInteractions(tooltip) {
         active.delete(trigger);
       }
     }
-    root.addEventListener('mouseover', update, options);
-    root.addEventListener('mouseout', update, options);
-    root.addEventListener('focusin', update, options);
-    root.addEventListener('focusout', update, options);
-    root.ownerDocument.addEventListener('keydown', event => {
+    // USWDS wraps a trigger in a `.usa-tooltip` element and adds the tooltip
+    // as the trigger's sibling. A root that is itself a trigger never hears
+    // the pointer leave through that sibling, so listen on the wrapper.
+    const host = (root instanceof HTMLElement && root.closest('.usa-tooltip')) || root;
+    host.addEventListener('mouseover', update, options);
+    host.addEventListener('mouseout', update, options);
+    host.addEventListener('focusin', update, options);
+    host.addEventListener('focusout', update, options);
+    const doc = root.ownerDocument ?? /** @type {Document} */ (root);
+    doc.addEventListener('keydown', event => {
       if (event.key !== 'Escape') return;
       active.forEach(state => {
         state.dismissed = true;
@@ -93,7 +99,7 @@ export function withTooltipInteractions(tooltip) {
     });
   }
 
-  /** @param {HTMLElement} [root] */
+  /** @param {HTMLElement | Document} [root] */
   function off(root = document.body) {
     cleanups.get(root)?.();
     cleanups.delete(root);

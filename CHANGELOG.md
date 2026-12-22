@@ -1,5 +1,72 @@
 ## Unreleased
 
+### Breaking Changes
+
+- The default (non-NDS) stylesheet and the `uswds` Sass entry in
+  `packages-uswds/` and `packages/` now include shared layout and component
+  rules. `packages-uswds/_uswds.scss` is a copy of `src/scss/styles.scss`
+  instead of a forward of the base USWDS overrides.
+  - New unprefixed global classes: `.stack`, `.form`, `.actions`, `.links`
+    (flex column with gap, plus `--gap-*` and `--align-*` modifiers), `.flow`,
+    `a.link`, `button.link`, `.block-link`, `.copy`, `.copy--centered`,
+    `.copy--muted`, `.nowrap`, `.separator`, `.action-row`, `.progress`,
+    `.agency-seal`, `.masked-text--toggleable`, `.password-strength`,
+    `.code-actions`, `.media-placeholder`, and `.popover-menu-disclosure`.
+    Existing markup that already uses one of these names picks up the new
+    styles. `.usa-button` children of `.stack`, `.form`, `.actions`, and
+    `.links` lose their inline margin.
+  - Other new class and attribute rules: `.nds-search`, `.nds-spinner`,
+    `.nds-spinner-status`, `.password-strength-field`, `.status-page__heading`,
+    `.troubleshooting-options--cards`, `.usa-phone-input__country-list`, and
+    `[data-personal-key]` (which becomes a size container).
+    `.input-otp__slots` is hidden, and `.toast[aria-hidden='true']` is
+    hidden unless it has `data-open='true'`.
+  - An `svg.usa-icon` that is a direct child of `.usa-error-message` is
+    hidden.
+  - `.usa-combo-box[data-select-only]` has new rules. They are inert without
+    the attribute.
+  - `dialog.modal` and `.modal` get scroll-lock and scrollbar rules.
+  - `.usa-tag` wraps long text (`max-width: 100%`, `overflow-wrap: anywhere`).
+  - `.usa-error-message` uses the body line height (1.5).
+  - `.usa-accordion__button` and code in `.usa-accordion__content` wrap long
+    words (`overflow-wrap: anywhere`).
+  - `.usa-radio__input` has new forced-colors styles.
+  - A `.usa-show-password` toggle that also has `.usa-input__toggle` is hidden
+    unless an ancestor has `data-password-toggle-ready`, which the `password`
+    behavior sets. Pages that load this stylesheet without initializing the
+    package's `password` behavior (for example through `auto` or
+    `password.on()`) no longer show that toggle. A plain `.usa-show-password`
+    button is unaffected.
+- `tooltip` is reimplemented on top of the USWDS tooltip. Show and hide for
+  every `.usa-tooltip` now come from delegated hover and focus handlers that
+  keep the tooltip open until both hover and focus leave, reposition it while
+  open, hide it when the trigger scrolls out of view, and dismiss it on
+  Escape. USWDS's own `tooltip.on()` handlers are no longer attached,
+  `teardown` is an alias of `off`, and `init()` only sets up
+  `.usa-tooltip[title]` elements.
+- The `auto` entry converts `.usa-checkbox__input[data-indeterminate]` to the
+  `indeterminate` DOM property and removes the attribute on load. CSS or
+  scripts that select or toggle `[data-indeterminate]` on those inputs after
+  load no longer see it.
+- The `auto` entry initializes the new NDS behaviors on every page. Each one
+  is inert without its NDS markup, but `popoverMenu` always adds a
+  document-level `toggle` listener.
+- `password` sets `data-password-toggle-ready` on its root.
+- The package entry also exports `showCopyFeedback` and `resetCopyFeedback`.
+  They are functions, not behaviors, so code that calls `.on()` on every
+  export of the entry must skip them. The `auto` entry does not initialize
+  them.
+- `comboBox` and `search` are wrappers around the USWDS behaviors.
+  `comboBox.on()` also adds a capture-phase `keydown` listener to its root and
+  configures `.usa-combo-box[data-select-only]` groups. `search.on()` also
+  manages the submit button's `disabled` state in `form.nds-search`. Without
+  that markup both behave as before.
+- `index.d.ts` re-exports types from `@uswds/uswds` instead of
+  `@uswds/uswds/js`, and adds NDS behavior types.
+- The package declares `engines.node` `>=22`, which the build scripts and
+  tests already require. Installs on older Node.js versions warn, and fail
+  where engines are enforced (`engine-strict` in npm or pnpm, or Yarn Classic).
+
 ### New Features
 
 - Add the NDS agency seal (`.agency-seal`), a circular partner-agency seal or
@@ -13,7 +80,8 @@
   the top chrome progress slot.
 - Populate the NDS overlay (`packages-nds/`, compiled to
   `dist/assets/css/nds/`). Consumers opt in by pointing their Sass load path
-  at `packages-nds/`; the default `packages-uswds/` output is unchanged.
+  at `packages-nds/`. Changes to the default `packages-uswds/` output are
+  listed under Breaking Changes.
   - Tokens: spacing, radius, grid, mixins, color, typography, shadow, motion,
     and focus. Color tokens use semantic families (`base`, `primary`,
     `secondary`, `success`, `warning`, plus `black`, `white`, `disabled`, and
@@ -71,6 +139,24 @@
   were referenced as files that consumers don't ship, so they 404'd.
 - Correct the font and image path depth in the NDS bundle, and include the
   repository fonts in the build output.
+- `tooltip.on()` with a root that is itself a tooltip trigger closes the
+  tooltip when the pointer leaves through the tooltip. It stayed open and kept
+  measuring its trigger on every frame.
+- NDS: The Social Security number input stores digits entered through an
+  input method editor once (they were duplicated), accepts full-width digits,
+  and leaves a field that was added after `inputSsn.on()` ran as plain text
+  until it is enhanced. Such a field submitted its masked display.
+- NDS: The one-time code input removes white space from a pasted code, and
+  dashes too when the field accepts only digits. A paste such as `654321`
+  followed by a line break, or `654 321`, was refused. A field is treated as
+  digits-only when its `pattern` allows only digits at any length (`[0-9]*`,
+  `[0-9]{6}`, `\d+`), not only when it is exactly `[0-9]*`; such a field now
+  refuses other characters. A complete code inserted in one step replaces the
+  value.
+- NDS: The select-only combo box (`.usa-combo-box[data-select-only]`) moves to
+  the option whose label starts with the characters typed, as a native select
+  does. Its field is read-only, so until now typing did nothing and a long
+  list could only be stepped through with the arrow keys.
 
 ### Internal
 
@@ -81,6 +167,9 @@
   `totpSetup` behaviors are removed. The tokens those styles use stay here.
 - Docs: load the NDS stylesheet when the URL has `?ui_test_bucket=nds`, and keep
   the parameter when navigating between pages.
+- Remove the `box-sizing` rule for buttons inside `.connected-services` and
+  `.consent` from the button overrides. Those are identity-idp page sections,
+  and their buttons are already `border-box`.
 - Add a `prepare` script so a git commit can be installed and compiled
   (visual-regression CI skips install scripts to keep its snapshots).
 - Snapshots: capture each page in its own browser context, which stops the
@@ -92,7 +181,15 @@
   identical screenshots. Add a test that the NDS spinner animates.
 - Add `npm run watch:link` to mirror source into a linked consumer's package
   directories.
+- `make clean` removes the built Sass load paths (`packages/`,
+  `packages-uswds/`, and `packages-nds/`), so a publish cannot ship files left
+  from an earlier build. `make start` and `npm run build` rebuild them first.
 - Bump `json` from 2.21.1 to 2.21.2.
+- NDS icons: give the six library icons that had Figma node IDs in their
+  filenames and catalog keys descriptive names (`filter-list`,
+  `photo-landscape`, `receipt-dollar`, `weather-wind`, `flag-us`, and
+  `flag-us-18`), and remove the six unused copies of library drawings from the
+  top level of `nds-icons/`. None of these paths were in a published release.
 
 ## 9.8.0
 

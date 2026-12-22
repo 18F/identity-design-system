@@ -3,6 +3,9 @@ TMP_DIR = ./tmp
 DEFAULT_OUTPUT_DIR = ./dist
 OUTPUT_DIR = $(DEFAULT_OUTPUT_DIR)
 PACKAGE_DIR = ./build
+# Built Sass load paths. They are published, so `clean` must remove them: files
+# left from an earlier build would otherwise ship in the package.
+SASS_PACKAGE_DIRS = ./packages ./packages-uswds ./packages-nds
 NODE_BIN = ./node_modules/.bin
 
 start:
@@ -11,7 +14,7 @@ start:
 start-docs:
 	bundle exec jekyll serve --watch
 
-start-assets: build-fonts build-images
+start-assets: build-sass-packages build-fonts build-images
 	npm run watch:docs
 
 validate-gemfile-lock: Gemfile Gemfile.lock
@@ -78,7 +81,7 @@ build-sass-packages-uswds:
 	cp src/scss/nds/components/layout/_stack.scss packages-uswds/nds/components/layout/
 	cp src/scss/nds/_icon-assets.scss packages-uswds/nds/
 	cp src/scss/nds/components/_spinner.scss packages-uswds/nds/components/
-	cp src/scss/nds/components/_modal-scroll.scss src/scss/nds/components/_media-placeholder.scss src/scss/nds/components/_password-strength.scss packages-uswds/nds/components/
+	cp src/scss/nds/components/_code-actions.scss src/scss/nds/components/_modal-scroll.scss src/scss/nds/components/_media-placeholder.scss src/scss/nds/components/_password-strength.scss packages-uswds/nds/components/
 
 build-sass-packages-nds:
 	mkdir -p packages-nds
@@ -117,6 +120,7 @@ clean:
 	rm -rf $(OUTPUT_DIR)
 	rm -rf $(TMP_DIR)
 	rm -rf $(PACKAGE_DIR)
+	rm -rf $(SASS_PACKAGE_DIRS)
 
 .PHONY: \
 	start \

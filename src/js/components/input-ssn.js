@@ -32,6 +32,21 @@ const observers = new Map();
 /** @type {AbortController | undefined} */
 let formListeners;
 const handledFormEvents = new WeakSet();
+/** Containers whose field an input method is composing in. */
+const composing = new WeakSet();
+
+/**
+ * The digits in a string. Full-width digits (U+FF10 to U+FF19), which CJK
+ * input methods produce, count as their ASCII equivalents.
+ *
+ * @param {string} text
+ * @returns {string}
+ */
+function digitsOf(text) {
+  return text
+    .replace(/[\uFF10-\uFF19]/g, (digit) => String.fromCharCode(digit.charCodeAt(0) - 0xfee0))
+    .replace(/\D/g, '');
+}
 
 /**
  * Group as 123-45-6789. A dash is appended as soon as a group fills so the
@@ -95,7 +110,7 @@ function render(container, digitCaret) {
   const found = parts(container);
   if (!found) return;
   const { control, value, toggle } = found;
-  const digits = value.value.replace(/\D/g, '');
+  const digits = digitsOf(value.value);
   const revealed = container.hasAttribute(REVEALED);
   const settled = container.hasAttribute(SETTLED);
 
@@ -138,9 +153,19 @@ function handleInput(event) {
   if (!control) return;
   const container = /** @type {HTMLElement | null} */ (control.closest(SSN));
   const found = container && parts(container);
-  if (!container || !found) return;
+  // A field that on() has not enhanced still submits under its own name, so
+  // its text must stay what the user typed.
+  if (!container || !found || !observers.has(container)) return;
+  if (event.type === 'compositionstart') {
+    composing.add(container);
+    return;
+  }
+  // An input method owns the field's text until its composition ends.
+  // Rewriting it earlier makes the browser apply the composition twice.
+  if (event.type === 'compositionend') composing.delete(container);
+  else if (event instanceof InputEvent && event.isComposing) return;
 
-  const previous = found.value.value.replace(/\D/g, '');
+  const previous = digitsOf(found.value.value);
   const typed = found.control.value;
   const caret = found.control.selectionStart ?? typed.length;
   const shown = display(
@@ -149,6 +174,8 @@ function handleInput(event) {
     container.hasAttribute(SETTLED),
     lastEdited.get(container),
   );
+  // Nothing was edited, as when an input event follows a handled composition.
+  if (typed === shown) return;
   // Keep unchanged digits on both sides of the edit. Identical mask glyphs
   // cannot identify which digit changed; the browser's caret separates the sides.
   let right = 0;
@@ -170,10 +197,10 @@ function handleInput(event) {
     if (/** @type {InputEvent} */ (event).inputType === 'deleteContentForward') to++;
     else from--;
   }
-  const inserted = typed
-    .slice(left, typed.length - right)
-    .replace(/\D/g, '')
-    .slice(0, MAX_DIGITS - previous.length + to - from);
+  const inserted = digitsOf(typed.slice(left, typed.length - right)).slice(
+    0,
+    MAX_DIGITS - previous.length + to - from,
+  );
   found.value.value = previous.slice(0, from) + inserted + previous.slice(to);
   const next = from + inserted.length;
   lastEdited.set(container, inserted.length ? next - 1 : -1);
@@ -193,6 +220,10 @@ function scheduleSettle(container) {
   settleTimers.set(
     container,
     setTimeout(() => {
+      if (composing.has(container)) {
+        scheduleSettle(container);
+        return;
+      }
       container.setAttribute(SETTLED, 'true');
       render(container);
     }, SETTLE_DELAY_MS),
@@ -207,7 +238,8 @@ function handleClick(event) {
   const toggle = target && target.closest ? target.closest(TOGGLE) : null;
   if (!toggle) return;
   const container = /** @type {HTMLElement | null} */ (toggle.closest(SSN));
-  if (!container || parts(container)?.control.matches(':disabled')) return;
+  if (!container || !observers.has(container)) return;
+  if (parts(container)?.control.matches(':disabled')) return;
 
   if (container.hasAttribute(REVEALED)) {
     container.removeAttribute(REVEALED);
@@ -269,6 +301,8 @@ export default {
     document.addEventListener('formdata', handleFormEvent, options);
     document.addEventListener('reset', handleFormEvent, options);
     document.addEventListener('input', handleInput, true);
+    document.addEventListener('compositionstart', handleInput, true);
+    document.addEventListener('compositionend', handleInput, true);
     document.addEventListener('click', handleClick, true);
     containers(root).forEach((container) => {
       const found = parts(container);
@@ -281,8 +315,8 @@ export default {
       }
       if (!container.hasAttribute(ENHANCED)) {
         // Unlike type=hidden, a text input has separate live and reset values.
-        const current = found.value.value || found.control.value.replace(/\D/g, '');
-        const initial = (found.control.defaultValue || found.value.defaultValue).replace(/\D/g, '');
+        const current = found.value.value || digitsOf(found.control.value);
+        const initial = digitsOf(found.control.defaultValue || found.value.defaultValue);
         found.value.hidden = true;
         found.value.type = 'text';
         found.value.disabled = true;
@@ -333,6 +367,8 @@ export default {
     });
     observers.clear();
     document.removeEventListener('input', handleInput, true);
+    document.removeEventListener('compositionstart', handleInput, true);
+    document.removeEventListener('compositionend', handleInput, true);
     document.removeEventListener('click', handleClick, true);
   },
 };

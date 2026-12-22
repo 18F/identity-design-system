@@ -44,3 +44,28 @@ test('mobile Header traps focus at visible actions and reports the drawer state'
     await page.close();
   }
 });
+
+test('a drawer opened because the links overflow stays open across layout passes', async t => {
+  const server = await esbuild.context({});
+  t.after(() => server.dispose());
+  const { port } = await server.serve({ servedir: 'dist' });
+  const browser = await puppeteer.launch({ args: ['--no-sandbox'] });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.setViewport({ width: 700, height: 700 });
+  await page.goto(`http://localhost:${port}/embeds/header/mobile/?ui_test_bucket=nds`);
+  const expanded = () => page.$eval('.usa-menu-btn', el => el.getAttribute('aria-expanded'));
+  assert.ok(await page.$eval('.nds-site-header', el => el.hasAttribute('data-header-compact')));
+  await page.click('.usa-menu-btn');
+  assert.equal(await expanded(), 'true');
+  await page.select('#site-header-language', 'fr');
+  await page.evaluate(() => document.fonts.dispatchEvent(new Event('loadingdone')));
+  await page.evaluate(() => new Promise<void>(resolve =>
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+  assert.equal(await expanded(), 'true');
+  assert.ok(await page.$eval('.nds-site-header', el => el.hasAttribute('data-header-compact')),
+    'the links still overflow, so the header stays compact');
+  await page.setViewport({ width: 1024, height: 700 });
+  await page.waitForFunction(() => document.querySelector('.usa-menu-btn')?.getAttribute('aria-expanded') === 'false');
+  await page.close();
+});

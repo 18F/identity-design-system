@@ -37,7 +37,7 @@ test('a modal confirmation stays above its dialog without taking focus or trappi
       const above = el.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
       (el as HTMLElement).style.removeProperty('pointer-events');
       return [innerWidth < 640 ? innerHeight - r.bottom : r.top, focused, status, above];
-    }), [40, 'Save', 'Your changes have been saved.', true]);
+    }), [width < 640 ? 24 : 40, 'Save', 'Your changes have been saved.', true]);
     await page.keyboard.press('Escape');
     await page.waitForFunction(() => !document.querySelector('dialog[open], dialog .toast, .toast[popover]'));
     await page.click('[data-show-toast=saved-toast]');
