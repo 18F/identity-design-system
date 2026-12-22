@@ -15,17 +15,28 @@
     Existing markup that already uses one of these names picks up the new
     styles. `.usa-button` children of `.stack`, `.form`, `.actions`, and
     `.links` lose their inline margin.
+  - Other new class and attribute rules: `.nds-search`, `.nds-spinner`,
+    `.nds-spinner-status`, `.password-strength-field`, `.status-page__heading`,
+    `.troubleshooting-options--cards`, `.usa-phone-input__country-list`, and
+    `[data-personal-key]` (which becomes a size container).
+    `.input-otp__slots` is hidden, and `.toast[aria-hidden='true']` is
+    hidden unless it has `data-open='true'`.
+  - An `svg.usa-icon` that is a direct child of `.usa-error-message` is
+    hidden.
+  - `.usa-combo-box[data-select-only]` has new rules. They are inert without
+    the attribute.
   - `dialog.modal` and `.modal` get scroll-lock and scrollbar rules.
   - `.usa-tag` wraps long text (`max-width: 100%`, `overflow-wrap: anywhere`).
   - `.usa-error-message` uses the body line height (1.5).
   - `.usa-accordion__button` and code in `.usa-accordion__content` wrap long
     words (`overflow-wrap: anywhere`).
   - `.usa-radio__input` has new forced-colors styles.
-  - The `.usa-show-password` toggle is hidden unless an ancestor has
-    `data-password-toggle-ready`, which the `password` behavior sets. Pages
-    that load this stylesheet without initializing the package's `password`
-    behavior (for example through `auto` or `password.on()`) no longer show the
-    toggle.
+  - A `.usa-show-password` toggle that also has `.usa-input__toggle` is hidden
+    unless an ancestor has `data-password-toggle-ready`, which the `password`
+    behavior sets. Pages that load this stylesheet without initializing the
+    package's `password` behavior (for example through `auto` or
+    `password.on()`) no longer show that toggle. A plain `.usa-show-password`
+    button is unaffected.
 - `tooltip` is reimplemented on top of the USWDS tooltip. Show and hide for
   every `.usa-tooltip` now come from delegated hover and focus handlers that
   keep the tooltip open until both hover and focus leave, reposition it while
@@ -41,6 +52,15 @@
   is inert without its NDS markup, but `popoverMenu` always adds a
   document-level `toggle` listener.
 - `password` sets `data-password-toggle-ready` on its root.
+- The package entry also exports `showCopyFeedback` and `resetCopyFeedback`.
+  They are functions, not behaviors, so code that calls `.on()` on every
+  export of the entry must skip them. The `auto` entry does not initialize
+  them.
+- `comboBox` and `search` are wrappers around the USWDS behaviors.
+  `comboBox.on()` also adds a capture-phase `keydown` listener to its root and
+  configures `.usa-combo-box[data-select-only]` groups. `search.on()` also
+  manages the submit button's `disabled` state in `form.nds-search`. Without
+  that markup both behave as before.
 - `index.d.ts` re-exports types from `@uswds/uswds` instead of
   `@uswds/uswds/js`, and adds NDS behavior types.
 - The package declares `engines.node` `>=22`, which the build scripts and
