@@ -83,7 +83,7 @@
   "author": "18F",
   "license": "CC0-1.0",
   "engines": {
-    "node": ">=12",
+    "node": ">=22",
     "npm": ">6"
   },
   "bugs": {
