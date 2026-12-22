@@ -190,6 +190,9 @@
   screenshot stalls in CI. If a capture still fails or stalls for 3 seconds,
   retry it in a browser of its own, and fail only if the page has no screenshot
   after 120 seconds.
+- Snapshots: bring each page to rest before its screenshot (finish animations
+  and transitions, reset ones that repeat forever), so identical builds produce
+  identical screenshots. Add a test that the NDS spinner animates.
 - Add `npm run watch:link` to mirror source into a linked consumer's package
   directories.
 - `make clean` removes the built Sass load paths (`packages/`,
