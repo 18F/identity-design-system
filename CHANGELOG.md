@@ -1,3 +1,18 @@
+## Unreleased
+
+### Bug Fixes
+
+- Accessibility: The NDS summary list (`.nds-summary`) lays out rows whose
+  `<dt>`, `<dd>` and action are direct children, so a summary list with an
+  Edit action can be valid HTML. The action goes in a second `<dd>`
+  (`<dd class="nds-summary__action">`), as in GOV.UK's summary list; label and
+  value stack in the first column and the action sits beside them, centered.
+  Rows without an action stack label and value with no gap between them, as
+  rows with a `.nds-summary__cell` do. The `.nds-summary__cell` wrapper still
+  works, but a `<div>` around the `<dt>`/`<dd>` inside a row, or a button
+  beside them, fails axe's `definition-list` and `dlitem` rules and may not
+  be read as a description list.
+
 ## 10.0.0
 
 ### Breaking Changes

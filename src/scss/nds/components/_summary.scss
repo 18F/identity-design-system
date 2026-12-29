@@ -9,10 +9,20 @@
 //       <dd class="nds-summary__value">John</dd>
 //     </div>
 //     <div class="nds-summary__row">
-//       <div class="nds-summary__cell">…dt/dd…</div>
-//       <button class="usa-button usa-button--tertiary usa-button--sm">Edit</button>
+//       <dt class="nds-summary__label">Address</dt>
+//       <dd class="nds-summary__value">1 Main St</dd>
+//       <dd class="nds-summary__action">
+//         <a class="usa-button usa-button--tertiary usa-button--sm" href="…">Edit</a>
+//       </dd>
 //     </div>
 //   </dl>
+//
+// A `<dl>` may hold only `<dt>`/`<dd>` groups, each optionally wrapped in one
+// `<div>`, so the label, value and action are all direct children of the row
+// (the action is a second `<dd>` for the term, as in GOV.UK's summary list).
+// The older `.nds-summary__cell` wrapper still lays out, but a `<div>` around
+// the `<dt>`/`<dd>` inside the row, or a button beside them, makes the list
+// invalid HTML that screen readers may not read as a description list.
 
 @use 'tokens/nds' as nds;
 
@@ -82,6 +92,32 @@
 
 .nds-summary__row:has(> .nds-summary__cell) {
   flex-wrap: nowrap;
+}
+
+// A row of direct `<dt>`/`<dd>` children: the label stacks over the value in
+// the first column, and an action, when there is one, sits beside both,
+// centered, as it does beside a `.nds-summary__cell`.
+.nds-summary__row:has(> .nds-summary__label) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 nds.space(8);
+
+  > .nds-summary__label {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  > .nds-summary__value {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  > .nds-summary__action {
+    align-self: center;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
 }
 
 // Row actions keep their content width; USWDS makes buttons full width on mobile.
