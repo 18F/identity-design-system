@@ -192,13 +192,17 @@ function configure(group, comboBox) {
       .find(el => el.matches('input:invalid, select:invalid, textarea:invalid'));
     if (!firstInvalid || firstInvalid === select) input.focus();
   }, options);
-  select.addEventListener('change', clearError, options);
+  // Autofill and scripts choose on the native select and announce it with a change event.
+  select.addEventListener('change', sync, options);
   select.form?.addEventListener('reset', event => {
     // Read the value after the browser restores defaultSelected options.
     setTimeout(() => {
       if (!event.defaultPrevented && !controller.signal.aborted) sync();
     }, 0);
   }, options);
+  // Going back to the page, the browser restores the native choice after this
+  // script runs and without a change event; the field would show the old one.
+  window.addEventListener('pageshow', sync, options);
   cleanups.set(group, () => {
     refreshOptions.delete(input);
     observer.disconnect();

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import * as esbuild from 'esbuild';
 import puppeteer from 'puppeteer';
 
 test('Select preserves the identity of same-valued options', async t => {
@@ -174,4 +175,83 @@ test('typing moves to the option that starts with the typed characters', async t
   await page.focus('.usa-combo-box__clear-input');
   await page.keyboard.press('Space');
   assert.equal(await submitted(), '', 'Space on Remove still clears the value');
+});
+
+test('the field shows the choice the browser restores on going back to the page', async t => {
+  const server = await esbuild.context({});
+  t.after(() => server.dispose());
+  const { port } = await server.serve({ servedir: 'dist' });
+  // Without the back/forward cache the browser reloads the page and restores its form
+  // state, as it does whenever that cache can't keep the page.
+  const browser = await puppeteer.launch({ args: ['--no-sandbox', '--disable-back-forward-cache'] });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.setRequestInterception(true);
+  page.on('request', request => {
+    if (!request.url().endsWith('/form')) return request.continue();
+    return request.respond({ contentType: 'text/html', body: `<form><label for="state">State</label>
+      <div class="usa-combo-box" data-select-only><select id="state" name="state"><option value="">Choose</option>
+      <option value="AK">Alaska</option><option value="AZ" selected>Arizona</option></select></div></form>
+      <script src="/assets/js/main.js"></script>` });
+  });
+  await page.goto(`http://localhost:${port}/form`);
+  await page.focus('#state');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('Enter');
+  const state = () => page.$eval('select', select => [
+    select.value, select.form!.querySelector('input')!.value,
+  ]);
+  assert.deepEqual(await state(), ['AK', 'Alaska']);
+  await page.goto(`http://localhost:${port}/assets/img/`).catch(() => {});
+  await page.goBack();
+  await page.waitForFunction(() => document.readyState === 'complete');
+  assert.deepEqual(await state(), ['AK', 'Alaska']);
+});
+
+test('the field shows the choice that autofill makes on the native select', async t => {
+  const server = await esbuild.context({});
+  t.after(() => server.dispose());
+  const { port } = await server.serve({ servedir: 'dist' });
+  const browser = await puppeteer.launch({ args: ['--no-sandbox'] });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.setRequestInterception(true);
+  page.on('request', request => {
+    if (!request.url().endsWith('/address')) return request.continue();
+    return request.respond({ contentType: 'text/html', body: `<form><label for="street">Street</label>
+      <input id="street" name="street" autocomplete="address-line1">
+      <label for="city">City</label><input id="city" name="city" autocomplete="address-level2">
+      <label for="state">State</label><div class="usa-combo-box" data-select-only>
+      <select id="state" name="state" autocomplete="address-level1"><option value="">Choose</option>
+      <option value="AZ" selected>Arizona</option><option value="NY">New York</option></select></div>
+      <label for="zip">ZIP Code</label><input id="zip" name="zip" autocomplete="postal-code"></form>
+      <script src="/assets/js/main.js"></script>` });
+  });
+  await page.goto(`http://localhost:${port}/address`);
+  await page.focus('#street');
+  const session = await page.createCDPSession();
+  const { root } = await session.send('DOM.getDocument');
+  const { nodeId } = await session.send('DOM.querySelector', { nodeId: root.nodeId, selector: '#street' });
+  const { node } = await session.send('DOM.describeNode', { nodeId });
+  const field = (name: string, value: string) => ({ name, value });
+  const address = {
+    fields: [
+      field('ADDRESS_HOME_LINE1', '1 Sample Street'), field('ADDRESS_HOME_CITY', 'Albany'),
+      field('ADDRESS_HOME_STATE', 'NY'), field('ADDRESS_HOME_ZIP', '12207'),
+      field('ADDRESS_HOME_COUNTRY', 'US'),
+    ],
+  };
+  // The browser finds the form's fields shortly after the page loads.
+  for (let attempt = 0; ; attempt++) {
+    try {
+      await session.send('Autofill.trigger', { fieldId: node.backendNodeId, address } as never);
+      break;
+    } catch (error) {
+      if (attempt > 20) throw error;
+      await new Promise(resolve => setTimeout(resolve, 100));
+    }
+  }
+  await page.waitForFunction(() => document.querySelector('select')!.value === 'NY');
+  assert.equal(await page.$eval('#state', input => (input as HTMLInputElement).value), 'New York');
 });
