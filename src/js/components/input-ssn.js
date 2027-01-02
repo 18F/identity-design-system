@@ -139,8 +139,9 @@ function render(container, digitCaret) {
     if (label) toggle.setAttribute('aria-label', label);
     const show = /** @type {HTMLElement | null} */ (toggle.querySelector(ICON_SHOW));
     const hide = /** @type {HTMLElement | null} */ (toggle.querySelector(ICON_HIDE));
-    if (show) show.hidden = revealed;
-    if (hide) hide.hidden = !revealed;
+    // An <svg> has no `hidden` property, so the attribute has to be set.
+    show?.toggleAttribute('hidden', revealed);
+    hide?.toggleAttribute('hidden', !revealed);
   }
 }
 

@@ -122,7 +122,13 @@ test('a field added after the behavior started is left alone until it is enhance
     const page = await browser.newPage();
     await page.setContent('<form></form>');
     await page.addScriptTag({ path: 'dist/assets/js/main.js' });
-    await page.$eval('form', (form, html) => { form.innerHTML = html; }, SSN_FIELD);
+    await page.$eval(
+      'form',
+      (form, html) => {
+        form.innerHTML = html;
+      },
+      SSN_FIELD,
+    );
     const input = '.usa-input__control--ssn';
     await page.type(input, '123456789');
     // The visible field still carries the name, so it must hold what was typed.
@@ -133,6 +139,35 @@ test('a field added after the behavior started is left alone until it is enhance
       }),
       ['123456789', ['123456789']],
     );
+  } finally {
+    await browser.close();
+  }
+});
+
+test('the icon changes when the number is shown and hidden again', async () => {
+  const browser = await puppeteer.launch({ args: ['--no-sandbox'] });
+  try {
+    const page = await browser.newPage();
+    await page.setContent(`<form><div class="usa-input--ssn">
+      <input class="usa-input__control--ssn">
+      <input type="hidden" data-nds-ssn-value>
+      <button type="button" data-nds-ssn-toggle>
+        <svg width="20" height="20" data-nds-password-icon-show></svg>
+        <svg width="20" height="20" hidden data-nds-password-icon-hide></svg>
+      </button>
+    </div></form>`);
+    await page.addScriptTag({ path: 'dist/assets/js/main.js' });
+    const visible = () =>
+      page.$$eval('svg', (icons) =>
+        icons
+          .filter((icon) => !icon.hasAttribute('hidden'))
+          .map((icon) => icon.getAttributeNames().find((name) => name.startsWith('data-'))),
+      );
+    assert.deepEqual(await visible(), ['data-nds-password-icon-show']);
+    await page.click('button');
+    assert.deepEqual(await visible(), ['data-nds-password-icon-hide']);
+    await page.click('button');
+    assert.deepEqual(await visible(), ['data-nds-password-icon-show']);
   } finally {
     await browser.close();
   }

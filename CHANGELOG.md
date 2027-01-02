@@ -1,3 +1,11 @@
+## Unreleased
+
+### Bug Fixes
+
+- The NDS SSN input's icon changes when the number is shown or hidden. It
+  always stayed the same, because `hidden` was set as a property on an `<svg>`,
+  which has none.
+
 ## 10.0.0
 
 ### Breaking Changes
